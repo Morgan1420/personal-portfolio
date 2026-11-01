@@ -39,6 +39,10 @@
   --color-overlay: rgba(20, 32, 25, 0.45); /* pop-up backdrop */
   --color-media-chip: rgba(20, 32, 25, 0.6); /* "1 / N" counter on media */
   --shadow-nav-hover: 0 8px 20px rgba(30, 77, 58, 0.14); /* prev / next buttons */
+  --shadow-pin-badge: 0 6px 16px rgba(20, 32, 25, 0.18);
+  --shadow-card-hover: 0 18px 40px rgba(20, 32, 25, 0.12); /* pinned project card */
+  --shadow-panel-up: 0 -12px 28px rgba(20, 32, 25, 0.10); /* pinned card text panel */
+  --shadow-item-hover: 0 12px 28px rgba(20, 32, 25, 0.12); /* carousel item */
 
   /* Typography */
   --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
@@ -78,6 +82,7 @@
 
   /* Motion */
   --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1); /* pin badge */
   --dur-fast: .15s;
   --dur: .22s;
   --dur-slow: .3s;

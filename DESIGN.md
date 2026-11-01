@@ -38,7 +38,7 @@ Rules:
 | Hero | cream |
 | 01 About | white, top + bottom border |
 | 02 Experience | cream (full-bleed timeline) |
-| 03 Projects | white, borders |
+| 03 Projects | white, borders (carousel full-bleed) |
 | 04 Achievements | green |
 | 05 Skills | cream |
 | 06 Gallery | white, top border |
@@ -72,7 +72,7 @@ Mono is the "data voice": section numbers, dates, durations, tags, codes (EN, CA
 
 ### Radii
 
-pill `999px` · xl `28px` (hero photo, modal) · card `22px` · md `20px` · tile `18px` (pop-up cards) · sm `16px` · xs `14px` · lane `12px` · logo `10px`.
+pill `999px` · xl `28px` (hero photo, modal) · card `22px` · md `20px` · tile `18px` (pop-up cards, carousel items) · sm `16px` · xs `14px` · lane `12px` · logo `10px`.
 
 ### Motion
 
@@ -144,6 +144,17 @@ Full spec in `docs/TIMELINE.md`. Visual summary:
 - Hover on a work box → it grows upward and shows its description; its projects slide out from behind it; upper lanes fade to 18%.
 - Studies bars, BitSpace bar and project boxes are clickable → open the pop-up (project or education).
 
+### 03 Projects ✅
+
+Full spec in `docs/PROJECTS_SECTION.md`. White section, top and bottom borders; container padding `96px 24px 0` (the carousel supplies the bottom spacing). Header: label, H2 "Things I've built", "More on GitHub ↗" on the right. Cards come from the project JSONs: `pinned` (1–3) sets the pinned order, everything else goes to the carousel, newest first. `cover` overrides the card image (default: first image in `media`); with no image, a rotating placeholder (`--color-tint` / `--color-accent` / `--color-tint-2`).
+
+- **Pinned cards:** grid `repeat(auto-fit, minmax(300px, 1fr))`, gap 20, cream, radius 22. 16:10 image, pin badge (38px cream circle, pin rotated −35°), green skill chips (first 3), title. **The card never changes height:** an invisible copy of the text reserves the resting height, and the visible panel is anchored to the bottom.
+- **Pinned hover / focus:** the panel grows upward over the image (`.35s`), showing summary + "View project →". Card lifts 4px with `--shadow-card-hover` and an accent border; image scales 1.04; badge turns accent and the pin swings to 0° (`--ease-spring`).
+- **Carousel:** full-bleed, no label, edge fade 48px, rendered twice for a seamless loop (the second copy is hidden from keyboard and screen readers). Auto-scrolls 0.45px per frame; pauses on pointer over it, keyboard focus inside, touch, an open pop-up or off-screen. Never auto-scrolls with reduced motion.
+- **Carousel items:** height 168, white, radius `--radius-tile`, image 224px wide. Hover / focus opens a 300px info panel to the right (title, chips, "View project →"), pushing later items; accent border and `--shadow-item-hover`. A focused item scrolls fully into view once expanded.
+- **Touch (`hover: none`):** pinned summary and carousel panel always open.
+- Click on either opens the project pop-up from that element.
+
 ### Project pop-up ✅
 
 Full spec, data schema and behaviour in `docs/PROJECT_POPUP.md`. Opens from a project box or the BitSpace lane. Every block renders only when its data exists.
@@ -161,7 +172,6 @@ Placeholder in the same shell: kind pill, title, subtitle, dashed "Under constru
 
 ### Drafts (🟡 — will be redesigned)
 
-- **03 Projects**: 3-column auto-fit grid (min 300px) of cards: 16:10 image area, mono tag line, title, summary, "View project →".
 - **04 Achievements**: green band; three cream cards ("WINNER · YEAR", event name, one-line placeholder); "Also competed in" row of outline chips.
 - **05 Skills**: two cards — "Core strengths" (accent, translucent chips) and "Also worked with" (white, tint chips).
 - **06 Gallery**: grid `auto-fill minmax(260px,1fr)`, rows 220px, some tiles span 2; captions as white chips bottom-left.

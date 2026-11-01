@@ -133,7 +133,7 @@ const hasSidebar = computed(() => skills.value.length > 0 || links.value.length 
         <div v-if="skills.length" class="side-card side-card--roomy">
           <h3 class="side-heading">Built with</h3>
           <div class="skills">
-            <span v-for="skill in skills" :key="skill" class="skill">{{ skill }}</span>
+            <span v-for="(skill, i) in skills" :key="i" class="skill">{{ skill }}</span>
           </div>
         </div>
 
