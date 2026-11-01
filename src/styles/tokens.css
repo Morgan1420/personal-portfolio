@@ -21,6 +21,20 @@
   --color-accent-hover: #123326;  /* link hover */
   --color-status: #2F8F5B;        /* "open to opportunities" dot only */
 
+  /* Colour — gold: won awards and contests only */
+  --color-gold: #D9AE3A;          /* trophy badge, won borders */
+  --color-gold-ink: #3B2A05;      /* icon on the gold badge */
+  --color-gold-dark: #7A5C0E;     /* gold text on cream */
+  --color-gold-soft: #F2D27A;     /* gold text and icons on green */
+  --color-gold-bg: #F6E7B8;       /* result and winning-year pills */
+  --color-gold-text: #5C4409;     /* text on --color-gold-bg */
+  --color-gold-tint: rgba(217, 174, 58, 0.16); /* won chip on green */
+
+  /* Colour — on the green band */
+  --color-on-accent-border: rgba(246, 245, 240, 0.4);  /* chip outline */
+  --color-on-accent-rule: rgba(246, 245, 240, 0.25);   /* hairline */
+  --color-veil: rgba(246, 245, 240, 0.74);             /* over an award card's blurred photo */
+
   /* Colour — lines */
   --color-line: #DEE2DA;          /* borders, dividers */
   --color-line-strong: #C9D0C7;   /* hero divider */
@@ -43,6 +57,9 @@
   --shadow-card-hover: 0 18px 40px rgba(20, 32, 25, 0.12); /* pinned project card */
   --shadow-panel-up: 0 -12px 28px rgba(20, 32, 25, 0.10); /* pinned card text panel */
   --shadow-item-hover: 0 12px 28px rgba(20, 32, 25, 0.12); /* carousel item */
+  --shadow-award-badge: 0 4px 12px rgba(122, 92, 14, 0.35);
+  --shadow-award-hover: 0 26px 56px rgba(0, 0, 0, 0.30);
+  --shadow-popover: 0 18px 44px rgba(0, 0, 0, 0.30); /* achievement chip pop-over */
 
   /* Typography */
   --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
@@ -82,7 +99,7 @@
 
   /* Motion */
   --ease-out: cubic-bezier(.2, .7, .2, 1);
-  --ease-spring: cubic-bezier(.34, 1.56, .64, 1); /* pin badge */
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1); /* pin and trophy badges */
   --dur-fast: .15s;
   --dur: .22s;
   --dur-slow: .3s;

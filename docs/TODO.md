@@ -10,7 +10,16 @@ Things waiting on Jan. Remove an entry once it's decided, and record the outcome
 - [ ] **Pinned cards on touch.** The panels are always open, as specified, so a card shows only a thin strip of its image. Look at this in the phone pass.
 - [ ] **Check by eye.** How the pin swing, panel growth and carousel loop feel with a real pointer, and on a real phone. Timings and end states are tested; the feel isn't.
 
+## Achievements section
+
+- [ ] **iFest photo missing.** `achievements.json` points to `/achievements/ifest-2025.jpg`, but `public/achievements/` doesn't exist. Until the file is there, the card behaves as if it had no photo and doesn't unroll. It's the only image path set in that file.
+- [ ] **Kicker contrast over a dark photo.** `#7A5C0E` passes on plain cream, but the blurred photo under the 74% veil darkens the background: by calculation about 3:1 over a black photo. Check it with the real photo; if it's hard to read, raise the veil's opacity.
+- [ ] **What should `projectId` and `url` do on an award?** They're in the schema, but the spec doesn't show them anywhere and they're all `null`, so nothing uses them yet.
+- [ ] **Check by eye.** How the unroll and the pop-over rise feel with a real pointer, and on a real phone.
+
 ## Content still missing
+
+- [ ] `achievements.json`: every description in `[brackets]`, the `[City]` values, AESSBot's `[Competition type]`, and the `[Acceleration program]` and `[Bootcamp]` entries.
 
 - [ ] `[finish this sentence…]` in `src/assets/JSONs/projects/usrp-x440-tool.json`.
 - [ ] Projects 1–6 are templates (`projects/template-*.json`), and the BitSpace and BSProof cards have no images yet.

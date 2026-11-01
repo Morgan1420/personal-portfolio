@@ -1,0 +1,151 @@
+{
+  "$comment": "Achievements section. Dates are \"YYYY\" or \"YYYY-MM\". Order inside each list doesn't matter: the page sorts newest first. Optional fields can be left out or set to null. awards = the pinned cards at the top (keep 3). contests[].results maps an edition year to a result (e.g. {\"2019\": \"Winner\"}): any result makes the chip gold. image on a contest/program shows at the top of its hover pop-over (16:9, cropped).",
+  "awards": [
+    {
+      "id": "ifest-2025",
+      "event": "iFest",
+      "date": "2025",
+      "result": "Winner",
+      "description": "[What you built and what you won — one line]",
+      "image": "/achievements/ifest-2025.jpg",
+      "focus": "center",
+      "projectId": null,
+      "url": null,
+      "imageAlt": "[What the photo shows]"
+    },
+    {
+      "id": "hackeps-2025",
+      "event": "HackEPS Lleida",
+      "date": "2025",
+      "result": "Winner",
+      "description": "[What you built and what you won — one line]",
+      "image": null,
+      "focus": "center",
+      "projectId": null,
+      "url": null,
+      "imageAlt": "[What the photo shows]"
+    },
+    {
+      "id": "innovation-day-2024",
+      "event": "Innovation Day",
+      "date": "2024",
+      "result": "Winner",
+      "description": "[What you built and what you won — one line]",
+      "image": null,
+      "focus": "center",
+      "projectId": null,
+      "url": null,
+      "imageAlt": "[What the photo shows]"
+    }
+  ],
+  "contests": [
+    {
+      "id": "hackupc",
+      "name": "HackUPC",
+      "type": "Hackathon",
+      "location": "Barcelona",
+      "editions": [
+        "2022",
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "results": {},
+      "description": "[One line: what the event is and what you built there]",
+      "url": "https://hackupc.com",
+      "image": null,
+      "imageAlt": null,
+      "focus": "center"
+    },
+    {
+      "id": "uab-the-hack",
+      "name": "UAB the Hack",
+      "type": "Hackathon",
+      "location": "UAB, Bellaterra",
+      "editions": [
+        "2024",
+        "2025"
+      ],
+      "results": {},
+      "description": "[One line: what the event is and what you built there]",
+      "url": null,
+      "image": null,
+      "imageAlt": null,
+      "focus": "center"
+    },
+    {
+      "id": "aessbot-upc",
+      "name": "AESSBot UPC",
+      "type": "[Competition type]",
+      "location": "[City]",
+      "editions": [
+        "2026"
+      ],
+      "results": {},
+      "description": "[One line: what the event is and what you built there]",
+      "url": null,
+      "image": null,
+      "imageAlt": null,
+      "focus": "center"
+    },
+    {
+      "id": "hp-codewars",
+      "name": "HP CodeWars",
+      "type": "Programming contest",
+      "location": "[City]",
+      "editions": [
+        "2019"
+      ],
+      "results": {
+        "2019": "Winner"
+      },
+      "description": "[One line: what the event is and how you did]",
+      "url": null,
+      "image": null,
+      "imageAlt": null,
+      "focus": "center"
+    }
+  ],
+  "programs": [
+    {
+      "id": "eye",
+      "name": "Erasmus for Young Entrepreneurs",
+      "type": "Entrepreneurship programme",
+      "location": "Kaunas, Lithuania",
+      "start": "2026-07",
+      "end": "2027-01",
+      "description": "A six-month exchange with an experienced entrepreneur abroad, to push BitSpace forward.",
+      "url": "https://www.erasmus-entrepreneurs.eu",
+      "image": null,
+      "imageAlt": null,
+      "focus": "center"
+    },
+    {
+      "id": "program-1",
+      "name": "[Acceleration program]",
+      "type": "Accelerator",
+      "location": "[City]",
+      "start": null,
+      "end": null,
+      "description": "[One line about the programme]",
+      "url": null,
+      "image": null,
+      "imageAlt": null,
+      "focus": "center"
+    },
+    {
+      "id": "program-2",
+      "name": "[Bootcamp]",
+      "type": "Bootcamp",
+      "location": "[City]",
+      "start": null,
+      "end": null,
+      "description": "[One line about the course]",
+      "url": null,
+      "image": null,
+      "imageAlt": null,
+      "focus": "center"
+    }
+  ]
+}

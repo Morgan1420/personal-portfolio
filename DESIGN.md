@@ -26,9 +26,20 @@ The visual language of jan-moran.com. Tokens live in `src/styles/tokens.css`; th
 | `--color-media-chip` | `rgba(20,32,25,.6)` | "1 / N" counter on pop-up media |
 | `--color-line` | `#DEE2DA` | Borders, dividers |
 | `--color-line-dashed` | `#A9B3AA` | Dashed timeline gaps |
+| `--color-gold` | `#D9AE3A` | Trophy badge, borders of won items |
+| `--color-gold-ink` | `#3B2A05` | Icon on the gold badge |
+| `--color-gold-dark` | `#7A5C0E` | Gold text on cream |
+| `--color-gold-soft` | `#F2D27A` | Gold text and icons on green |
+| `--color-gold-bg` | `#F6E7B8` | Result and winning-year pills |
+| `--color-gold-text` | `#5C4409` | Text on `--color-gold-bg` |
+| `--color-gold-tint` | `rgba(217,174,58,.16)` | Won chip on green |
+| `--color-on-accent-border` | `rgba(246,245,240,.4)` | Chip outline on green |
+| `--color-on-accent-rule` | `rgba(246,245,240,.25)` | Hairline on green |
+| `--color-veil` | `rgba(246,245,240,.74)` | Over an award card's blurred photo |
 
 Rules:
 - Green is an **accent**, not a fill for everything: CTAs, one word in a heading, the current role, and three full-bleed bands (Achievements, Contact, Footer).
+- Gold means **won**, and appears only on awards and won contests.
 - On green, text is `--color-on-accent`; secondary text on green uses `opacity: .85`, never a grey.
 - Section backgrounds alternate cream / white with a 1px `--color-line` border between them. Green bands break the rhythm on purpose.
 
@@ -155,6 +166,17 @@ Full spec in `docs/PROJECTS_SECTION.md`. White section, top and bottom borders; 
 - **Touch (`hover: none`):** pinned summary and carousel panel always open.
 - Click on either opens the project pop-up from that element.
 
+### 04 Achievements ✅
+
+Full spec in `docs/ACHIEVEMENTS_SECTION.md`. Full-bleed green band, padding `96px 24px`. Header: label (cream at .85), H2 "Awards & hackathons", one-liner "Not every lesson is on the map." on the right. Content comes from `achievements.json`.
+
+- **Award cards:** grid `repeat(auto-fit, minmax(260px, 1fr))`, gap 16, cream, radius 22. Gold kicker, title 30px, 36px gold trophy badge. An invisible ghost sets the slot's height, so the grid never moves. A photo sits blurred behind the text under `--color-veil`.
+- **Card hover / focus:** gold border, `--shadow-award-hover`, badge tilts (`--ease-spring`). Cards with a photo unroll to exactly twice their height over the rows below (`.5s`), with the sharp photo in the top half. `z-index` drops only after the card has collapsed. An image path that doesn't resolve counts as no photo.
+- **Rows:** "Also competed in" and "Took part in", newest first, one hairline above the first row only. Fixed 168px label (above the strip at ≤640px); the chip strip scrolls sideways with a 48px right-edge fade.
+- **Chips:** 15px outline pills, min height 44, years in mono 12. Hover / focus / open: cream fill, ink text. Won: gold border, `--color-gold-tint`, trophy, years in `--color-gold-soft`, which turn `--color-gold-dark` on the cream fill.
+- **Pop-over:** teleported to `<body>`, 300px, radius 16, `--shadow-popover`, 12px above the chip and kept 16px inside the viewport. It flips below the chip when there's no room above, and the arrow follows the chip. Rises 6px, 180ms. Opens on mouse hover, keyboard focus or tap. Closes 140ms after the pointer leaves, and on Esc, tap outside, page scroll or its own row scrolling.
+- **Keyboard:** Tab from an open chip enters the pop-over's link, then continues to the next chip.
+
 ### Project pop-up ✅
 
 Full spec, data schema and behaviour in `docs/PROJECT_POPUP.md`. Opens from a project box or the BitSpace lane. Every block renders only when its data exists.
@@ -172,7 +194,6 @@ Placeholder in the same shell: kind pill, title, subtitle, dashed "Under constru
 
 ### Drafts (🟡 — will be redesigned)
 
-- **04 Achievements**: green band; three cream cards ("WINNER · YEAR", event name, one-line placeholder); "Also competed in" row of outline chips.
 - **05 Skills**: two cards — "Core strengths" (accent, translucent chips) and "Also worked with" (white, tint chips).
 - **06 Gallery**: grid `auto-fill minmax(260px,1fr)`, rows 220px, some tiles span 2; captions as white chips bottom-left.
 - **07 Contact**: placeholder — big "Let's build something." + email button + dashed area.

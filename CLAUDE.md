@@ -35,8 +35,11 @@ npm run preview   # serve the built output
 | Experience timeline logic (the complex part) | `docs/TIMELINE.md` |
 | Project pop-up (data schema, behaviour) | `docs/PROJECT_POPUP.md` |
 | Projects section | `docs/PROJECTS_SECTION.md` |
-| Content data | `src/assets/JSONs/experience.json`, `src/assets/JSONs/projects_education.json` (education), `src/assets/JSONs/projects/<id>.json` (one per project) |
+| Content data | `src/assets/JSONs/experience.json`, `src/assets/JSONs/projects_education.json` (education), `src/assets/JSONs/projects/<id>.json` (one per project), `src/assets/JSONs/achievements.json` |
+| Achievements section | `docs/ACHIEVEMENTS_SECTION.md` |
 | Project assets | `public/projects/<id>/` — no heavy videos: they go on YouTube |
+| Achievement photos | `public/achievements/` |
+| Open questions | `docs/TODO.md` |
 | Design reference (working prototype) | `docs/design-reference/portfolio-v2.dc.html` |
 | Old requirements | `website_requisites.md` — older notes; if it conflicts with `DESIGN.md`, `DESIGN.md` wins |
 
@@ -73,6 +76,7 @@ src/
                ProjectBox.vue  TimelineAxis.vue  EdgeScrollZone.vue
     project/   ProjectDetail.vue  ProjectMedia.vue  YouTubeLite.vue  ProjectMiniTimeline.vue
                PinnedProjectCard.vue  ProjectCarousel.vue  ProjectCarouselItem.vue  ProjectSkillChips.vue
+    achievements/  AwardCard.vue  EventRow.vue  EventChip.vue  EventPopover.vue
     ui/        BaseButton.vue  IconButton.vue  SectionHeader.vue  DetailModal.vue  DetailHeader.vue  icons/
   composables/
     useTimelineScale.js       # dates → x positions (pure, unit-testable)
@@ -80,6 +84,8 @@ src/
     useEdgeScroll.js          # hover-edge scrolling, step buttons, drag-to-scroll
     useDetailModal.js         # open/switch/close state and #project/<id> history
     useProjects.js            # loads and validates the project JSONs
+    useAchievements.js        # loads achievements.json: sorting, years label, won flag
+    useEventPopover.js        # the pop-over shared by the achievement chips
   utils/                      # dates.js (shared with the timeline), media.js
 ```
 
@@ -94,7 +100,7 @@ This is a guide, not a contract — keep it simple and don't over-split.
 | 01 | About | ✅ Final | |
 | 02 | Experience timeline | ✅ Final | See `docs/TIMELINE.md` |
 | 03 | Projects | ✅ Final | Pinned cards + carousel. See `docs/PROJECTS_SECTION.md` |
-| 04 | Achievements | 🟡 Draft | |
+| 04 | Achievements | ✅ Final | Award cards + chip rows + pop-over. See `docs/ACHIEVEMENTS_SECTION.md` |
 | 05 | Skills | 🟡 Draft | |
 | 06 | Gallery | 🟡 Draft | |
 | 07 | Contact | ⬜ Placeholder | To be designed |
