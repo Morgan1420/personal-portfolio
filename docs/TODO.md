@@ -17,7 +17,15 @@ Things waiting on Jan. Remove an entry once it's decided, and record the outcome
 - [ ] **What should `projectId` and `url` do on an award?** They're in the schema, but the spec doesn't show them anywhere and they're all `null`, so nothing uses them yet.
 - [ ] **Check by eye.** How the unroll and the pop-over rise feel with a real pointer, and on a real phone.
 
+## Skills section
+
+- [ ] **Near-duplicates kept apart.** `USRP X440` and `SDR`, or `Web development` and `Vue`, are separate chips because no alias joins them. Add `aliases` or `hidden` in `skills.json` to merge or drop any you'd rather not show.
+- [ ] **Check by eye.** How the five speeds and directions feel together, and on a real phone. They run per frame, as specified, so a 120Hz screen moves them twice as fast as a 60Hz one, and the carousel too.
+
 ## Content still missing
+
+- [ ] `skills.json`: MATLAB's `note` is still in `[brackets]`.
+- [ ] Skills with no project yet show "Not linked to a project yet": add a `note` to the ones that should explain themselves.
 
 - [ ] `achievements.json`: every description in `[brackets]`, the `[City]` values, AESSBot's `[Competition type]`, and the `[Acceleration program]` and `[Bootcamp]` entries.
 

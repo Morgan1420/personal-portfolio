@@ -83,7 +83,7 @@ Mono is the "data voice": section numbers, dates, durations, tags, codes (EN, CA
 
 ### Radii
 
-pill `999px` · xl `28px` (hero photo, modal) · card `22px` · md `20px` · tile `18px` (pop-up cards, carousel items) · sm `16px` · xs `14px` · lane `12px` · logo `10px`.
+pill `999px` · xl `28px` (hero photo, modal) · card `22px` · md `20px` · tile `18px` (pop-up cards, carousel items) · sm `16px` · xs `14px` · lane `12px` · logo `10px` · xxs `8px` (rows inside the chip pop-over).
 
 ### Motion
 
@@ -177,6 +177,15 @@ Full spec in `docs/ACHIEVEMENTS_SECTION.md`. Full-bleed green band, padding `96p
 - **Pop-over:** teleported to `<body>`, 300px, radius 16, `--shadow-popover`, 12px above the chip and kept 16px inside the viewport. It flips below the chip when there's no room above, and the arrow follows the chip. Rises 6px, 180ms. Opens on mouse hover, keyboard focus or tap. Closes 140ms after the pointer leaves, and on Esc, tap outside, page scroll or its own row scrolling.
 - **Keyboard:** Tab from an open chip enters the pop-over's link, then continues to the next chip.
 
+### 05 Skills ✅
+
+Full spec in `docs/SKILLS_SECTION.md`. Cream, padding `96px 0`. Header in the container: label, H2 "What I work with". The list merges `skills.json`, every project's `skills` and `experience.json`, through aliases and `hidden`, skipping `[…]` placeholders, sorted A→Z and dealt round-robin into 5 rows.
+
+- **Rows:** full-bleed, 20px between chips, 64px edge fades. Rows 1, 3, 5 move left → right and rows 2, 4 right → left, at `.42 / .50 / .36 / .46 / .40` px per frame. Each set is rendered 4 times; only the first copy is reachable by keyboard and screen readers.
+- **Pausing:** each row stops on its own for pointer over it, keyboard focus, touch or its chip's open pop-over. All stop while a project pop-up is open, and off-screen. No movement with reduced motion: rows are plain scrollers. They share one animation loop with the projects carousel (`useMarquee`).
+- **Chips:** pills `10px 18px`, 16/500. Featured: accent fill, cream text. Others: white, ink, 1px line. Hover / focus / open: lifts 2px, `--shadow-chip-hover`, accent border. Keyboard focus adds the outline, and lifts the fade on that row.
+- **Pop-over:** the same one as Achievements. Type pill ("Core skill" / "Skill"), name, "Used in N projects" or "Not linked to a project yet", note, then a line and one 44px row per project: title on the left, org + "→" on the right, `--color-tint` on hover. A row closes the pop-over and opens that project, growing from the row. A marquee scrolling doesn't close the pop-over.
+
 ### Project pop-up ✅
 
 Full spec, data schema and behaviour in `docs/PROJECT_POPUP.md`. Opens from a project box or the BitSpace lane. Every block renders only when its data exists.
@@ -194,7 +203,6 @@ Placeholder in the same shell: kind pill, title, subtitle, dashed "Under constru
 
 ### Drafts (🟡 — will be redesigned)
 
-- **05 Skills**: two cards — "Core strengths" (accent, translucent chips) and "Also worked with" (white, tint chips).
 - **06 Gallery**: grid `auto-fill minmax(260px,1fr)`, rows 220px, some tiles span 2; captions as white chips bottom-left.
 - **07 Contact**: placeholder — big "Let's build something." + email button + dashed area.
 - **Footer**: green, top hairline at 25% cream, © line + links (mono 13).

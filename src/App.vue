@@ -5,6 +5,8 @@ import AboutSection from './components/sections/AboutSection.vue'
 import ExperienceSection from './components/sections/ExperienceSection.vue'
 import ProjectsSection from './components/sections/ProjectsSection.vue'
 import AchievementsSection from './components/sections/AchievementsSection.vue'
+import SkillsSection from './components/sections/SkillsSection.vue'
+import EventPopover from './components/achievements/EventPopover.vue'
 import DetailModal from './components/ui/DetailModal.vue'
 </script>
 
@@ -16,6 +18,8 @@ import DetailModal from './components/ui/DetailModal.vue'
     <ExperienceSection />
     <ProjectsSection />
     <AchievementsSection />
+    <SkillsSection />
   </main>
+  <EventPopover />
   <DetailModal />
 </template>

@@ -91,6 +91,14 @@ a{color:#1E4D3A}a:hover{color:#123326}
 /* Projects: carousel */
 .car-vp{scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,transparent,#000 48px,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(to right,transparent,#000 48px,#000 calc(100% - 48px),transparent)}
 .car-vp::-webkit-scrollbar{display:none}
+/* Skills marquee */
+.skl-vp{scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,transparent,#000 64px,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(to right,transparent,#000 64px,#000 calc(100% - 64px),transparent)}
+.skl-vp::-webkit-scrollbar{display:none}
+.skill-btn{transition:translate .2s ease,box-shadow .2s ease,border-color .2s ease}
+.skill-btn:hover,.skill-btn:focus-visible{translate:0 -2px;box-shadow:0 8px 18px rgba(20,32,25,.12);border-color:var(--accent,#1E4D3A) !important;outline:none}
+.tip-use{transition:background-color .15s ease}
+.tip-use:hover,.tip-use:focus-visible{background:#E6EEE8 !important}
+@media (prefers-reduced-motion: reduce){.skill-btn{transition:none}}
 .car-item{transition:border-color .25s ease,box-shadow .25s ease}
 .car-item:hover,.car-item:focus-visible{border-color:var(--accent,#1E4D3A) !important;box-shadow:0 12px 28px rgba(20,32,25,.12)}
 .car-item:focus-visible{outline:2px solid var(--accent,#1E4D3A);outline-offset:3px}
@@ -489,39 +497,25 @@ a{color:#1E4D3A}a:hover{color:#123326}
   </section>
 
   <!-- SKILLS -->
-  <section id="skills" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px">
-    <p style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: {{accent}}">05 — Skills</p>
-    <h2 style="margin: 0 0 40px; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(36px, 4.5vw, 52px); line-height: 1.05; letter-spacing: -0.02em">What I work with</h2>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px">
-      <div style="background: {{accent}}; color: #F6F5F0; border-radius: 22px; padding: 32px">
-        <h3 style="margin: 0 0 6px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px">Core strengths</h3>
-        <p style="margin: 0 0 22px; font-size: 15px; opacity: 0.85">What I use day to day.</p>
-        <div style="display: flex; flex-wrap: wrap; gap: 10px">
-          <span style="padding: 8px 14px; border-radius: 999px; background: rgba(246,245,240,0.14); font-size: 15px; font-weight: 500">GNU/Linux</span>
-          <span style="padding: 8px 14px; border-radius: 999px; background: rgba(246,245,240,0.14); font-size: 15px; font-weight: 500">Git &amp; GitHub</span>
-          <span style="padding: 8px 14px; border-radius: 999px; background: rgba(246,245,240,0.14); font-size: 15px; font-weight: 500">C / C++</span>
-          <span style="padding: 8px 14px; border-radius: 999px; background: rgba(246,245,240,0.14); font-size: 15px; font-weight: 500">Python</span>
-          <span style="padding: 8px 14px; border-radius: 999px; background: rgba(246,245,240,0.14); font-size: 15px; font-weight: 500">Web development</span>
-          <span style="padding: 8px 14px; border-radius: 999px; background: rgba(246,245,240,0.14); font-size: 15px; font-weight: 500">React Native</span>
-          <span style="padding: 8px 14px; border-radius: 999px; background: rgba(246,245,240,0.14); font-size: 15px; font-weight: 500">Public pitching</span>
-          <span style="padding: 8px 14px; border-radius: 999px; background: rgba(246,245,240,0.14); font-size: 15px; font-weight: 500">Entrepreneurship</span>
+  <section id="skills" style="padding: 96px 0">
+    <div style="max-width: 1200px; margin: 0 auto 40px; padding: 0 24px">
+      <p style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: {{accent}}">05 — Skills</p>
+      <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(36px, 4.5vw, 52px); line-height: 1.05; letter-spacing: -0.02em">What I work with</h2>
+    </div>
+
+    <!-- Skills marquee: 5 rows, alternating direction (rows 1, 3, 5 move left → right; 2, 4 right → left) -->
+    <div role="region" aria-label="Skills" style="display: flex; flex-direction: column; gap: 12px">
+      <sc-for list="{{skillRows}}" as="row" hint-placeholder-count="5">
+        <div class="skl-vp" ref="{{row.ref}}" onMouseEnter="{{row.pause}}" onMouseLeave="{{row.resume}}" onFocus="{{row.pause}}" onBlur="{{row.resume}}" onTouchStart="{{row.pause}}" style="overflow-x: auto; overflow-y: hidden; padding: 4px 0">
+          <ul style="margin: 0; padding: 0 24px; list-style: none; display: flex; align-items: center; gap: 10px; width: max-content">
+            <sc-for list="{{row.items}}" as="sk" hint-placeholder-count="8">
+              <li class="skill-chip" aria-hidden="{{sk.hidden}}">
+                <button type="button" class="skill-btn" tabindex="{{sk.tab}}" onMouseEnter="{{sk.show}}" onMouseLeave="{{sk.hide}}" onFocus="{{sk.show}}" onBlur="{{sk.hide}}" onClick="{{sk.toggle}}" style="display: inline-flex; align-items: center; margin: 0; padding: 10px 18px; border-radius: 999px; border: 1px solid {{sk.border}}; background: {{sk.bg}}; color: {{sk.fg}}; font: inherit; font-size: 16px; font-weight: 500; white-space: nowrap; cursor: default">{{sk.name}}</button>
+              </li>
+            </sc-for>
+          </ul>
         </div>
-      </div>
-      <div style="background: #FFFFFF; border: 1px solid #DEE2DA; border-radius: 22px; padding: 32px">
-        <h3 style="margin: 0 0 6px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px">Also worked with</h3>
-        <p style="margin: 0 0 22px; font-size: 15px; color: #4A564E">Hands-on experience from projects and internships.</p>
-        <div style="display: flex; flex-wrap: wrap; gap: 10px">
-          <span style="padding: 8px 14px; border-radius: 999px; background: #E6EEE8; color: #142019; font-size: 15px; font-weight: 500">MATLAB</span>
-          <span style="padding: 8px 14px; border-radius: 999px; background: #E6EEE8; color: #142019; font-size: 15px; font-weight: 500">Signal processing</span>
-          <span style="padding: 8px 14px; border-radius: 999px; background: #E6EEE8; color: #142019; font-size: 15px; font-weight: 500">TensorFlow</span>
-          <span style="padding: 8px 14px; border-radius: 999px; background: #E6EEE8; color: #142019; font-size: 15px; font-weight: 500">Electronics</span>
-          <span style="padding: 8px 14px; border-radius: 999px; background: #E6EEE8; color: #142019; font-size: 15px; font-weight: 500">PCB fabrication &amp; soldering</span>
-          <span style="padding: 8px 14px; border-radius: 999px; background: #E6EEE8; color: #142019; font-size: 15px; font-weight: 500">Embedded systems</span>
-          <span style="padding: 8px 14px; border-radius: 999px; background: #E6EEE8; color: #142019; font-size: 15px; font-weight: 500">Transmission-line theory</span>
-          <span style="padding: 8px 14px; border-radius: 999px; background: #E6EEE8; color: #142019; font-size: 15px; font-weight: 500">SDRs</span>
-          <span style="padding: 8px 14px; border-radius: 999px; background: #E6EEE8; color: #142019; font-size: 15px; font-weight: 500">Ethical hacking</span>
-        </div>
-      </div>
+      </sc-for>
     </div>
   </section>
 
@@ -603,6 +597,13 @@ a{color:#1E4D3A}a:hover{color:#123326}
       <sc-if value="{{tip.hasEditions}}" hint-placeholder-val="{{ false }}">
         <span style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px">
           <sc-for list="{{tip.editions}}" as="ed" hint-placeholder-count="3"><span style="padding: 2px 8px; border-radius: 999px; border: 1px solid {{ed.border}}; background: {{ed.bg}}; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: {{ed.fg}}">{{ed.y}}</span></sc-for>
+        </span>
+      </sc-if>
+      <sc-if value="{{tip.hasUses}}" hint-placeholder-val="{{ false }}">
+        <span style="display: flex; flex-direction: column; margin: 2px -8px 0; padding-top: 6px; border-top: 1px solid #DEE2DA">
+          <sc-for list="{{tip.uses}}" as="u" hint-placeholder-count="2">
+            <button type="button" class="tip-use" onClick="{{u.open}}" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 36px; margin: 0; padding: 0 8px; border: none; border-radius: 8px; background: transparent; color: #142019; font: inherit; font-size: 14px; font-weight: 600; text-align: left; cursor: pointer"><span>{{u.title}}</span><span style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 400; color: #4A564E">{{u.ctx}} →</span></button>
+          </sc-for>
         </span>
       </sc-if>
       <sc-if value="{{tip.hasUrl}}" hint-placeholder-val="{{ false }}"><a href="{{tip.url}}" target="_blank" rel="noopener" style="align-self: flex-start; margin-top: 2px; font-weight: 600; font-size: 14px; color: {{accent}}">Visit website ↗</a></sc-if>
@@ -884,6 +885,7 @@ class Component extends DCLogic {
     if (this.reducedMotion()) return;
     this.carPos = 0;
     const SPEED = 0.45; // px per frame
+    const SKILL_COPIES = 4; // each skills row is rendered 4× so it always overflows the screen
     const tick = () => {
       const c = this.car;
       if (c && !this.carPaused && !this.state.pop) {
@@ -896,6 +898,19 @@ class Component extends DCLogic {
           c.scrollLeft = this.carPos;
         }
       }
+      // Skills marquee rows: each row has its own speed/direction and pauses on its own
+      (this.sklRows || []).forEach((r) => {
+        if (!r || !r.el || r.paused || this.state.pop) return;
+        const chips = r.el.querySelectorAll('.skill-chip');
+        const m = chips.length / SKILL_COPIES;
+        if (m < 1) return;
+        const setW = chips[m].offsetLeft - chips[0].offsetLeft;
+        if (r.pos == null) r.pos = r.dir > 0 ? setW : 0;
+        r.pos += r.dir > 0 ? -r.speed : r.speed; // dir > 0: content moves left → right
+        if (r.pos <= 0) r.pos += setW;
+        if (r.pos >= setW * 2) r.pos -= setW;
+        r.el.scrollLeft = r.pos;
+      });
       this.carRaf = requestAnimationFrame(tick);
     };
     this.carRaf = requestAnimationFrame(tick);
@@ -2013,6 +2028,94 @@ class Component extends DCLogic {
     const at = this.state.achTip;
     const tip = at ? { ...at.tip, x: at.x, y: at.y, hasDescription: has(at.tip.description), hasMeta: has(at.tip.meta) } : null;
 
+    // ---------- Skills: everything from projects + experience + skills.json extras ----------
+    const SKILLS_EXTRA = {
+      // "featured": true = highlighted chip; "aliases" merge spellings coming from other files
+      skills: [
+        { name: 'GNU/Linux', featured: true, aliases: ['Linux'] },
+        { name: 'Git & GitHub', featured: true },
+        { name: 'C / C++', featured: true, aliases: ['C', 'C++'] },
+        { name: 'Python', featured: true },
+        { name: 'Web development', featured: true },
+        { name: 'React Native' },
+        { name: 'Public pitching', featured: true },
+        { name: 'Entrepreneurship', featured: true },
+        { name: 'MATLAB', note: '[Where you learned or used it — e.g. signal-processing coursework at UAB]' },
+        { name: 'Signal processing' },
+        { name: 'TensorFlow' },
+        { name: 'Electronics' },
+        { name: 'PCB fabrication & soldering' },
+        { name: 'Embedded systems', aliases: ['Embedded firmware'] },
+        { name: 'Transmission-line theory' },
+        { name: 'SDR', aliases: ['SDRs'] },
+        { name: 'Ethical hacking' }
+      ],
+      hidden: []
+    };
+    const XP_SKILLS = []; // experience.json skills (empty for now)
+    const canon = {};
+    const skillMap = new Map();
+    const keyOf = (n) => String(n).trim().toLowerCase();
+    SKILLS_EXTRA.skills.forEach((s) => {
+      canon[keyOf(s.name)] = s.name;
+      (s.aliases || []).forEach((a) => { canon[keyOf(a)] = s.name; });
+    });
+    const noteOf = {};
+    SKILLS_EXTRA.skills.forEach((s) => { if (s.note) noteOf[keyOf(s.name)] = s.note; });
+    const addSkill = (raw, featured, use) => {
+      if (!has(raw) || /^\s*\[.*\]\s*$/.test(raw)) return; // skip "[Skill]" placeholders
+      const name = canon[keyOf(raw)] || String(raw).trim();
+      const k = keyOf(name);
+      if ((SKILLS_EXTRA.hidden || []).map(keyOf).includes(k)) return;
+      const prev = skillMap.get(k) || { name, featured: false, uses: [] };
+      prev.featured = !!(featured || prev.featured);
+      if (use && !prev.uses.some((u) => u.id === use.id)) prev.uses.push(use);
+      skillMap.set(k, prev);
+    };
+    SKILLS_EXTRA.skills.forEach((s) => addSkill(s.name, s.featured));
+    PROJECTS.forEach((p) => (p.skills || []).forEach((s) => addSkill(s, false, { id: p.id, title: p.title, org: (J.find((j) => j.key === p.experienceId) || {}).org })));
+    XP_SKILLS.forEach((s) => addSkill(s));
+    const skillBase = Array.from(skillMap.values())
+      .sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }))
+      .map((s, k) => {
+        const n = s.uses.length;
+        const note = noteOf[keyOf(s.name)] || '';
+        return {
+          id: 'skill-' + k, name: s.name, featured: s.featured,
+          bg: s.featured ? accent : '#FFFFFF',
+          fg: s.featured ? '#F6F5F0' : '#142019',
+          border: s.featured ? accent : '#DEE2DA',
+          tip: {
+            type: s.featured ? 'Core skill' : 'Skill', name: s.name, years: '',
+            meta: n ? 'Used in ' + n + (n === 1 ? ' project' : ' projects') : (note ? '' : 'Not linked to a project yet'),
+            description: note, editions: [], hasEditions: false, won: false, result: '',
+            img: '', hasImg: false, focus: 'center', url: '', hasUrl: false,
+            uses: s.uses.map((u) => ({
+              title: u.title, ctx: u.org ? u.org.split(' · ')[0] : 'Personal',
+              open: (e) => { clearTimeout(this.tipT); this.setState({ achTip: null }); this.openProject(u.id, e); }
+            })),
+            hasUses: n > 0
+          }
+        };
+      });
+    // 5 rows, filled round-robin so each row mixes the alphabet and featured chips
+    const ROWS = 5, COPIES = 4;
+    const ROW_SPEED = [0.42, 0.5, 0.36, 0.46, 0.4];
+    if (!this.sklRows) this.sklRows = [];
+    const skillRows = Array.from({ length: ROWS }, (_, r) => {
+      if (!this.sklRows[r]) this.sklRows[r] = { el: null, pos: null, paused: false, dir: r % 2 === 0 ? 1 : -1, speed: ROW_SPEED[r] };
+      const st = this.sklRows[r];
+      const base = skillBase.filter((_, k) => k % ROWS === r);
+      const items = [];
+      for (let c = 0; c < COPIES; c++) base.forEach((s) => items.push(tipHandlers({ ...s, id: s.id + (c ? '-c' + c : ''), hidden: c > 0, tab: c > 0 ? -1 : 0 })));
+      return {
+        items,
+        ref: (el) => { st.el = el; },
+        pause: () => { st.paused = true; },
+        resume: () => { st.paused = false; if (st.el) st.pos = st.el.scrollLeft; }
+      };
+    });
+
     // ---------- Projects section: pinned cards + carousel ----------
     const PH = [
       { bg: '#E6EEE8', fg: '#4A564E' },
@@ -2083,6 +2186,7 @@ class Component extends DCLogic {
       pp, pe,
       pinned, carItems, carCount: carBase.length,
       awards, achRows,
+      skillRows,
       tipOpen: !!tip, tip: tip || { editions: [] },
       tipEnter: () => clearTimeout(this.tipT),
       tipLeave: () => this.hideTip(),

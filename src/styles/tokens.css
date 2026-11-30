@@ -59,7 +59,8 @@
   --shadow-item-hover: 0 12px 28px rgba(20, 32, 25, 0.12); /* carousel item */
   --shadow-award-badge: 0 4px 12px rgba(122, 92, 14, 0.35);
   --shadow-award-hover: 0 26px 56px rgba(0, 0, 0, 0.30);
-  --shadow-popover: 0 18px 44px rgba(0, 0, 0, 0.30); /* achievement chip pop-over */
+  --shadow-popover: 0 18px 44px rgba(0, 0, 0, 0.30); /* chip pop-over */
+  --shadow-chip-hover: 0 8px 18px rgba(20, 32, 25, 0.12); /* skill chip */
 
   /* Typography */
   --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
@@ -96,6 +97,7 @@
   --radius-xs: 14px;   /* project boxes, badges, menus */
   --radius-lane: 12px; /* timeline lanes, icon tiles */
   --radius-logo: 10px; /* JM badge */
+  --radius-xxs: 8px;   /* rows inside the chip pop-over */
 
   /* Motion */
   --ease-out: cubic-bezier(.2, .7, .2, 1);

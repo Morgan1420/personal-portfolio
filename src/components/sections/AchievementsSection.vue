@@ -1,7 +1,6 @@
 <script setup>
 import { awards, contests, programs } from '../../composables/useAchievements.js'
 import AwardCard from '../achievements/AwardCard.vue'
-import EventPopover from '../achievements/EventPopover.vue'
 import EventRow from '../achievements/EventRow.vue'
 </script>
 
@@ -23,7 +22,6 @@ import EventRow from '../achievements/EventRow.vue'
         <EventRow v-if="programs.length" class="achievements__row" label="Took part in" :items="programs" />
       </div>
     </div>
-    <EventPopover />
   </section>
 </template>
 

@@ -1,9 +1,18 @@
 <script setup>
-// Teleported to <body>: the chip strips clip vertically — ACHIEVEMENTS_SECTION.md §5.
+// Teleported to <body>: the chip rows clip vertically. Shared by achievement and
+// skill chips — ACHIEVEMENTS_SECTION.md §5, SKILLS_SECTION.md §4.
 import { ref, watch } from 'vue'
+import { useDetailModal } from '../../composables/useDetailModal.js'
 import { useEventPopover } from '../../composables/useEventPopover.js'
 
-const { open, element, popoverHandlers, onLinkKeydown } = useEventPopover()
+const { open, element, popoverHandlers, close } = useEventPopover()
+const { openProject } = useDetailModal()
+
+function openUse(use, event) {
+  // The row is about to disappear, so focus comes back to the chip when the project closes
+  openProject(use.projectId, { trigger: event.currentTarget, fallback: open.value.chip })
+  close()
+}
 
 const imageFailed = ref(false)
 watch(
@@ -48,7 +57,14 @@ watch(
         </li>
       </ul>
 
-      <a v-if="open.item.url" class="popover__link" :href="open.item.url" target="_blank" rel="noopener" @keydown="onLinkKeydown">Visit website ↗</a>
+      <div v-if="open.item.uses?.length" class="popover__uses">
+        <button v-for="use in open.item.uses" :key="use.projectId" type="button" class="use" @click="openUse(use, $event)">
+          <span>{{ use.title }}</span>
+          <span class="use__org">{{ use.org }} →</span>
+        </button>
+      </div>
+
+      <a v-if="open.item.url" class="popover__link" :href="open.item.url" target="_blank" rel="noopener">Visit website ↗</a>
 
       <span class="popover__arrow" aria-hidden="true"></span>
     </div>
@@ -178,6 +194,50 @@ watch(
   background: var(--color-gold-bg);
   border-color: var(--color-gold);
   color: var(--color-gold-text);
+}
+
+.popover__uses {
+  margin: 2px -8px 0;
+  padding-top: 6px;
+  border-top: 1px solid var(--color-line);
+  display: flex;
+  flex-direction: column;
+}
+
+.use {
+  min-height: 44px;
+  margin: 0;
+  padding: 0 8px;
+  border: none;
+  border-radius: var(--radius-xxs);
+  background: transparent;
+  color: var(--color-ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease;
+}
+
+.use:hover,
+.use:focus-visible {
+  background: var(--color-tint);
+}
+
+.use:focus-visible {
+  outline-offset: -2px; /* the row is as wide as the pop-over allows */
+}
+
+.use__org {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  font-weight: 400;
+  color: var(--color-muted);
 }
 
 .popover__link {

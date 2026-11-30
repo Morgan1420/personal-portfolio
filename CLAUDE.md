@@ -35,8 +35,9 @@ npm run preview   # serve the built output
 | Experience timeline logic (the complex part) | `docs/TIMELINE.md` |
 | Project pop-up (data schema, behaviour) | `docs/PROJECT_POPUP.md` |
 | Projects section | `docs/PROJECTS_SECTION.md` |
-| Content data | `src/assets/JSONs/experience.json`, `src/assets/JSONs/projects_education.json` (education), `src/assets/JSONs/projects/<id>.json` (one per project), `src/assets/JSONs/achievements.json` |
+| Content data | `src/assets/JSONs/experience.json`, `src/assets/JSONs/projects_education.json` (education), `src/assets/JSONs/projects/<id>.json` (one per project), `src/assets/JSONs/achievements.json`, `src/assets/JSONs/skills.json` |
 | Achievements section | `docs/ACHIEVEMENTS_SECTION.md` |
+| Skills section | `docs/SKILLS_SECTION.md` |
 | Project assets | `public/projects/<id>/` — no heavy videos: they go on YouTube |
 | Achievement photos | `public/achievements/` |
 | Open questions | `docs/TODO.md` |
@@ -60,7 +61,7 @@ The design was iterated in a visual prototype first. `docs/design-reference/port
 
 ```
 src/
-  App.vue                     # page composition: NavBar + sections + footer + DetailModal
+  App.vue                     # page composition: NavBar + sections + footer + EventPopover + DetailModal
   main.js
   styles/
     tokens.css                # design tokens (CSS custom properties)
@@ -77,6 +78,7 @@ src/
     project/   ProjectDetail.vue  ProjectMedia.vue  YouTubeLite.vue  ProjectMiniTimeline.vue
                PinnedProjectCard.vue  ProjectCarousel.vue  ProjectCarouselItem.vue  ProjectSkillChips.vue
     achievements/  AwardCard.vue  EventRow.vue  EventChip.vue  EventPopover.vue
+    skills/    SkillMarqueeRow.vue  SkillChip.vue
     ui/        BaseButton.vue  IconButton.vue  SectionHeader.vue  DetailModal.vue  DetailHeader.vue  icons/
   composables/
     useTimelineScale.js       # dates → x positions (pure, unit-testable)
@@ -85,7 +87,9 @@ src/
     useDetailModal.js         # open/switch/close state and #project/<id> history
     useProjects.js            # loads and validates the project JSONs
     useAchievements.js        # loads achievements.json: sorting, years label, won flag
-    useEventPopover.js        # the pop-over shared by the achievement chips
+    useEventPopover.js        # the pop-over shared by the achievement and skill chips
+    useSkills.js              # merges every skills source: aliases, uses, rows
+    useMarquee.js             # shared auto-scroll loop: skills rows + projects carousel
   utils/                      # dates.js (shared with the timeline), media.js
 ```
 
@@ -101,7 +105,7 @@ This is a guide, not a contract — keep it simple and don't over-split.
 | 02 | Experience timeline | ✅ Final | See `docs/TIMELINE.md` |
 | 03 | Projects | ✅ Final | Pinned cards + carousel. See `docs/PROJECTS_SECTION.md` |
 | 04 | Achievements | ✅ Final | Award cards + chip rows + pop-over. See `docs/ACHIEVEMENTS_SECTION.md` |
-| 05 | Skills | 🟡 Draft | |
+| 05 | Skills | ✅ Final | 5 marquee rows + shared pop-over. See `docs/SKILLS_SECTION.md` |
 | 06 | Gallery | 🟡 Draft | |
 | 07 | Contact | ⬜ Placeholder | To be designed |
 | — | Project pop-up | ✅ Final | See `docs/PROJECT_POPUP.md` |

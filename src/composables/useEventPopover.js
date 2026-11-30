@@ -1,4 +1,4 @@
-// The one pop-over shared by all achievement chips — docs/ACHIEVEMENTS_SECTION.md §5.
+// The one pop-over shared by the achievement and skill chips — docs/ACHIEVEMENTS_SECTION.md §5.
 import { nextTick, shallowRef } from 'vue'
 
 const WIDTH = 300
@@ -77,9 +77,14 @@ async function show(item, chip) {
 // ---- Global closers, only while open ----
 function onScroll(event) {
   const target = event.target
+  const chip = open.value?.chip
   const isPage = target === document || target === document.documentElement
-  const isOwnRow = target === open.value?.chip.closest('[data-event-strip]')
-  if (!isPage && !isOwnRow) return // the projects carousel scrolls constantly
+  if (!isPage && !target.contains?.(chip)) return // the carousel and the other marquees scroll constantly
+  // Dragging a marquee by hand moves the chip: the pop-over goes with it
+  if (!isPage && target !== chip.closest('[data-event-strip]')) {
+    place()
+    return
+  }
   if (performance.now() < settleUntil) {
     settleUntil = performance.now() + SETTLE
     place()
@@ -112,10 +117,13 @@ function removeListeners() {
   document.removeEventListener('pointerdown', onPointerdown)
 }
 
+const focusables = () => [...(element.value?.querySelectorAll('a, button') ?? [])]
+
 // ---- Chip ----
 /** The browser leaves a focused chip alone if it fits the strip, even when it sits under the right-edge fade. */
 function revealFromFade(chip) {
   const strip = chip.closest('[data-event-strip]')
+  if (!strip) return
   const hidden = chip.getBoundingClientRect().right - (strip.getBoundingClientRect().right - FADE)
   if (hidden > 0) strip.scrollLeft += hidden
 }
@@ -143,13 +151,13 @@ function chipHandlers(item) {
       if (open.value?.chip === event.currentTarget) close()
       else show(item, event.currentTarget)
     },
-    // The pop-over lives outside the tab order: Tab steps into its link, then on to the next chip
+    // The pop-over lives outside the tab order: Tab steps through its links, then on to the next chip
     keydown(event) {
       if (event.key !== 'Tab' || event.shiftKey || open.value?.chip !== event.currentTarget) return
-      const link = element.value?.querySelector('a')
-      if (!link) return
+      const first = focusables()[0]
+      if (!first) return
       event.preventDefault()
-      link.focus({ preventScroll: true })
+      first.focus({ preventScroll: true })
     },
   }
 }
@@ -170,17 +178,20 @@ const popoverHandlers = {
   },
   focusin: cancelHide,
   focusout(event) {
+    if (element.value?.contains(event.relatedTarget)) return
     if (event.relatedTarget !== open.value?.chip && !overPopover) scheduleHide()
+  },
+  keydown(event) {
+    if (event.key !== 'Tab' || !open.value) return
+    const links = focusables()
+    const leaving = event.shiftKey ? links[0] : links.at(-1)
+    if (document.activeElement !== leaving) return
+    // Back on the chip: Shift+Tab stops there, Tab carries on from it to the next one
+    if (event.shiftKey) event.preventDefault()
+    open.value.chip.focus({ preventScroll: true })
   },
 }
 
-function onLinkKeydown(event) {
-  if (event.key !== 'Tab' || !open.value) return
-  // Back on the chip: Shift+Tab stops there, Tab carries on from it to the next one
-  if (event.shiftKey) event.preventDefault()
-  open.value.chip.focus({ preventScroll: true })
-}
-
 export function useEventPopover() {
-  return { open, element, chipHandlers, popoverHandlers, onLinkKeydown }
+  return { open, element, chipHandlers, popoverHandlers, close }
 }
