@@ -42,6 +42,7 @@ export function useSlidingLabels(scrollerRef) {
       const tx = Math.max(tNat, Math.min(Math.max(viewL, tNat), lNat - GAP - tw))
       const lx = Math.min(lNat, Math.max(viewR - lw, tx + tw + GAP))
       t.style.transform = `translateX(${tx - tNat}px)`
+      t.style.setProperty('--slide', `${tx - tNat}px`) // lets wider children (work-box description) stay inside the box
       l.style.transform = `translateX(${lx - lNat}px)`
     }
   }

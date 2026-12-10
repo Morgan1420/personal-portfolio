@@ -12,7 +12,11 @@ defineProps({
     :ref="slide.box"
     class="work"
     :class="{ 'is-open': open, 'is-current': job.current }"
-    :style="{ left: `${job.x}px`, width: `${job.w}px` }"
+    :style="{
+      left: `${job.x}px`,
+      width: `${job.w}px`,
+      '--box-w': `${job.w}px`,
+    }"
     tabindex="0"
   >
     <div :ref="slide.t" class="work__text">
@@ -98,7 +102,13 @@ defineProps({
   letter-spacing: -0.01em;
 }
 
+/* Out of the title's flow so it can run beneath the logo (the tile ends 100px down, above it):
+   the box's inner width minus 22px each side and however far the title has slid, at most 640px. */
 .work__desc {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: min(640px, calc(var(--box-w) - 47px - var(--slide, 0px)));
   margin-top: 22px;
   font-size: var(--fs-small);
   line-height: 1.55;
@@ -118,8 +128,8 @@ defineProps({
   height: 72px;
   padding: 10px;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--color-line);
-  /* White on both the white and the green (current) box: the logos are made for light grounds */
+  /* No frame on white boxes; on the green (current) box the white tile keeps the logo readable */
+  border: 1px solid transparent;
   background: var(--color-surface);
   color: var(--color-muted);
   display: flex;
@@ -139,14 +149,14 @@ defineProps({
   object-fit: contain;
 }
 
-.work__logo--link {
+.work.is-current .work__logo--link {
   transition:
     box-shadow var(--dur) ease,
     border-color var(--dur) ease;
 }
 
-.work__logo--link:hover,
-.work__logo--link:focus-visible {
+.work.is-current .work__logo--link:hover,
+.work.is-current .work__logo--link:focus-visible {
   border-color: var(--color-accent);
   box-shadow: var(--shadow-chip-hover);
 }
