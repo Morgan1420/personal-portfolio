@@ -120,7 +120,7 @@ A 2px accent bar drawn with `background-image` that grows left→right: `backgro
 
 - Sticky, translucent cream (see table), bottom border, inner container `padding: 14px 24px`, `flex-wrap`, space-between.
 - Left: 36×36 accent square (radius 10) with "JM" (Bricolage 16, on-accent) + "Jan Moran Ricardo" (Bricolage 700, 22px, ink).
-- Right (gap 4px 22px, 15px/500): About · Experience · Projects · Achievements · Skills · Gallery (ink-2, hover underline) · **Contact** (filled pill) · **Language picker**.
+- Right (gap 4px 22px, 15px/500): About · Experience · Projects · Achievements · Skills · Gallery (hidden until the section exists) (ink-2, hover underline) · **Contact** (filled pill) · **Language picker**.
 - Order of links = order of sections on the page. If sections change, update the nav.
 
 ### Language picker ✅

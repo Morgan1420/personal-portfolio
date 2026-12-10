@@ -38,6 +38,8 @@ Things waiting on Jan. Remove an entry once it's decided, and record the outcome
 
 ## Deployment
 
+- [ ] **Share image.** `index.html` has canonical + Open Graph tags but no `og:image`; pick an image (1200×630 is the usual size) and it can be added, with `twitter:card` switched to `summary_large_image`.
+
 - [ ] **First deploy with `wrangler.jsonc`.** Go through `docs/CONTACT_SETUP.md` §2 before pushing to `main` (build/deploy commands, Worker name, workers.dev/preview toggles) and §3 after.
 - [ ] **Non-production builds of `version2`.** With `wrangler.jsonc` on the branch, they stop failing with "Missing entry-point" and start uploading preview versions instead (not live). Turn them off in the dashboard if you don't want that.
 
@@ -49,4 +51,5 @@ Things waiting on Jan. Remove an entry once it's decided, and record the outcome
 
 ## NavBar
 
-- [ ] **No mobile layout.** At 390px the nav links wrap onto three lines and cover the top of the page (the nav has no breakpoint or menu). Not part of the contact work — needs its own design decision (e.g. a menu button under ~900px).
+- [ ] **Gallery link hidden.** The section isn't on the page yet, so the link is commented out in `NavBar.vue`. Restore it together with `GallerySection`.
+- [ ] **No mobile layout — visible on launch.** At 390px the nav links wrap onto three lines and cover the top of the page (the nav has no breakpoint or menu). Not part of the contact work — needs its own design decision (e.g. a menu button under ~900px).
