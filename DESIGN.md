@@ -36,6 +36,9 @@ The visual language of jan-moran.com. Tokens live in `src/styles/tokens.css`; th
 | `--color-on-accent-border` | `rgba(246,245,240,.4)` | Chip outline on green |
 | `--color-on-accent-rule` | `rgba(246,245,240,.25)` | Hairline on green |
 | `--color-veil` | `rgba(246,245,240,.74)` | Over an award card's blurred photo |
+| `--color-on-accent-strong` | `rgba(246,245,240,.6)` | Outline button on green (LinkedIn in Contact) |
+| `--color-error` | `#A4372B` | Field errors, failed send |
+| `--color-placeholder` | `#6B756E` | Input placeholders (4.7:1 on white; the prototype's `#7C867F` fails 4.5:1) |
 
 Rules:
 - Green is an **accent**, not a fill for everything: CTAs, one word in a heading, the current role, and three full-bleed bands (Achievements, Contact, Footer).
@@ -104,7 +107,8 @@ pill `999px` · xl `28px` (hero photo, modal) · card `22px` · md `20px` · til
 | **Hero CTA (outline)** — "Download CV" | transparent, 1.5px ink border, ink text | becomes accent fill + on-accent text + accent border, grows like above |
 | **Social circle** (GitHub, LinkedIn, YouTube) | 52×52 circle, white bg, 1.5px ink border, 20px icon | accent fill, on-accent icon, 58×58, shadow |
 | **Nav "Contact"** | accent filled pill, h 44, pad 0 20 | transparent bg, accent text, inset 1.5px accent ring |
-| **Light on green** (contact email) | cream bg, ink text, h 56 | transparent, cream text, inset cream ring |
+| **Light on green** (contact email) | cream bg, ink text, h 56, pill, pad 0 28, 600/17, ↗ icon | no change (it's the main action) |
+| **Ghost on green** (contact LinkedIn) | transparent, cream text, 1.5px `--color-on-accent-strong` border, h 56 | cream fill, ink text |
 
 Hero buttons: `box-sizing: border-box`, `flex-shrink: 0`. Their row has a **fixed min-height of 64px** so growing buttons never move the content above (siblings may slide sideways — intended). All buttons: `:active { transform: scale(.96) }`.
 
@@ -186,6 +190,21 @@ Full spec in `docs/SKILLS_SECTION.md`. Cream, padding `96px 0`. Header in the co
 - **Chips:** pills `10px 18px`, 16/500. Featured: accent fill, cream text. Others: white, ink, 1px line. Hover / focus / open: lifts 2px, `--shadow-chip-hover`, accent border. Keyboard focus adds the outline, and lifts the fade on that row.
 - **Pop-over:** the same one as Achievements. Type pill ("Core skill" / "Skill"), name, "Used in N projects" or "Not linked to a project yet", note, then a line and one 44px row per project: title on the left, org + "→" on the right, `--color-tint` on hover. A row closes the pop-over and opens that project, growing from the row. A marquee scrolling doesn't close the pop-over.
 
+### 07 Contact ✅
+
+Full spec in `docs/CONTACT_SECTION.md`; backend and setup in `docs/CONTACT_SETUP.md`. Green, container padding `96px 24px 40px`.
+
+- **Header:** wraps, bottom-aligned, gap 32. Left (`flex: 1 1 480px`): label `07 — Contact` (cream, .85), H2 "Let's build / something." at `--fs-contact`, line-height 1, -0.02em; lead 18px, .9 opacity, max 460px. Right: the email button above "Message me on LinkedIn", both the same width (see Buttons).
+- **Form card:** 56px below, cream, radius 22, padding `clamp(24px, 4vw, 40px)`. Top row: H3 "Or write to me right here" (Bricolage 28) + mono 12 note. Fields Concept + Email in `repeat(auto-fit, minmax(260px, 1fr))`, gap 16, then Message (textarea, min 160px). Inputs: white, 1.5px `--color-line`, radius `--radius-lane`, min-height 48, 16px text, `--color-placeholder`; focus → accent border + `--shadow-focus-ring`; invalid → `--color-error` border and a 13px error line below. Hidden honeypot `website`.
+- **Footer row:** min-height 73 (the Turnstile widget, 300×73), wraps; left = Turnstile (Managed, light, loaded when the form is ~600px from the viewport) + privacy note 13px muted; right = the hero-style "Send message" button with a paper plane. It grows into 6px margins it already reserves, so the row never re-wraps on hover. Sending: "Sending…", disabled, `cursor: progress`.
+- **Validation (on submit):** concept required; email optional but valid; message ≥ 10 characters. Focus goes to the first invalid field; an error clears as soon as that field is edited. Submitting before Turnstile has a token shows "Please complete the security check first."
+- **Success** (only after HTTP 200, `role="status"`): replaces the form in the same card, at least the form's height. 64px check circle that pops in, a ring ripple and a drawn tick; "Message sent!" (focused); text with or without the visitor's email; "What you sent" recap (concept + message clamped to 3 lines); outline "Send another message" → empty form, focus on Concept. Reduced motion: no animation, end state shown.
+- **Failure** (`role="alert"`, `--color-error`): fields kept, focus back on the button, message with a `mailto:` link. Turnstile resets after every submit.
+
+### Footer ✅
+
+Green, container padding `0 24px 40px`. Top hairline `--color-on-accent-rule`, padding-top 24; wraps, space-between, gap 12; mono 13. Left: "© {year} Jan Moran Ricardo · with ♥ from Barcelona" (heart `role="img" aria-label="love"`). Right (`<nav aria-label="Elsewhere">`, gap 20): Email · LinkedIn · GitHub · YouTube · CV (download). Links are cream, 44px tall, thicker underline on hover/focus.
+
 ### Project pop-up ✅
 
 Full spec, data schema and behaviour in `docs/PROJECT_POPUP.md`. Opens from a project box or the BitSpace lane. Every block renders only when its data exists.
@@ -204,8 +223,6 @@ Placeholder in the same shell: kind pill, title, subtitle, dashed "Under constru
 ### Drafts (🟡 — will be redesigned)
 
 - **06 Gallery**: grid `auto-fill minmax(260px,1fr)`, rows 220px, some tiles span 2; captions as white chips bottom-left.
-- **07 Contact**: placeholder — big "Let's build something." + email button + dashed area.
-- **Footer**: green, top hairline at 25% cream, © line + links (mono 13).
 
 ---
 

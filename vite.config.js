@@ -4,4 +4,8 @@ import vue from '@vitejs/plugin-vue'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [vue()],
+  server: {
+    // Dev only: run `npx wrangler dev` alongside `npm run dev` to reach the contact API.
+    proxy: { '/api': 'http://localhost:8787' },
+  },
 })

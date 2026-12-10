@@ -3,6 +3,7 @@
 import { nextTick, reactive, ref } from 'vue'
 import { sendContact } from '../../utils/sendContact.js'
 import IconSend from '../ui/icons/IconSend.vue'
+import TurnstileWidget from './TurnstileWidget.vue'
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const FIELDS = ['concept', 'email', 'message']
@@ -16,12 +17,21 @@ const sending = ref(false)
 const failed = ref(false)
 const sent = ref(null) // { concept, email, message } once the server has confirmed
 const cardHeight = ref(0) // the form's height, kept by the success screen
+const turnstile = ref(null)
+const token = ref('') // Turnstile token, single use
+const checkMissing = ref(false) // submitted before the Turnstile check finished
+const checkUnavailable = ref(false) // the Turnstile script couldn't load
 
 function validate({ concept, email, message }) {
   errors.concept = concept ? '' : 'Give it a short title.'
   errors.email = !email || EMAIL_PATTERN.test(email) ? '' : 'That email doesn’t look right — or leave it empty.'
   errors.message = message.length >= 10 ? '' : 'A little more detail, please (10+ characters).'
   return FIELDS.find((field) => errors[field])
+}
+
+function onToken(value) {
+  token.value = value
+  if (value) checkMissing.value = false
 }
 
 function clearError(field) {
@@ -43,6 +53,7 @@ async function onSubmit() {
     message: values.message.trim(),
   }
   failed.value = false
+  checkMissing.value = false
   const firstInvalid = validate(entry)
   if (firstInvalid) {
     form.value.querySelector(`[name="${firstInvalid}"]`)?.focus()
@@ -54,14 +65,20 @@ async function onSubmit() {
     return
   }
 
+  if (!token.value) {
+    checkMissing.value = true
+    return
+  }
+
   sending.value = true
   let ok = false
   try {
-    ok = (await sendContact({ ...entry, website: values.website })).ok
+    ok = (await sendContact({ ...entry, website: values.website, turnstileToken: token.value })).ok
   } catch {
     ok = false
   }
   sending.value = false
+  turnstile.value?.reset() // a token works only once
   if (ok) {
     showSent(entry)
   } else {
@@ -162,7 +179,11 @@ async function reset() {
       <!-- Fixed height: the growing button never resizes the card -->
       <div class="card__footer">
         <div class="card__check">
-          <span class="turnstile-slot">[Cloudflare Turnstile check]</span>
+          <TurnstileWidget
+            ref="turnstile"
+            @update:token="onToken"
+            @unavailable="checkUnavailable = true"
+          />
           <span class="card__privacy">Your email is optional and only used to reply to you.</span>
         </div>
         <div class="send">
@@ -172,6 +193,12 @@ async function reset() {
           </button>
         </div>
       </div>
+
+      <p v-if="checkUnavailable" role="alert" class="card__failure">
+        The security check couldn't load, so the form can't be sent right now. Please email me at
+        <a href="mailto:jan.moran.r@gmail.com">jan.moran.r@gmail.com</a>.
+      </p>
+      <p v-else-if="checkMissing" role="alert" class="card__failure">Please complete the security check first.</p>
 
       <p v-if="failed" role="alert" class="card__failure">
         Something went wrong — your message wasn't sent. Please try again or email me at
@@ -318,7 +345,7 @@ async function reset() {
 
 /* ---- Footer row ---- */
 .card__footer {
-  min-height: 64px;
+  min-height: 73px; /* Turnstile widget height (measured 300×73); the 58px hovered button fits too */
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -331,18 +358,6 @@ async function reset() {
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
-}
-
-.turnstile-slot {
-  min-height: 40px;
-  padding: 0 14px;
-  border-radius: var(--radius-logo);
-  border: 1px dashed var(--color-line-dashed);
-  display: inline-flex;
-  align-items: center;
-  font-family: var(--font-mono);
-  font-size: var(--fs-label-sm);
-  color: var(--color-muted);
 }
 
 .card__privacy {

@@ -38,4 +38,15 @@ Things waiting on Jan. Remove an entry once it's decided, and record the outcome
 
 ## Deployment
 
-- [ ] Cloudflare's non-production builds of `version2` show a red ✗ ("Missing entry-point to Worker script or to assets directory"). It's harmless. Either turn those builds off in the dashboard, or ask for a `wrangler.jsonc`.
+- [ ] **First deploy with `wrangler.jsonc`.** Go through `docs/CONTACT_SETUP.md` §2 before pushing to `main` (build/deploy commands, Worker name, workers.dev/preview toggles) and §3 after.
+- [ ] **Non-production builds of `version2`.** With `wrangler.jsonc` on the branch, they stop failing with "Missing entry-point" and start uploading preview versions instead (not live). Turn them off in the dashboard if you don't want that.
+
+## Contact section
+
+- [ ] **New wording to approve.** Not in the spec: "Please complete the security check first." (submit before Turnstile is ready) and "The security check couldn't load, so the form can't be sent right now. Please email me at …" (script blocked).
+- [ ] **Success screen can be ~10px taller than the form** with a long message and an email (528 → 538px at 1440). Tighten the success spacing if you want them identical.
+- [ ] **Spam folder.** The first real emails may land in Gmail's spam; mark them "Not spam".
+
+## NavBar
+
+- [ ] **No mobile layout.** At 390px the nav links wrap onto three lines and cover the top of the page (the nav has no breakpoint or menu). Not part of the contact work — needs its own design decision (e.g. a menu button under ~900px).

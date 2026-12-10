@@ -1,7 +1,7 @@
 # CLAUDE.md — personal-portfolio (v2)
 
 Personal portfolio of **Jan Moran Ricardo** (Telecom & Computer Engineer · Entrepreneur).
-Vue 3 + Vite single-page site, deployed on **Cloudflare** at jan-moran.com.
+Vue 3 + Vite single-page site, deployed on **Cloudflare** (Worker `personal-portfolio` with static assets) at janmoran.dev (canonical) and jan-moran.com.
 
 We are rebuilding the site from scratch ("v2"). Everything currently in `src/components/` (`HelloWorld.vue`, `Hero.vue`) and the old `App.vue` / `style.css` is from the previous version and **can be deleted or replaced freely**.
 
@@ -25,7 +25,10 @@ npm install
 npm run dev       # local dev server
 npm run build     # production build — must pass before saying a task is done
 npm run preview   # serve the built output
+npm run dev:worker  # built site + /api/contact Worker on :8787 (needs .dev.vars, see docs/CONTACT_SETUP.md)
 ```
+
+Never run `wrangler deploy`, `wrangler secret …` or anything that logs into Cloudflare: Workers Builds deploys `main`. `npx wrangler deploy --dry-run` is fine for checking the config.
 
 ## Source of truth
 
@@ -38,6 +41,7 @@ npm run preview   # serve the built output
 | Content data | `src/assets/JSONs/experience.json`, `src/assets/JSONs/projects_education.json` (education), `src/assets/JSONs/projects/<id>.json` (one per project), `src/assets/JSONs/achievements.json`, `src/assets/JSONs/skills.json` |
 | Achievements section | `docs/ACHIEVEMENTS_SECTION.md` |
 | Skills section | `docs/SKILLS_SECTION.md` |
+| Contact section + footer | `docs/CONTACT_SECTION.md`; backend setup and checklist `docs/CONTACT_SETUP.md` |
 | Project assets | `public/projects/<id>/` — no heavy videos: they go on YouTube |
 | Achievement photos | `public/achievements/` |
 | Open questions | `docs/TODO.md` |
@@ -79,6 +83,7 @@ src/
                PinnedProjectCard.vue  ProjectCarousel.vue  ProjectCarouselItem.vue  ProjectSkillChips.vue
     achievements/  AwardCard.vue  EventRow.vue  EventChip.vue  EventPopover.vue
     skills/    SkillMarqueeRow.vue  SkillChip.vue
+    contact/   ContactForm.vue  TurnstileWidget.vue
     ui/        BaseButton.vue  IconButton.vue  SectionHeader.vue  DetailModal.vue  DetailHeader.vue  icons/
   composables/
     useTimelineScale.js       # dates → x positions (pure, unit-testable)
@@ -90,7 +95,9 @@ src/
     useEventPopover.js        # the pop-over shared by the achievement and skill chips
     useSkills.js              # merges every skills source: aliases, uses, rows
     useMarquee.js             # shared auto-scroll loop: skills rows + projects carousel
-  utils/                      # dates.js (shared with the timeline), media.js
+  utils/                      # dates.js (shared with the timeline), media.js, sendContact.js
+worker/                       # Cloudflare Worker: index.js (routes /api/*, else static assets), contact.js
+wrangler.jsonc                # Worker config: assets, run_worker_first, SEND_EMAIL binding
 ```
 
 This is a guide, not a contract — keep it simple and don't over-split.
@@ -107,7 +114,7 @@ This is a guide, not a contract — keep it simple and don't over-split.
 | 04 | Achievements | ✅ Final | Award cards + chip rows + pop-over. See `docs/ACHIEVEMENTS_SECTION.md` |
 | 05 | Skills | ✅ Final | 5 marquee rows + shared pop-over. See `docs/SKILLS_SECTION.md` |
 | 06 | Gallery | 🟡 Draft | |
-| 07 | Contact | ⬜ Placeholder | To be designed |
+| 07 | Contact + footer | ✅ Final | Form → `/api/contact` in the site's Worker. See `docs/CONTACT_SECTION.md`, setup `docs/CONTACT_SETUP.md` |
 | — | Project pop-up | ✅ Final | See `docs/PROJECT_POPUP.md` |
 | — | Education pop-up | ⬜ Placeholder | Only kind label + title + "Under construction" for now |
 
