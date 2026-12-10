@@ -3,7 +3,7 @@
   "education": [
     {
       "id": "telecom-eng",
-      "degree": "Telecommunications Engineering",
+      "degree": "BSc in Electronic Telecom. Engineering",
       "institution": {
         "name": "Universitat Autònoma de Barcelona",
         "short": "UAB",
@@ -21,7 +21,7 @@
     },
     {
       "id": "computer-eng",
-      "degree": "Computer Engineering",
+      "degree": "BSc in Computer Engineering",
       "institution": {
         "name": "Universitat Autònoma de Barcelona",
         "short": "UAB",

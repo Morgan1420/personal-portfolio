@@ -21,7 +21,7 @@ The visual language of jan-moran.com. Tokens live in `src/styles/tokens.css`; th
 | `--color-muted` | `#4A564E` | Labels, captions, dates |
 | `--color-accent` | `#1E4D3A` | Dark green — CTAs, highlights, green sections |
 | `--color-on-accent` | `#F6F5F0` | Text on green |
-| `--color-on-accent-soft` | `rgba(246,245,240,.16)` | Logo tile on the current (green) work box |
+| `--color-on-accent-soft` | `rgba(246,245,240,.16)` | Translucent tile on green — unused since the work boxes got real logos |
 | `--color-overlay` | `rgba(20,32,25,.45)` | Pop-up backdrop |
 | `--color-media-chip` | `rgba(20,32,25,.6)` | "1 / N" counter on pop-up media |
 | `--color-line` | `#DEE2DA` | Borders, dividers |

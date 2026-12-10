@@ -38,14 +38,13 @@ const spokenLanguages = [
             Dual engineer <span class="about__accent">&amp; entrepreneur</span>
           </h2>
           <p class="about__paragraph">
-            I'm a Telecommunications and Computer Engineer driven by empirical learning and proactive
-            problem-solving. My work spans the whole stack of a telecom system — rotating antennas, embedded systems,
-            software-defined radios and signal processing — up to the web apps that show the data.
+            I worked for two years on space-related projects at IEEC, from a rotating antenna that tracks LEO satellites to a tool that makes a new direct-sampling SDR easy to use. 
           </p>
           <p class="about__paragraph">
-            Alongside engineering, I'm co-founding BitSpace, a digital-health startup that has taught me to think
-            like a founder, not just a builder. And you'll usually find me at a hackathon, pitching an idea to anyone
-            who will listen.
+            Alongside engineering, I'm co-founding BitSpace, an app that helps young people improve their digital habits. This project has taught me how to think think like an entrepreneur as well as an engineer.
+          </p>
+          <p class="about__paragraph">
+            I want to take part in engineering projects that make the world just a tiny bit better.
           </p>
         </div>
 
@@ -137,9 +136,14 @@ const spokenLanguages = [
 .about__paragraph {
   max-width: 600px;
   font-size: var(--fs-body);
-  line-height: 1.7;
+  line-height: 1.6;
   color: var(--color-ink-2);
+  margin-bottom: 12px;
 }
+
+.about__paragraph b{
+    color: var(--color-accent);
+};
 
 .about__paragraph + .about__paragraph {
   margin-top: 14px;

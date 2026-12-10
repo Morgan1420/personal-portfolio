@@ -15,6 +15,10 @@ import ProjectBox from './ProjectBox.vue'
 import TimelineAxis from './TimelineAxis.vue'
 import EdgeScrollZone from './EdgeScrollZone.vue'
 
+// Organisation logos: experience.json names a file in src/assets/images/Logos/
+const logoFiles = import.meta.glob('../../assets/images/Logos/*', { eager: true, import: 'default' })
+const logoUrl = (file) => (file ? (logoFiles[`../../assets/images/Logos/${file}`] ?? null) : null)
+
 const CLOSE_DELAY = 160
 const LANE_STEP = 48
 
@@ -23,6 +27,9 @@ const jobs = experience.map((job) => ({
   id: job.id,
   role: job.role,
   org: `${job.organization.short} · ${job.organization.name}`,
+  orgName: job.organization.name,
+  logo: logoUrl(job.organization.logo),
+  url: job.organization.url || null,
   description: job.description,
   start: job.start,
   end: job.end,

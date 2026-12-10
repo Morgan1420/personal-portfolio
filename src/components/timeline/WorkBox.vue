@@ -1,7 +1,7 @@
 <script setup>
 // One job on the work lane. Hover/focus listeners fall through from ExperienceTimeline.
 defineProps({
-  job: { type: Object, required: true }, // { x, w, org, role, description, current }
+  job: { type: Object, required: true }, // { x, w, org, orgName, logo, url, role, description, current }
   open: { type: Boolean, default: false },
   slide: { type: Object, required: true },
 })
@@ -20,7 +20,22 @@ defineProps({
       <h3 class="work__role">{{ job.role }}</h3>
       <p class="work__desc">{{ job.description }}</p>
     </div>
-    <div :ref="slide.l" class="work__logo" aria-hidden="true">[Logo]</div>
+    <a
+      v-if="job.url"
+      :ref="slide.l"
+      class="work__logo work__logo--link"
+      :href="job.url"
+      target="_blank"
+      rel="noopener noreferrer"
+      :aria-label="`${job.orgName} website (opens in a new tab)`"
+    >
+      <img v-if="job.logo" :src="job.logo" alt="" class="work__logo-img" />
+      <span v-else aria-hidden="true">[Logo]</span>
+    </a>
+    <div v-else :ref="slide.l" class="work__logo">
+      <img v-if="job.logo" :src="job.logo" :alt="`${job.orgName} logo`" class="work__logo-img" />
+      <span v-else aria-hidden="true">[Logo]</span>
+    </div>
   </article>
 </template>
 
@@ -64,7 +79,7 @@ defineProps({
   left: 22px;
   top: 0;
   padding-top: 38px;
-  max-width: min(480px, calc(100% - 140px));
+  max-width: min(480px, calc(100% - 180px)); /* room for the 112px logo tile */
 }
 
 .work__org {
@@ -99,10 +114,13 @@ defineProps({
   position: absolute;
   right: 22px;
   top: 28px;
-  width: 72px;
+  width: 112px;
   height: 72px;
+  padding: 10px;
   border-radius: var(--radius-sm);
-  background: var(--color-tint);
+  border: 1px solid var(--color-line);
+  /* White on both the white and the green (current) box: the logos are made for light grounds */
+  background: var(--color-surface);
   color: var(--color-muted);
   display: flex;
   align-items: center;
@@ -112,7 +130,28 @@ defineProps({
 }
 
 .work.is-current .work__logo {
-  background: var(--color-on-accent-soft);
-  color: var(--color-on-accent);
+  border-color: var(--color-surface);
+}
+
+.work__logo-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.work__logo--link {
+  transition:
+    box-shadow var(--dur) ease,
+    border-color var(--dur) ease;
+}
+
+.work__logo--link:hover,
+.work__logo--link:focus-visible {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-chip-hover);
+}
+
+.work.is-current .work__logo--link:focus-visible {
+  outline-color: var(--color-on-accent);
 }
 </style>

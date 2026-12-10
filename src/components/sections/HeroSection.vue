@@ -26,8 +26,7 @@ const socials = [
         Jan Moran<br /><span class="hero__accent">Ricardo</span>
       </h1>
       <p class="hero__lead">
-        I turn high-level engineering concepts into tangible products that solve real-world problems — from
-        satellite-tracking antennas to a startup of my own.
+        Two years working on space projects, from satellite-tracking antennas to SDR tools and computer vision models. Co-founder of BitSpace.
       </p>
 
       <div class="hero__actions">
@@ -59,7 +58,7 @@ const socials = [
       <img :src="portrait" alt="Portrait of Jan Moran" class="hero__photo" width="773" height="962" />
       <p class="hero__badge">
         <span class="hero__status" aria-hidden="true"></span>
-        Open to opportunities
+        Pitching at iFest 2025
       </p>
     </div>
 

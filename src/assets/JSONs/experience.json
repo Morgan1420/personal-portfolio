@@ -1,33 +1,33 @@
 {
-  "$comment": "Work experience shown on the main timeline lane, oldest first. Dates are 'YYYY-MM'; end: null means ongoing. projectIds point to entries in projects_education.json.",
+  "$comment": "Work experience shown on the main timeline lane, oldest first. Dates are 'YYYY-MM'; end: null means ongoing. projectIds point to entries in projects_education.json. organization.logo is a file name in src/assets/images/Logos/; organization.url opens when the logo is clicked.",
   "experience": [
     {
       "id": "cvc",
-      "role": "Computer Vision Intern",
+      "role": "AI Developer Intern",
       "organization": {
         "name": "Computer Vision Center",
         "short": "CVC",
-        "logo": null,
-        "url": null
+        "logo": "CVC-logo-cat.svg",
+        "url": "https://www.cvc.uab.es/"
       },
       "start": "2024-02",
       "end": "2024-06",
-      "description": "A four-month internship within the Rosa Sensat programme, learning how computer-vision and AI models work — and how to build them.",
+      "description": "As part of the CVC Talent Internships Program, I built computer vision models that segment clouds in satellite imagery, using TensorFlow.",
       "skills": [],
       "projectIds": ["cloud-segmentation"]
     },
     {
       "id": "ieec",
-      "role": "Engineering Intern",
+      "role": "Junior Engineer",
       "organization": {
         "name": "Institut d’Estudis Espacials de Catalunya",
         "short": "IEEC",
-        "logo": null,
-        "url": null
+        "logo": "IEEC_Logo__Negre-amb-nom.png",
+        "url": "https://www.ieec.cat/"
       },
       "start": "2024-09",
       "end": "2026-07",
-      "description": "Alongside my degrees, I worked with a university research team at IEEC, building the tools and systems behind their projects.",
+      "description": "A two-year internship on space projects, alongside my degrees: from a satellite-tracking antenna to SDR tools and signal processing.",
       "skills": [],
       "projectIds": ["signal-processing-ui", "rotatory-antenna-system", "usrp-x440-tool"]
     },
@@ -37,12 +37,12 @@
       "organization": {
         "name": "Erasmus for Young Entrepreneurs",
         "short": "EYE",
-        "logo": null,
-        "url": null
+        "logo": "eraasmusforyoung_logo.png",
+        "url": "https://www.erasmus-entrepreneurs.eu/"
       },
       "start": "2026-07",
       "end": "2027-01",
-      "description": "I joined Erasmus for Young Entrepreneurs to sharpen my entrepreneurial skills and push BitSpace forward.",
+      "description": "I joined Erasmus for Young Entrepreneurs in Kaunas, Lithuania, to push BitSpace forward and sharpen my entrepreneurial skills.",
       "skills": [],
       "projectIds": ["bsproof"]
     }
