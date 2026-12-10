@@ -91,6 +91,27 @@ a{color:#1E4D3A}a:hover{color:#123326}
 /* Projects: carousel */
 .car-vp{scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,transparent,#000 48px,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(to right,transparent,#000 48px,#000 calc(100% - 48px),transparent)}
 .car-vp::-webkit-scrollbar{display:none}
+/* Contact form */
+.btn-ghost-light{transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .12s ease}
+.btn-ghost-light:hover,.btn-ghost-light:focus-visible{background:#F6F5F0 !important;color:#142019 !important;border-color:#F6F5F0 !important}
+.btn-ghost-light:active{transform:scale(.96)}
+.cf-input{transition:border-color .2s ease,box-shadow .2s ease}
+.cf-input:focus{outline:none;border-color:var(--accent,#1E4D3A) !important;box-shadow:0 0 0 3px rgba(30,77,58,.16)}
+.cf-input::placeholder{color:#7C867F}
+.cf-topic{transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+.cf-topic:hover{border-color:var(--accent,#1E4D3A) !important}
+.cf-topic:focus-within{outline:2px solid var(--accent,#1E4D3A);outline-offset:2px}
+.cf-form button[type=submit]:disabled{opacity:.7;cursor:progress}
+@keyframes cfPop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes cfRing{from{transform:scale(1);opacity:.6}to{transform:scale(1.9);opacity:0}}
+@keyframes cfTick{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes cfUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.cf-check{animation:cfPop .45s cubic-bezier(.34,1.56,.64,1) both}
+.cf-ring{animation:cfRing .9s ease-out .25s both}
+.cf-tick{stroke-dasharray:1;stroke-dashoffset:1;animation:cfTick .35s ease-out .3s both}
+.cf-sent > *:not(.cf-check){animation:cfUp .4s cubic-bezier(.2,.7,.2,1) both}
+.cf-sent > *:nth-child(2){animation-delay:.35s}.cf-sent > *:nth-child(3),.cf-sent > *:nth-child(4){animation-delay:.45s}.cf-sent > *:nth-child(5){animation-delay:.55s}.cf-sent > *:nth-child(6){animation-delay:.65s}
+@media (prefers-reduced-motion: reduce){.cf-input,.cf-topic,.btn-ghost-light{transition:none}.cf-check,.cf-ring,.cf-tick,.cf-sent > *{animation:none !important}.cf-tick{stroke-dashoffset:0}}
 /* Skills marquee */
 .skl-vp{scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,transparent,#000 64px,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(to right,transparent,#000 64px,#000 calc(100% - 64px),transparent)}
 .skl-vp::-webkit-scrollbar{display:none}
@@ -550,20 +571,87 @@ a{color:#1E4D3A}a:hover{color:#123326}
     </div>
   </section>
 
-  <!-- CONTACT (placeholder) -->
+  <!-- CONTACT -->
   <section id="contact" style="background: {{accent}}; color: #F6F5F0">
     <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px 40px">
       <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px">
         <div style="flex: 1 1 480px">
           <p style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; opacity: 0.85">07 — Contact</p>
           <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(40px, 6vw, 76px); line-height: 1; letter-spacing: -0.02em">Let's build<br>something.</h2>
-          <p style="margin: 20px 0 0; font-size: 18px; opacity: 0.9; max-width: 460px">Internships, collaborations, hackathon teams or just a good idea — my inbox is open.</p>
+          <p style="margin: 20px 0 0; font-size: 18px; opacity: 0.9; max-width: 460px">Job offers, projects, collaborations, hackathon teams or just a good idea — my inbox is open.</p>
         </div>
-        <a href="mailto:jan.moran.r@gmail.com" class="btn btn-light" style="display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 28px; border-radius: 999px; background: #F6F5F0; color: #142019; font-weight: 600; font-size: 17px; text-decoration: none">jan.moran.r@gmail.com
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg>
-        </a>
+        <div style="display: flex; flex-direction: column; align-items: stretch; gap: 12px">
+          <a href="mailto:jan.moran.r@gmail.com" style="display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 28px; border-radius: 999px; background: #F6F5F0; color: #142019; font-weight: 600; font-size: 17px; text-decoration: none; justify-content: space-between">jan.moran.r@gmail.com
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg>
+          </a>
+          <a href="https://linkedin.com/in/jan-moran" target="_blank" rel="noopener" class="btn btn-ghost-light" style="display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 26px; border-radius: 999px; border: 1.5px solid rgba(246,245,240,0.6); color: #F6F5F0; font-weight: 600; font-size: 17px; text-decoration: none; justify-content: space-between">Message me on LinkedIn
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg>
+          </a>
+        </div>
       </div>
-      <div style="margin-top: 56px; min-height: 280px; border: 1.5px dashed rgba(246,245,240,0.5); border-radius: 22px; padding: 32px; display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 14px">[Contact section — form, details and availability, to be designed]</div>
+
+      <!-- Contact form (sent through a Cloudflare Worker in production; simulated here) -->
+      <form class="cf-form" ref="{{cf.formRef}}" onSubmit="{{cf.submit}}" noValidate="{{ true }}" aria-labelledby="cf-title" style="position: relative; display: flex; flex-direction: column; justify-content: center; min-height: {{cf.formMinH}}; margin-top: 56px; background: #F6F5F0; color: #142019; border-radius: 22px; padding: clamp(24px, 4vw, 40px); box-sizing: border-box">
+        <sc-if value="{{cf.notSent}}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-direction: column; gap: 24px">
+            <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px">
+              <h3 id="cf-title" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; line-height: 1.15">Or write to me right here</h3>
+              <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A564E">Goes straight to my inbox · I usually reply within a few days</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+              <div style="display: flex; flex-direction: column; gap: 6px">
+                <label for="cf-concept" style="font-size: 14px; font-weight: 600">Concept</label>
+                <input id="cf-concept" name="concept" class="cf-input" type="text" maxlength="120" required="" aria-invalid="{{cf.conceptInvalid}}" aria-describedby="{{cf.conceptErrId}}" placeholder="Job offer, project idea, collab…" style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1.5px solid {{cf.conceptBorder}}; background: #FFFFFF; color: #142019; font: inherit; font-size: 16px">
+                <sc-if value="{{cf.conceptInvalid}}" hint-placeholder-val="{{ false }}"><span id="cf-concept-err" style="font-size: 13px; color: #A4372B">{{cf.conceptErr}}</span></sc-if>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 6px">
+                <label for="cf-email" style="font-size: 14px; font-weight: 600">Email <span style="font-weight: 400; color: #4A564E">(optional — if you'd like a reply)</span></label>
+                <input id="cf-email" name="email" class="cf-input" type="email" autocomplete="email" aria-invalid="{{cf.emailInvalid}}" aria-describedby="{{cf.emailErrId}}" placeholder="you@example.com" style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1.5px solid {{cf.emailBorder}}; background: #FFFFFF; color: #142019; font: inherit; font-size: 16px">
+                <sc-if value="{{cf.emailInvalid}}" hint-placeholder-val="{{ false }}"><span id="cf-email-err" style="font-size: 13px; color: #A4372B">{{cf.emailErr}}</span></sc-if>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <label for="cf-message" style="font-size: 14px; font-weight: 600">Message</label>
+              <textarea id="cf-message" name="message" class="cf-input" rows="6" required="" aria-invalid="{{cf.messageInvalid}}" aria-describedby="{{cf.messageErrId}}" placeholder="Tell me what you have in mind…" style="box-sizing: border-box; width: 100%; min-height: 160px; padding: 12px 14px; border-radius: 12px; border: 1.5px solid {{cf.messageBorder}}; background: #FFFFFF; color: #142019; font: inherit; font-size: 16px; line-height: 1.55; resize: vertical"></textarea>
+              <sc-if value="{{cf.messageInvalid}}" hint-placeholder-val="{{ false }}"><span id="cf-message-err" style="font-size: 13px; color: #A4372B">{{cf.messageErr}}</span></sc-if>
+            </div>
+
+            <!-- Honeypot: invisible to people, bots fill it in -->
+            <div aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden"><label for="cf-website">Website</label><input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+                <span style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px dashed #A9B3AA; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A564E">[Cloudflare Turnstile check]</span>
+                <span style="font-size: 13px; color: #4A564E">Your email is optional and only used to reply to you.</span>
+              </div>
+              <button type="submit" class="btn hb hb-pill" disabled="{{cf.sending}}" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 28px; border-radius: 999px; border: 1.5px solid {{accent}}; background: {{accent}}; color: #F6F5F0; font: inherit; font-weight: 600; font-size: 16px; cursor: pointer">{{cf.buttonLabel}}
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"></path><path d="M22 2 15 22l-4-9-9-4 20-7z"></path></svg>
+              </button>
+            </div>
+            <sc-if value="{{cf.hasFormError}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: -8px 0 0; font-size: 14px; color: #A4372B">{{cf.formError}}</p></sc-if>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{cf.sent}}" hint-placeholder-val="{{ false }}">
+          <div role="status" class="cf-sent" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; padding: 8px 0">
+            <span aria-hidden="true" class="cf-check" style="position: relative; width: 72px; height: 72px; border-radius: 50%; background: {{accent}}; color: #F6F5F0; display: inline-flex; align-items: center; justify-content: center">
+              <span class="cf-ring" style="position: absolute; inset: 0; border-radius: 50%; border: 2px solid {{accent}}"></span>
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="cf-tick" d="m5 12 5 5 9-10" pathLength="1"></path></svg>
+            </span>
+            <h3 style="margin: 4px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.4vw, 40px); line-height: 1.1">Message sent!</h3>
+            <sc-if value="{{cf.sentWithEmail}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; max-width: 460px; font-size: 16px; line-height: 1.6; color: #3E4A42">Thanks for reaching out. I'll get back to you at <strong>{{cf.sentEmail}}</strong> as soon as I can.</p></sc-if>
+            <sc-if value="{{cf.sentAnon}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; max-width: 460px; font-size: 16px; line-height: 1.6; color: #3E4A42">Thanks for writing — it's in my inbox. You didn't leave an email, so I won't be able to reply, but I'll read every word.</p></sc-if>
+            <div style="box-sizing: border-box; width: 100%; max-width: 520px; margin-top: 4px; padding: 16px 20px; border-radius: 16px; background: #FFFFFF; border: 1px solid #DEE2DA; text-align: left; display: flex; flex-direction: column; gap: 6px">
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #4A564E">What you sent</span>
+              <span style="font-weight: 600; font-size: 16px">{{cf.sentConcept}}</span>
+              <span style="font-size: 14px; line-height: 1.55; color: #3E4A42; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden">{{cf.sentMessage}}</span>
+            </div>
+            <button type="button" onClick="{{cf.reset}}" class="pp-link" style="margin-top: 4px; min-height: 44px; padding: 0 22px; border-radius: 999px; border: 1.5px solid #142019; background: transparent; color: #142019; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer">Send another message</button>
+          </div>
+        </sc-if>
+      </form>
     </div>
   </section>
 
@@ -571,11 +659,13 @@ a{color:#1E4D3A}a:hover{color:#123326}
   <footer style="background: {{accent}}; color: #F6F5F0">
     <div style="max-width: 1200px; margin: 0 auto; padding: 0 24px 40px">
       <div style="margin-top: 0; padding-top: 24px; border-top: 1px solid rgba(246,245,240,0.25); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
-        <span>© 2026 Jan Moran</span>
+        <span>© 2026 Jan Moran Ricardo · with <span aria-label="love" role="img">♥</span> from Barcelona</span>
         <div style="display: flex; flex-wrap: wrap; gap: 20px">
-          <a href="https://github.com/Morgan1420" style="color: #F6F5F0">GitHub</a>
+          <a href="mailto:jan.moran.r@gmail.com" style="color: #F6F5F0">Email</a>
           <a href="https://linkedin.com/in/jan-moran" style="color: #F6F5F0">LinkedIn</a>
-          <a href="https://jan-moran.com" style="color: #F6F5F0">jan-moran.com</a>
+          <a href="https://github.com/Morgan1420" style="color: #F6F5F0">GitHub</a>
+          <a href="#" style="color: #F6F5F0">YouTube</a>
+          <a href="/_blob/e8e460a9ab660128026d34be3f372de4" download="Jan_Moran_CV.pdf" style="color: #F6F5F0">CV</a>
         </div>
       </div>
     </div>
@@ -844,11 +934,11 @@ a{color:#1E4D3A}a:hover{color:#123326}
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#1E4D3A","options":["#1E4D3A","#14532D","#2D5A3D","#0F3D33"]},"$preview":{"width":1440,"height":4600}}'>
+<script type="text/x-dc" data-dc-script data-props="{&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#1E4D3A&quot;,&quot;options&quot;:[&quot;#1E4D3A&quot;,&quot;#14532D&quot;,&quot;#2D5A3D&quot;,&quot;#0F3D33&quot;]},&quot;contactPreview&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;form&quot;,&quot;sent&quot;],&quot;default&quot;:&quot;sent&quot;,&quot;section&quot;:&quot;Preview&quot;},&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:4600}}">
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { lang: 'en', langOpen: false, atStart: false, atEnd: true, vpW: 1440, hoverJob: null, pop: null, mediaIdx: 0 };
+    this.state = { lang: 'en', langOpen: false, atStart: false, atEnd: true, vpW: 1440, hoverJob: null, pop: null, mediaIdx: 0, cfTopic: 'job', cfErr: {}, cfSending: false, cfSent: null };
     this.popOrigin = null;
     this.popBg = null;
     this.popScroll = null;
@@ -864,6 +954,55 @@ class Component extends DCLogic {
       const w = this.vp.clientWidth;
       if (w && Math.abs(w - this.state.vpW) > 1) this.setState({ vpW: w });
       else this.layoutSliders();
+    };
+  }
+  // ---------- Contact form ----------
+  contactView(accent) {
+    const err = this.state.cfErr || {};
+    // Tweak "contactPreview: sent" shows the confirmation screen with sample data
+    const demo = this.props.contactPreview === 'sent' ? { email: 'you@example.com', concept: 'Job offer — RF engineer', message: 'Hi Jan! We loved your antenna tracking project and we’re hiring for a junior RF engineer role in Barcelona. Would you be up for a quick call next week?' } : null;
+    const sent = this.state.cfSent || demo;
+    const bad = (k) => !!err[k];
+    return {
+      formRef: (el) => { this.cfForm = el; },
+      conceptInvalid: bad('concept'), conceptErr: err.concept || '', conceptErrId: bad('concept') ? 'cf-concept-err' : undefined, conceptBorder: bad('concept') ? '#A4372B' : '#DEE2DA',
+      emailInvalid: bad('email'), emailErr: err.email || '', emailErrId: bad('email') ? 'cf-email-err' : undefined, emailBorder: bad('email') ? '#A4372B' : '#DEE2DA',
+      messageInvalid: bad('message'), messageErr: err.message || '', messageErrId: bad('message') ? 'cf-message-err' : undefined, messageBorder: bad('message') ? '#A4372B' : '#DEE2DA',
+      hasFormError: bad('form'), formError: err.form || '',
+      sending: this.state.cfSending,
+      buttonLabel: this.state.cfSending ? 'Sending…' : 'Send message',
+      sent: !!sent, notSent: !sent,
+      sentEmail: sent ? sent.email : '', sentWithEmail: !!(sent && sent.email), sentAnon: !!(sent && !sent.email),
+      sentConcept: sent ? sent.concept : '', sentMessage: sent ? sent.message : '',
+      // Keep the card the same height when it swaps to the confirmation
+      formMinH: sent ? (this.state.cfH || 520) + 'px' : '0px',
+      reset: () => this.setState({ cfSent: null, cfErr: {} }),
+      submit: (e) => {
+        e.preventDefault();
+        if (this.state.cfSending) return;
+        const f = e.currentTarget;
+        const fd = new FormData(f);
+        const v = (k) => String(fd.get(k) || '').trim();
+        const concept = v('concept'), email = v('email'), message = v('message');
+        const errs = {};
+        if (!concept) errs.concept = 'Give it a short title.';
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errs.email = 'That email doesn’t look right — or leave it empty.';
+        if (message.length < 10) errs.message = 'A little more detail, please (10+ characters).';
+        if (Object.keys(errs).length) {
+          this.setState({ cfErr: errs }, () => {
+            const first = ['concept', 'email', 'message'].find((k) => errs[k]);
+            const el = f.querySelector('[name="' + first + '"]');
+            if (el) el.focus();
+          });
+          return;
+        }
+        const cfH = f.offsetHeight;
+        if (v('website')) { this.setState({ cfSent: { email, concept, message }, cfErr: {}, cfH }); return; } // honeypot: pretend success
+        // Production: POST JSON { concept, email, message, turnstileToken } to /api/contact
+        this.setState({ cfSending: true, cfErr: {} });
+        clearTimeout(this.cfT);
+        this.cfT = setTimeout(() => this.setState({ cfSending: false, cfSent: { email, concept, message }, cfH }), 900);
+      }
     };
   }
   // ---------- Achievements: info pop-over above list chips ----------
@@ -2186,6 +2325,7 @@ class Component extends DCLogic {
       pp, pe,
       pinned, carItems, carCount: carBase.length,
       awards, achRows,
+      cf: this.contactView(accent),
       skillRows,
       tipOpen: !!tip, tip: tip || { editions: [] },
       tipEnter: () => clearTimeout(this.tipT),
