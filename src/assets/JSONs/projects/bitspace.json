@@ -1,12 +1,13 @@
 {
   "id": "bitspace",
   "title": "BitSpace",
-  "tagline": "Future startup",
+  "tagline": "The tamagotchi for your digital wellbeing.",
+  "summary": "BitSpace is a gamified digital environment designed to fix your digital habits. Think of it as a Tamagotchi for your digital well-being.",
 
   "experienceId": null,
   "lane": "venture",
   "laneLabel": { "left": "Co-Founder · Entrepreneur", "right": "Future Startup · BitSpace" },
-  "relatedProjectIds": ["bsproof"],
+  "relatedProjectIds": [],
 
   "start": "2025-05",
   "end": null,

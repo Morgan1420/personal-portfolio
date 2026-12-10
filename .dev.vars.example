@@ -1,0 +1,3 @@
+# Copy to .dev.vars for `wrangler dev` (git-ignored). Cloudflare's Turnstile test secret: always passes.
+# Other test secrets: 2x0000000000000000000000000000000AA (always fails), 3x0000000000000000000000000000000AA (token already spent)
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA

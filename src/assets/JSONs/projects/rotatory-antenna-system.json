@@ -4,6 +4,8 @@
   "tagline": "A rotating antenna station that tracks LEO satellites across the sky in real time and captures their signals — built end to end, from hardware to web interface.",
   "summary": "End to end: 3D-modelled hardware, part selection, motor firmware, C code that reads TLE data and propagates orbits with SGP4, and a PHP web interface to control it all.",
 
+  "pinned": 1,
+
   "experienceId": "ieec",
   "lane": "projects",
   "relatedProjectIds": [],

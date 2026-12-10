@@ -4,6 +4,8 @@
   "tagline": "A web app that lets researchers run each other's signal-processing scripts straight from the browser — no installs, no setup.",
   "summary": "A single web interface that lets the research team use each other's signal-processing scripts without installing anything or untangling someone else's code.",
 
+  "pinned": 3,
+
   "experienceId": "ieec",
   "lane": "projects",
   "relatedProjectIds": [],

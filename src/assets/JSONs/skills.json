@@ -1,0 +1,25 @@
+{
+  "$comment": "Extra skills for the Skills section. The page also collects every `skills` entry from the project files and experience.json, merges duplicates (case-insensitive + aliases) and shows them all, A→Z. featured: true = highlighted (green) chip. aliases: other spellings used in other files that should count as this skill. hidden: skills that appear in other files but shouldn't be shown here. note (optional): one line shown in the skill's hover pop-over, e.g. where you learned it — useful for skills not linked to any project.",
+
+  "skills": [
+    { "name": "GNU/Linux", "featured": true, "aliases": ["Linux"] },
+    { "name": "Git & GitHub", "featured": true },
+    { "name": "C / C++", "featured": true, "aliases": ["C", "C++"] },
+    { "name": "Python", "featured": true },
+    { "name": "Web development", "featured": true },
+    { "name": "React Native" },
+    { "name": "Public pitching", "featured": true },
+    { "name": "Entrepreneurship", "featured": true },
+    { "name": "MATLAB", "note": "[Where you learned or used it — e.g. signal-processing coursework at UAB]" },
+    { "name": "Signal processing" },
+    { "name": "TensorFlow" },
+    { "name": "Electronics" },
+    { "name": "PCB fabrication & soldering" },
+    { "name": "Embedded systems", "aliases": ["Embedded firmware"] },
+    { "name": "Transmission-line theory" },
+    { "name": "SDR", "aliases": ["SDRs"] },
+    { "name": "Ethical hacking" }
+  ],
+
+  "hidden": []
+}

@@ -21,6 +21,25 @@
   --color-accent-hover: #123326;  /* link hover */
   --color-status: #2F8F5B;        /* "open to opportunities" dot only */
 
+  /* Colour — gold: won awards and contests only */
+  --color-gold: #D9AE3A;          /* trophy badge, won borders */
+  --color-gold-ink: #3B2A05;      /* icon on the gold badge */
+  --color-gold-dark: #7A5C0E;     /* gold text on cream */
+  --color-gold-soft: #F2D27A;     /* gold text and icons on green */
+  --color-gold-bg: #F6E7B8;       /* result and winning-year pills */
+  --color-gold-text: #5C4409;     /* text on --color-gold-bg */
+  --color-gold-tint: rgba(217, 174, 58, 0.16); /* won chip on green */
+
+  /* Colour — on the green band */
+  --color-on-accent-border: rgba(246, 245, 240, 0.4);  /* chip outline */
+  --color-on-accent-rule: rgba(246, 245, 240, 0.25);   /* hairline */
+  --color-on-accent-strong: rgba(246, 245, 240, 0.6);  /* outline button on green */
+  --color-veil: rgba(246, 245, 240, 0.74);             /* over an award card's blurred photo */
+
+  /* Colour — forms */
+  --color-error: #A4372B;         /* field errors, failed send */
+  --color-placeholder: #6B756E;   /* input placeholders (4.7:1 on white) */
+
   /* Colour — lines */
   --color-line: #DEE2DA;          /* borders, dividers */
   --color-line-strong: #C9D0C7;   /* hero divider */
@@ -39,6 +58,15 @@
   --color-overlay: rgba(20, 32, 25, 0.45); /* pop-up backdrop */
   --color-media-chip: rgba(20, 32, 25, 0.6); /* "1 / N" counter on media */
   --shadow-nav-hover: 0 8px 20px rgba(30, 77, 58, 0.14); /* prev / next buttons */
+  --shadow-pin-badge: 0 6px 16px rgba(20, 32, 25, 0.18);
+  --shadow-card-hover: 0 18px 40px rgba(20, 32, 25, 0.12); /* pinned project card */
+  --shadow-panel-up: 0 -12px 28px rgba(20, 32, 25, 0.10); /* pinned card text panel */
+  --shadow-item-hover: 0 12px 28px rgba(20, 32, 25, 0.12); /* carousel item */
+  --shadow-award-badge: 0 4px 12px rgba(122, 92, 14, 0.35);
+  --shadow-award-hover: 0 26px 56px rgba(0, 0, 0, 0.30);
+  --shadow-popover: 0 18px 44px rgba(0, 0, 0, 0.30); /* chip pop-over */
+  --shadow-focus-ring: 0 0 0 3px rgba(30, 77, 58, 0.16); /* focused input */
+  --shadow-chip-hover: 0 8px 18px rgba(20, 32, 25, 0.12); /* skill chip */
 
   /* Typography */
   --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
@@ -75,9 +103,11 @@
   --radius-xs: 14px;   /* project boxes, badges, menus */
   --radius-lane: 12px; /* timeline lanes, icon tiles */
   --radius-logo: 10px; /* JM badge */
+  --radius-xxs: 8px;   /* rows inside the chip pop-over */
 
   /* Motion */
   --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1); /* pin and trophy badges */
   --dur-fast: .15s;
   --dur: .22s;
   --dur-slow: .3s;

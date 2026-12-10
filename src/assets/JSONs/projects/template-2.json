@@ -1,0 +1,9 @@
+{
+  "id": "template-2",
+  "title": "Project 2",
+  "summary": "[One or two sentences about this project]",
+  "experienceId": null,
+  "lane": "portfolio",
+  "relatedProjectIds": [],
+  "skills": ["[Skill]", "[Skill]", "[Skill]"]
+}

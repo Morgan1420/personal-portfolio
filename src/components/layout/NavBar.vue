@@ -8,7 +8,7 @@ const links = [
   { href: '#projects', label: 'Projects' },
   { href: '#achievements', label: 'Achievements' },
   { href: '#skills', label: 'Skills' },
-  { href: '#gallery', label: 'Gallery' },
+  // { href: '#gallery', label: 'Gallery' }, — restore when GallerySection is on the page
 ]
 </script>
 

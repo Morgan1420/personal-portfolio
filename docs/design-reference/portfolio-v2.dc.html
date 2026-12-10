@@ -53,6 +53,80 @@ a{color:#1E4D3A}a:hover{color:#123326}
 .pp-thumb{transition:border-color .2s ease}
 .pp-thumb:hover{border-color:#A9B3AA !important}
 .pp-chip{transition:background-color .2s ease}
+/* Achievements: scrollable rows */
+.ach-scroll{scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 48px),transparent)}
+.ach-scroll::-webkit-scrollbar{display:none}
+.ach-chip{transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.ach-chip:hover,.ach-chip:focus-visible,.ach-chip[aria-expanded="true"]{background:#F6F5F0 !important;color:#142019 !important;border-color:#F6F5F0 !important;outline:none}
+/* Achievements: award cards (gold) + unroll */
+.aw-card{transition:height .5s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease,border-color .35s ease,z-index 0s linear .5s}
+.aw-card:hover,.aw-card:focus-visible{z-index:5 !important;border-color:#D9AE3A !important;box-shadow:0 26px 56px rgba(0,0,0,.30);transition:height .5s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease,border-color .35s ease,z-index 0s}
+/* Unroll: the card grows by exactly its own height; the photo fills the new space (cropped) */
+.aw-unroll:hover,.aw-unroll:focus-visible{height:200% !important}
+.aw-badge{transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.aw-card:hover .aw-badge,.aw-card:focus-visible .aw-badge{transform:rotate(-12deg) scale(1.1)}
+.aw-blur,.aw-veil{transition:opacity .35s ease}
+.aw-unroll:hover .aw-blur,.aw-unroll:hover .aw-veil,.aw-unroll:focus-visible .aw-blur,.aw-unroll:focus-visible .aw-veil{opacity:0}
+@media (prefers-reduced-motion: reduce){.aw-card,.aw-media,.aw-blur,.aw-veil,.aw-badge,.ach-chip{transition:none}}
+@keyframes tipIn{from{opacity:0;transform:translate(-50%,calc(-100% + 6px))}to{opacity:1;transform:translate(-50%,-100%)}}
+.ach-tip{animation:tipIn .18s ease both}
+@media (prefers-reduced-motion: reduce){.ach-tip{animation:none}}
+.ach-scroll:focus-visible{outline:2px solid #F6F5F0}
+@media (max-width: 640px){.ach-row{flex-direction:column;align-items:stretch !important}.ach-row > p{flex:none !important}}
+/* Projects: pinned cards */
+.pin-card{transition:translate .25s ease,box-shadow .25s ease,border-color .25s ease}
+.pin-card:hover,.pin-card:focus-visible{translate:0 -4px;box-shadow:0 18px 40px rgba(20,32,25,.12);border-color:var(--accent,#1E4D3A) !important}
+.pin-card:focus-visible{outline:2px solid var(--accent,#1E4D3A);outline-offset:3px}
+.pin-img img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.pin-card:hover .pin-img img{transform:scale(1.04)}
+.pin-panel{transition:box-shadow .3s ease}
+.pin-icon{transform:rotate(-35deg);transform-origin:50% 60%;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.pin-badge{transition:background-color .25s ease,color .25s ease,transform .35s cubic-bezier(.34,1.56,.64,1)}
+.pin-card:hover .pin-badge,.pin-card:focus-visible .pin-badge{background:var(--accent,#1E4D3A) !important;color:#F6F5F0 !important;transform:translateY(2px) scale(1.06)}
+.pin-card:hover .pin-icon,.pin-card:focus-visible .pin-icon{transform:rotate(0deg)}
+@media (prefers-reduced-motion: reduce){.pin-icon,.pin-badge{transition:none}}
+.pin-card:hover .pin-panel,.pin-card:focus-visible .pin-panel{box-shadow:0 -12px 28px rgba(20,32,25,.10)}
+.pin-sum{display:grid;grid-template-rows:0fr;opacity:0;margin-top:-12px;transition:grid-template-rows .35s cubic-bezier(.2,.7,.2,1),opacity .25s ease,margin-top .35s cubic-bezier(.2,.7,.2,1)}
+.pin-card:hover .pin-sum,.pin-card:focus-visible .pin-sum{grid-template-rows:1fr;opacity:1;margin-top:0;transition:grid-template-rows .35s cubic-bezier(.2,.7,.2,1),opacity .3s ease .08s,margin-top .35s cubic-bezier(.2,.7,.2,1)}
+/* Projects: carousel */
+.car-vp{scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,transparent,#000 48px,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(to right,transparent,#000 48px,#000 calc(100% - 48px),transparent)}
+.car-vp::-webkit-scrollbar{display:none}
+/* Contact form */
+.btn-ghost-light{transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .12s ease}
+.btn-ghost-light:hover,.btn-ghost-light:focus-visible{background:#F6F5F0 !important;color:#142019 !important;border-color:#F6F5F0 !important}
+.btn-ghost-light:active{transform:scale(.96)}
+.cf-input{transition:border-color .2s ease,box-shadow .2s ease}
+.cf-input:focus{outline:none;border-color:var(--accent,#1E4D3A) !important;box-shadow:0 0 0 3px rgba(30,77,58,.16)}
+.cf-input::placeholder{color:#7C867F}
+.cf-topic{transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+.cf-topic:hover{border-color:var(--accent,#1E4D3A) !important}
+.cf-topic:focus-within{outline:2px solid var(--accent,#1E4D3A);outline-offset:2px}
+.cf-form button[type=submit]:disabled{opacity:.7;cursor:progress}
+@keyframes cfPop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes cfRing{from{transform:scale(1);opacity:.6}to{transform:scale(1.9);opacity:0}}
+@keyframes cfTick{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes cfUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.cf-check{animation:cfPop .45s cubic-bezier(.34,1.56,.64,1) both}
+.cf-ring{animation:cfRing .9s ease-out .25s both}
+.cf-tick{stroke-dasharray:1;stroke-dashoffset:1;animation:cfTick .35s ease-out .3s both}
+.cf-sent > *:not(.cf-check){animation:cfUp .4s cubic-bezier(.2,.7,.2,1) both}
+.cf-sent > *:nth-child(2){animation-delay:.35s}.cf-sent > *:nth-child(3),.cf-sent > *:nth-child(4){animation-delay:.45s}.cf-sent > *:nth-child(5){animation-delay:.55s}.cf-sent > *:nth-child(6){animation-delay:.65s}
+@media (prefers-reduced-motion: reduce){.cf-input,.cf-topic,.btn-ghost-light{transition:none}.cf-check,.cf-ring,.cf-tick,.cf-sent > *{animation:none !important}.cf-tick{stroke-dashoffset:0}}
+/* Skills marquee */
+.skl-vp{scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,transparent,#000 64px,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(to right,transparent,#000 64px,#000 calc(100% - 64px),transparent)}
+.skl-vp::-webkit-scrollbar{display:none}
+.skill-btn{transition:translate .2s ease,box-shadow .2s ease,border-color .2s ease}
+.skill-btn:hover,.skill-btn:focus-visible{translate:0 -2px;box-shadow:0 8px 18px rgba(20,32,25,.12);border-color:var(--accent,#1E4D3A) !important;outline:none}
+.tip-use{transition:background-color .15s ease}
+.tip-use:hover,.tip-use:focus-visible{background:#E6EEE8 !important}
+@media (prefers-reduced-motion: reduce){.skill-btn{transition:none}}
+.car-item{transition:border-color .25s ease,box-shadow .25s ease}
+.car-item:hover,.car-item:focus-visible{border-color:var(--accent,#1E4D3A) !important;box-shadow:0 12px 28px rgba(20,32,25,.12)}
+.car-item:focus-visible{outline:2px solid var(--accent,#1E4D3A);outline-offset:3px}
+.car-info{width:0;opacity:0;transition:width .38s cubic-bezier(.2,.7,.2,1),opacity .18s ease}
+.car-item:hover .car-info,.car-item:focus-visible .car-info{width:300px;opacity:1;transition:width .38s cubic-bezier(.2,.7,.2,1),opacity .25s ease .14s}
+@media (hover: none){.pin-sum{grid-template-rows:1fr;opacity:1;margin-top:0}.car-info{width:300px;opacity:1}}
+@media (prefers-reduced-motion: reduce){.pin-card,.pin-sum,.pin-img img,.car-item,.car-info{transition:none}}
 @media (max-width: 700px){
   .pp-wrap{padding:0 !important}
   .pp-card{width:100% !important;height:100% !important;max-height:none !important;border-radius:0 !important}
@@ -292,7 +366,7 @@ a{color:#1E4D3A}a:hover{color:#123326}
 
   <!-- PROJECTS -->
   <section id="projects" style="background: #FFFFFF; border-top: 1px solid #DEE2DA; border-bottom: 1px solid #DEE2DA">
-    <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px 0">
       <p style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: {{accent}}">03 — Projects</p>
       <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 40px">
         <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(36px, 4.5vw, 52px); line-height: 1.05; letter-spacing: -0.02em">Things I've built</h2>
@@ -300,38 +374,84 @@ a{color:#1E4D3A}a:hover{color:#123326}
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg>
         </a>
       </div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+      <!-- Pinned projects -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; align-items: start">
+        <sc-for list="{{pinned}}" as="pc" hint-placeholder-count="3">
+          <button type="button" class="pin-card" onClick="{{pc.open}}" aria-label="Open project: {{pc.title}}" style="position: relative; margin: 0; padding: 0; display: flex; flex-direction: column; border: 1px solid #DEE2DA; border-radius: 22px; overflow: hidden; background: #F6F5F0; color: #142019; font: inherit; text-align: left; cursor: pointer">
+            <span class="pin-img" style="position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: {{pc.phBg}}">
+              <sc-if value="{{pc.hasImg}}" hint-placeholder-val="{{ false }}">
+                <img src="{{pc.img}}" alt="" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover">
+              </sc-if>
+              <sc-if value="{{pc.noImg}}" hint-placeholder-val="{{ true }}">
+                <span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: {{pc.phFg}}; font-family: 'JetBrains Mono', monospace; font-size: 13px">[Project image]</span>
+              </sc-if>
+              <span class="pin-badge" aria-hidden="true" style="position: absolute; top: 14px; left: 14px; z-index: 1; width: 38px; height: 38px; border-radius: 50%; background: #F6F5F0; color: {{accent}}; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(20,32,25,0.18)">
+                <svg class="pin-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5" fill="none"></path><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"></path></svg>
+              </span>
+            </span>
+            <!-- Ghost: reserves the resting height of the text area (invisible) -->
+            <span aria-hidden="true" style="visibility: hidden; display: flex; flex-direction: column; gap: 12px; padding: 22px 24px 24px">
+              <sc-if value="{{pc.hasSkills}}" hint-placeholder-val="{{ true }}">
+                <span style="display: flex; flex-wrap: wrap; gap: 6px">
+                  <sc-for list="{{pc.skills}}" as="sk" hint-placeholder-count="3">
+                    <span style="padding: 4px 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px">{{sk.s}}</span>
+                  </sc-for>
+                </span>
+              </sc-if>
+              <span style="display: block; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 26px; line-height: 1.15">{{pc.title}}</span>
+            </span>
+            <!-- Text panel: anchored to the bottom, grows upward over the image -->
+            <span class="pin-panel" style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 12px; padding: 22px 24px 24px; background: #F6F5F0">
+              <sc-if value="{{pc.hasSkills}}" hint-placeholder-val="{{ true }}">
+                <span style="display: flex; flex-wrap: wrap; gap: 6px">
+                  <sc-for list="{{pc.skills}}" as="sk" hint-placeholder-count="3">
+                    <span style="padding: 4px 10px; border-radius: 999px; background: #E6EEE8; color: {{accent}}; font-family: 'JetBrains Mono', monospace; font-size: 12px">{{sk.s}}</span>
+                  </sc-for>
+                </span>
+              </sc-if>
+              <span style="display: block; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 26px; line-height: 1.15">{{pc.title}}</span>
+              <span class="pin-sum">
+                <span style="display: block; min-height: 0; overflow: hidden">
+                  <sc-if value="{{pc.hasSummary}}" hint-placeholder-val="{{ true }}">
+                    <span style="display: block; font-size: 16px; line-height: 1.6; color: #3E4A42">{{pc.summary}}</span>
+                  </sc-if>
+                  <span style="display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-weight: 600; font-size: 15px; color: {{accent}}">View project <span aria-hidden="true">→</span></span>
+                </span>
+              </span>
+            </span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
 
-        <article style="border: 1px solid #DEE2DA; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; background: #F6F5F0">
-          <div style="aspect-ratio: 16 / 10; background: #E6EEE8; display: flex; align-items: center; justify-content: center; color: #4A564E; font-family: 'JetBrains Mono', monospace; font-size: 13px">[Project image]</div>
-          <div style="padding: 26px; display: flex; flex-direction: column; gap: 12px; flex: 1">
-            <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: {{accent}}; text-transform: uppercase; letter-spacing: 0.06em">Embedded · Satellite tech</p>
-            <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; line-height: 1.15">Rotatory antenna system</h3>
-            <p style="margin: 0; color: #3E4A42; font-size: 16px; flex: 1">A modular rotating structure, programmed to track LEO satellites with highly directive antennas.</p>
-            <a href="https://github.com/Morgan1420" style="font-weight: 600; font-size: 15px; min-height: 44px; display: inline-flex; align-items: center">View project →</a>
-          </div>
-        </article>
-
-        <article style="border: 1px solid #DEE2DA; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; background: #F6F5F0">
-          <div style="aspect-ratio: 16 / 10; background: {{accent}}; display: flex; align-items: center; justify-content: center; color: #F6F5F0; font-family: 'JetBrains Mono', monospace; font-size: 13px">[Project image]</div>
-          <div style="padding: 26px; display: flex; flex-direction: column; gap: 12px; flex: 1">
-            <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: {{accent}}; text-transform: uppercase; letter-spacing: 0.06em">App dev · Entrepreneurship</p>
-            <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; line-height: 1.15">BitSpace</h3>
-            <p style="margin: 0; color: #3E4A42; font-size: 16px; flex: 1">A startup about to launch: a mobile app that helps young adults build healthier phone-usage habits.</p>
-            <a href="https://github.com/Morgan1420" style="font-weight: 600; font-size: 15px; min-height: 44px; display: inline-flex; align-items: center">View project →</a>
-          </div>
-        </article>
-
-        <article style="border: 1px solid #DEE2DA; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; background: #F6F5F0">
-          <div style="aspect-ratio: 16 / 10; background: #E6EEE8; display: flex; align-items: center; justify-content: center; color: #4A564E; font-family: 'JetBrains Mono', monospace; font-size: 13px">[Project image]</div>
-          <div style="padding: 26px; display: flex; flex-direction: column; gap: 12px; flex: 1">
-            <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: {{accent}}; text-transform: uppercase; letter-spacing: 0.06em">Web · SDR · GNSS</p>
-            <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; line-height: 1.15">GNSS signal dashboard</h3>
-            <p style="margin: 0; color: #3E4A42; font-size: 16px; flex: 1">A Vue web app that receives GNSS signals through software-defined radios and visualises the processed data.</p>
-            <a href="https://github.com/Morgan1420" style="font-weight: 600; font-size: 15px; min-height: 44px; display: inline-flex; align-items: center">View project →</a>
-          </div>
-        </article>
-
+    <!-- Carousel -->
+    <div class="car-vp" ref="{{carRef}}" role="region" aria-label="More projects, scrollable" onMouseEnter="{{carPause}}" onMouseLeave="{{carResume}}" onFocus="{{carPause}}" onBlur="{{carResume}}" onTouchStart="{{carPause}}" style="margin-top: 40px; overflow-x: auto; overflow-y: hidden; padding: 10px 0 96px">
+      <div style="display: flex; align-items: center; gap: 14px; width: max-content; padding: 0 48px">
+        <sc-for list="{{carItems}}" as="ci" hint-placeholder-count="6">
+          <button type="button" class="car-item" tabindex="{{ci.tab}}" aria-hidden="{{ci.hidden}}" aria-label="Open project: {{ci.title}}" onClick="{{ci.open}}" style="flex: 0 0 auto; display: flex; height: 168px; margin: 0; padding: 0; border: 1px solid #DEE2DA; border-radius: 18px; overflow: hidden; background: #FFFFFF; color: #142019; font: inherit; text-align: left; cursor: pointer">
+            <span style="position: relative; flex: 0 0 auto; width: 224px; height: 100%; background: {{ci.phBg}}">
+              <sc-if value="{{ci.hasImg}}" hint-placeholder-val="{{ false }}">
+                <img src="{{ci.img}}" alt="" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover">
+              </sc-if>
+              <sc-if value="{{ci.noImg}}" hint-placeholder-val="{{ true }}">
+                <span style="position: absolute; inset: 0; padding: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; color: {{ci.phFg}}; font-family: 'JetBrains Mono', monospace; font-size: 12px"><span>[Image]</span><span style="opacity: 0.75">{{ci.title}}</span></span>
+              </sc-if>
+            </span>
+            <span class="car-info" style="flex: 0 0 auto; height: 100%; overflow: hidden">
+              <span style="box-sizing: border-box; width: 300px; height: 100%; padding: 0 24px; display: flex; flex-direction: column; justify-content: center; gap: 12px">
+                <span style="display: block; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.15">{{ci.title}}</span>
+                <sc-if value="{{ci.hasSkills}}" hint-placeholder-val="{{ true }}">
+                  <span style="display: flex; flex-wrap: wrap; gap: 6px">
+                    <sc-for list="{{ci.skills}}" as="sk" hint-placeholder-count="3">
+                      <span style="padding: 4px 10px; border-radius: 999px; background: #E6EEE8; color: {{accent}}; font-family: 'JetBrains Mono', monospace; font-size: 12px">{{sk.s}}</span>
+                    </sc-for>
+                  </span>
+                </sc-if>
+                <span style="display: inline-flex; gap: 6px; font-weight: 600; font-size: 14px; color: {{accent}}">View project <span aria-hidden="true">→</span></span>
+              </span>
+            </span>
+          </button>
+        </sc-for>
       </div>
     </div>
   </section>
@@ -342,72 +462,81 @@ a{color:#1E4D3A}a:hover{color:#123326}
       <p style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; opacity: 0.85">04 — Achievements</p>
       <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 40px">
         <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(36px, 4.5vw, 52px); line-height: 1.05; letter-spacing: -0.02em">Awards &amp; hackathons</h2>
-        <p style="margin: 0; max-width: 360px; font-size: 15px; opacity: 0.85">[One line on what competing has taught you]</p>
+        <p style="margin: 0; max-width: 360px; font-size: 15px; opacity: 0.85">Not every lesson is on the map.</p>
       </div>
+
+      <!-- Award cards: optional photo behind, blurred, always filling the card -->
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
-        <article style="background: #F6F5F0; color: #142019; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
-          <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: {{accent}}; text-transform: uppercase; letter-spacing: 0.06em">Winner · 2025</p>
-          <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; line-height: 1.1">iFest</h3>
-          <p style="margin: 0; font-size: 15px; color: #4A564E">[What you built and what you won — one line]</p>
-        </article>
-        <article style="background: #F6F5F0; color: #142019; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
-          <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: {{accent}}; text-transform: uppercase; letter-spacing: 0.06em">Winner · 2025</p>
-          <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; line-height: 1.1">HackEPS Lleida</h3>
-          <p style="margin: 0; font-size: 15px; color: #4A564E">[What you built and what you won — one line]</p>
-        </article>
-        <article style="background: #F6F5F0; color: #142019; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
-          <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: {{accent}}; text-transform: uppercase; letter-spacing: 0.06em">Winner · 2024</p>
-          <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; line-height: 1.1">Innovation Day</h3>
-          <p style="margin: 0; font-size: 15px; color: #4A564E">[What you built and what you won — one line]</p>
-        </article>
+        <sc-for list="{{awards}}" as="aw" hint-placeholder-count="3">
+          <div style="position: relative">
+            <!-- Ghost: keeps the resting size in the grid -->
+            <div aria-hidden="true" style="visibility: hidden; padding: 28px; display: flex; flex-direction: column; gap: 10px">
+              <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px">{{aw.kicker}}</p>
+              <p style="margin: 0; padding-right: 48px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.1">{{aw.event}}</p>
+              <p style="margin: 0; font-size: 15px">{{aw.description}}</p>
+            </div>
+            <!-- Card: unrolls downward on hover, over the rows below -->
+            <article class="aw-card {{aw.cls}}" tabindex="0" aria-label="{{aw.aria}}" style="position: absolute; top: 0; left: 0; right: 0; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; z-index: 1; overflow: hidden; isolation: isolate; background: #F6F5F0; color: #142019; border-radius: 22px; border: 1.5px solid transparent; outline: none">
+              <sc-if value="{{aw.hasImg}}" hint-placeholder-val="{{ false }}">
+                <img class="aw-blur" src="{{aw.img}}" alt="" aria-hidden="true" style="position: absolute; z-index: -2; top: -24px; left: -24px; width: calc(100% + 48px); height: calc(100% + 48px); max-width: none; object-fit: cover; object-position: {{aw.focus}}; filter: blur(8px) saturate(1.1)">
+                <span class="aw-veil" aria-hidden="true" style="position: absolute; z-index: -1; inset: 0; background: rgba(246,245,240,0.74)"></span>
+                <div class="aw-media" style="position: relative; flex: 1 1 0; min-height: 0; overflow: hidden">
+                  <img src="{{aw.img}}" alt="{{aw.imgAlt}}" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: {{aw.focus}}">
+                </div>
+              </sc-if>
+              <div style="position: relative; flex: 0 0 auto; padding: 28px; display: flex; flex-direction: column; gap: 10px">
+                <span class="aw-badge" aria-hidden="true" style="position: absolute; top: 22px; right: 22px; width: 36px; height: 36px; border-radius: 50%; background: #D9AE3A; color: #3B2A05; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(122,92,14,0.35)">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>
+                </span>
+                <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #7A5C0E; text-transform: uppercase; letter-spacing: 0.06em">{{aw.kicker}}</p>
+                <h3 style="margin: 0; padding-right: 48px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; line-height: 1.1">{{aw.event}}</h3>
+                <p style="margin: 0; font-size: 15px; color: #3E4A42">{{aw.description}}</p>
+              </div>
+            </article>
+          </div>
+        </sc-for>
       </div>
-      <div style="margin-top: 40px; padding-top: 28px; border-top: 1px solid rgba(246,245,240,0.25); display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px">
-        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.85">Also competed in</p>
-        <div style="display: flex; flex-wrap: wrap; gap: 10px">
-          <span style="padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(246,245,240,0.4); font-size: 15px">HackUPC ’22–’26</span>
-          <span style="padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(246,245,240,0.4); font-size: 15px">UAB the Hack ’24–’25</span>
-          <span style="padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(246,245,240,0.4); font-size: 15px">AESSBot UPC ’26</span>
-          <span style="padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(246,245,240,0.4); font-size: 15px">HP CodeWars ’19</span>
-          <span style="padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(246,245,240,0.4); font-size: 15px">Erasmus for Young Entrepreneurs ’26–’27</span>
-        </div>
+
+      <!-- Contests & programs: label stays put, chips scroll sideways (newest first) -->
+      <div style="margin-top: 40px">
+        <sc-for list="{{achRows}}" as="row" hint-placeholder-count="2">
+          <div class="ach-row" style="display: flex; align-items: center; gap: 12px 32px; padding: {{row.pad}}; border-top: {{row.border}}">
+            <p style="flex: 0 0 168px; margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.85">{{row.label}}</p>
+            <div class="ach-scroll" role="region" aria-label="{{row.label}}, scrollable" tabindex="0" style="flex: 1 1 0; min-width: 0; overflow-x: auto; overflow-y: hidden; outline-offset: 4px">
+              <ul style="margin: 0; padding: 2px 48px 2px 0; list-style: none; display: flex; gap: 10px; width: max-content">
+                <sc-for list="{{row.items}}" as="ev" hint-placeholder-count="4">
+                  <li>
+                    <button type="button" class="ach-chip" aria-describedby="{{ev.descId}}" onMouseEnter="{{ev.show}}" onMouseLeave="{{ev.hide}}" onFocus="{{ev.show}}" onBlur="{{ev.hide}}" onClick="{{ev.toggle}}" style="display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 8px 14px; border-radius: 999px; border: 1px solid {{ev.chipBorder}}; background: {{ev.chipBg}}; color: #F6F5F0; font: inherit; font-size: 15px; white-space: nowrap; cursor: default"><sc-if value="{{ev.won}}" hint-placeholder-val="{{ false }}"><svg aria-label="Winner" role="img" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F2D27A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg></sc-if>{{ev.name}}<sc-if value="{{ev.hasYears}}" hint-placeholder-val="{{ true }}"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; opacity: 0.85; color: {{ev.yearsColor}}">{{ev.years}}</span></sc-if></button>
+                  </li>
+                </sc-for>
+              </ul>
+            </div>
+          </div>
+        </sc-for>
       </div>
     </div>
   </section>
 
   <!-- SKILLS -->
-  <section id="skills" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px">
-    <p style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: {{accent}}">05 — Skills</p>
-    <h2 style="margin: 0 0 40px; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(36px, 4.5vw, 52px); line-height: 1.05; letter-spacing: -0.02em">What I work with</h2>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px">
-      <div style="background: {{accent}}; color: #F6F5F0; border-radius: 22px; padding: 32px">
-        <h3 style="margin: 0 0 6px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px">Core strengths</h3>
-        <p style="margin: 0 0 22px; font-size: 15px; opacity: 0.85">What I use day to day.</p>
-        <div style="display: flex; flex-wrap: wrap; gap: 10px">
-          <span style="padding: 8px 14px; border-radius: 999px; background: rgba(246,245,240,0.14); font-size: 15px; font-weight: 500">GNU/Linux</span>
-          <span style="padding: 8px 14px; border-radius: 999px; background: rgba(246,245,240,0.14); font-size: 15px; font-weight: 500">Git &amp; GitHub</span>
-          <span style="padding: 8px 14px; border-radius: 999px; background: rgba(246,245,240,0.14); font-size: 15px; font-weight: 500">C / C++</span>
-          <span style="padding: 8px 14px; border-radius: 999px; background: rgba(246,245,240,0.14); font-size: 15px; font-weight: 500">Python</span>
-          <span style="padding: 8px 14px; border-radius: 999px; background: rgba(246,245,240,0.14); font-size: 15px; font-weight: 500">Web development</span>
-          <span style="padding: 8px 14px; border-radius: 999px; background: rgba(246,245,240,0.14); font-size: 15px; font-weight: 500">React Native</span>
-          <span style="padding: 8px 14px; border-radius: 999px; background: rgba(246,245,240,0.14); font-size: 15px; font-weight: 500">Public pitching</span>
-          <span style="padding: 8px 14px; border-radius: 999px; background: rgba(246,245,240,0.14); font-size: 15px; font-weight: 500">Entrepreneurship</span>
+  <section id="skills" style="padding: 96px 0">
+    <div style="max-width: 1200px; margin: 0 auto 40px; padding: 0 24px">
+      <p style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: {{accent}}">05 — Skills</p>
+      <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(36px, 4.5vw, 52px); line-height: 1.05; letter-spacing: -0.02em">What I work with</h2>
+    </div>
+
+    <!-- Skills marquee: 5 rows, alternating direction (rows 1, 3, 5 move left → right; 2, 4 right → left) -->
+    <div role="region" aria-label="Skills" style="display: flex; flex-direction: column; gap: 12px">
+      <sc-for list="{{skillRows}}" as="row" hint-placeholder-count="5">
+        <div class="skl-vp" ref="{{row.ref}}" onMouseEnter="{{row.pause}}" onMouseLeave="{{row.resume}}" onFocus="{{row.pause}}" onBlur="{{row.resume}}" onTouchStart="{{row.pause}}" style="overflow-x: auto; overflow-y: hidden; padding: 4px 0">
+          <ul style="margin: 0; padding: 0 24px; list-style: none; display: flex; align-items: center; gap: 10px; width: max-content">
+            <sc-for list="{{row.items}}" as="sk" hint-placeholder-count="8">
+              <li class="skill-chip" aria-hidden="{{sk.hidden}}">
+                <button type="button" class="skill-btn" tabindex="{{sk.tab}}" onMouseEnter="{{sk.show}}" onMouseLeave="{{sk.hide}}" onFocus="{{sk.show}}" onBlur="{{sk.hide}}" onClick="{{sk.toggle}}" style="display: inline-flex; align-items: center; margin: 0; padding: 10px 18px; border-radius: 999px; border: 1px solid {{sk.border}}; background: {{sk.bg}}; color: {{sk.fg}}; font: inherit; font-size: 16px; font-weight: 500; white-space: nowrap; cursor: default">{{sk.name}}</button>
+              </li>
+            </sc-for>
+          </ul>
         </div>
-      </div>
-      <div style="background: #FFFFFF; border: 1px solid #DEE2DA; border-radius: 22px; padding: 32px">
-        <h3 style="margin: 0 0 6px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px">Also worked with</h3>
-        <p style="margin: 0 0 22px; font-size: 15px; color: #4A564E">Hands-on experience from projects and internships.</p>
-        <div style="display: flex; flex-wrap: wrap; gap: 10px">
-          <span style="padding: 8px 14px; border-radius: 999px; background: #E6EEE8; color: #142019; font-size: 15px; font-weight: 500">MATLAB</span>
-          <span style="padding: 8px 14px; border-radius: 999px; background: #E6EEE8; color: #142019; font-size: 15px; font-weight: 500">Signal processing</span>
-          <span style="padding: 8px 14px; border-radius: 999px; background: #E6EEE8; color: #142019; font-size: 15px; font-weight: 500">TensorFlow</span>
-          <span style="padding: 8px 14px; border-radius: 999px; background: #E6EEE8; color: #142019; font-size: 15px; font-weight: 500">Electronics</span>
-          <span style="padding: 8px 14px; border-radius: 999px; background: #E6EEE8; color: #142019; font-size: 15px; font-weight: 500">PCB fabrication &amp; soldering</span>
-          <span style="padding: 8px 14px; border-radius: 999px; background: #E6EEE8; color: #142019; font-size: 15px; font-weight: 500">Embedded systems</span>
-          <span style="padding: 8px 14px; border-radius: 999px; background: #E6EEE8; color: #142019; font-size: 15px; font-weight: 500">Transmission-line theory</span>
-          <span style="padding: 8px 14px; border-radius: 999px; background: #E6EEE8; color: #142019; font-size: 15px; font-weight: 500">SDRs</span>
-          <span style="padding: 8px 14px; border-radius: 999px; background: #E6EEE8; color: #142019; font-size: 15px; font-weight: 500">Ethical hacking</span>
-        </div>
-      </div>
+      </sc-for>
     </div>
   </section>
 
@@ -442,20 +571,87 @@ a{color:#1E4D3A}a:hover{color:#123326}
     </div>
   </section>
 
-  <!-- CONTACT (placeholder) -->
+  <!-- CONTACT -->
   <section id="contact" style="background: {{accent}}; color: #F6F5F0">
     <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px 40px">
       <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px">
         <div style="flex: 1 1 480px">
           <p style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; opacity: 0.85">07 — Contact</p>
           <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(40px, 6vw, 76px); line-height: 1; letter-spacing: -0.02em">Let's build<br>something.</h2>
-          <p style="margin: 20px 0 0; font-size: 18px; opacity: 0.9; max-width: 460px">Internships, collaborations, hackathon teams or just a good idea — my inbox is open.</p>
+          <p style="margin: 20px 0 0; font-size: 18px; opacity: 0.9; max-width: 460px">Job offers, projects, collaborations, hackathon teams or just a good idea — my inbox is open.</p>
         </div>
-        <a href="mailto:jan.moran.r@gmail.com" class="btn btn-light" style="display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 28px; border-radius: 999px; background: #F6F5F0; color: #142019; font-weight: 600; font-size: 17px; text-decoration: none">jan.moran.r@gmail.com
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg>
-        </a>
+        <div style="display: flex; flex-direction: column; align-items: stretch; gap: 12px">
+          <a href="mailto:jan.moran.r@gmail.com" style="display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 28px; border-radius: 999px; background: #F6F5F0; color: #142019; font-weight: 600; font-size: 17px; text-decoration: none; justify-content: space-between">jan.moran.r@gmail.com
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg>
+          </a>
+          <a href="https://linkedin.com/in/jan-moran" target="_blank" rel="noopener" class="btn btn-ghost-light" style="display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 26px; border-radius: 999px; border: 1.5px solid rgba(246,245,240,0.6); color: #F6F5F0; font-weight: 600; font-size: 17px; text-decoration: none; justify-content: space-between">Message me on LinkedIn
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg>
+          </a>
+        </div>
       </div>
-      <div style="margin-top: 56px; min-height: 280px; border: 1.5px dashed rgba(246,245,240,0.5); border-radius: 22px; padding: 32px; display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 14px">[Contact section — form, details and availability, to be designed]</div>
+
+      <!-- Contact form (sent through a Cloudflare Worker in production; simulated here) -->
+      <form class="cf-form" ref="{{cf.formRef}}" onSubmit="{{cf.submit}}" noValidate="{{ true }}" aria-labelledby="cf-title" style="position: relative; display: flex; flex-direction: column; justify-content: center; min-height: {{cf.formMinH}}; margin-top: 56px; background: #F6F5F0; color: #142019; border-radius: 22px; padding: clamp(24px, 4vw, 40px); box-sizing: border-box">
+        <sc-if value="{{cf.notSent}}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-direction: column; gap: 24px">
+            <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px">
+              <h3 id="cf-title" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; line-height: 1.15">Or write to me right here</h3>
+              <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A564E">Goes straight to my inbox · I usually reply within a few days</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+              <div style="display: flex; flex-direction: column; gap: 6px">
+                <label for="cf-concept" style="font-size: 14px; font-weight: 600">Concept</label>
+                <input id="cf-concept" name="concept" class="cf-input" type="text" maxlength="120" required="" aria-invalid="{{cf.conceptInvalid}}" aria-describedby="{{cf.conceptErrId}}" placeholder="Job offer, project idea, collab…" style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1.5px solid {{cf.conceptBorder}}; background: #FFFFFF; color: #142019; font: inherit; font-size: 16px">
+                <sc-if value="{{cf.conceptInvalid}}" hint-placeholder-val="{{ false }}"><span id="cf-concept-err" style="font-size: 13px; color: #A4372B">{{cf.conceptErr}}</span></sc-if>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 6px">
+                <label for="cf-email" style="font-size: 14px; font-weight: 600">Email <span style="font-weight: 400; color: #4A564E">(optional — if you'd like a reply)</span></label>
+                <input id="cf-email" name="email" class="cf-input" type="email" autocomplete="email" aria-invalid="{{cf.emailInvalid}}" aria-describedby="{{cf.emailErrId}}" placeholder="you@example.com" style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1.5px solid {{cf.emailBorder}}; background: #FFFFFF; color: #142019; font: inherit; font-size: 16px">
+                <sc-if value="{{cf.emailInvalid}}" hint-placeholder-val="{{ false }}"><span id="cf-email-err" style="font-size: 13px; color: #A4372B">{{cf.emailErr}}</span></sc-if>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <label for="cf-message" style="font-size: 14px; font-weight: 600">Message</label>
+              <textarea id="cf-message" name="message" class="cf-input" rows="6" required="" aria-invalid="{{cf.messageInvalid}}" aria-describedby="{{cf.messageErrId}}" placeholder="Tell me what you have in mind…" style="box-sizing: border-box; width: 100%; min-height: 160px; padding: 12px 14px; border-radius: 12px; border: 1.5px solid {{cf.messageBorder}}; background: #FFFFFF; color: #142019; font: inherit; font-size: 16px; line-height: 1.55; resize: vertical"></textarea>
+              <sc-if value="{{cf.messageInvalid}}" hint-placeholder-val="{{ false }}"><span id="cf-message-err" style="font-size: 13px; color: #A4372B">{{cf.messageErr}}</span></sc-if>
+            </div>
+
+            <!-- Honeypot: invisible to people, bots fill it in -->
+            <div aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden"><label for="cf-website">Website</label><input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+                <span style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px dashed #A9B3AA; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A564E">[Cloudflare Turnstile check]</span>
+                <span style="font-size: 13px; color: #4A564E">Your email is optional and only used to reply to you.</span>
+              </div>
+              <button type="submit" class="btn hb hb-pill" disabled="{{cf.sending}}" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 28px; border-radius: 999px; border: 1.5px solid {{accent}}; background: {{accent}}; color: #F6F5F0; font: inherit; font-weight: 600; font-size: 16px; cursor: pointer">{{cf.buttonLabel}}
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"></path><path d="M22 2 15 22l-4-9-9-4 20-7z"></path></svg>
+              </button>
+            </div>
+            <sc-if value="{{cf.hasFormError}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: -8px 0 0; font-size: 14px; color: #A4372B">{{cf.formError}}</p></sc-if>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{cf.sent}}" hint-placeholder-val="{{ false }}">
+          <div role="status" class="cf-sent" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; padding: 8px 0">
+            <span aria-hidden="true" class="cf-check" style="position: relative; width: 72px; height: 72px; border-radius: 50%; background: {{accent}}; color: #F6F5F0; display: inline-flex; align-items: center; justify-content: center">
+              <span class="cf-ring" style="position: absolute; inset: 0; border-radius: 50%; border: 2px solid {{accent}}"></span>
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="cf-tick" d="m5 12 5 5 9-10" pathLength="1"></path></svg>
+            </span>
+            <h3 style="margin: 4px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.4vw, 40px); line-height: 1.1">Message sent!</h3>
+            <sc-if value="{{cf.sentWithEmail}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; max-width: 460px; font-size: 16px; line-height: 1.6; color: #3E4A42">Thanks for reaching out. I'll get back to you at <strong>{{cf.sentEmail}}</strong> as soon as I can.</p></sc-if>
+            <sc-if value="{{cf.sentAnon}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; max-width: 460px; font-size: 16px; line-height: 1.6; color: #3E4A42">Thanks for writing — it's in my inbox. You didn't leave an email, so I won't be able to reply, but I'll read every word.</p></sc-if>
+            <div style="box-sizing: border-box; width: 100%; max-width: 520px; margin-top: 4px; padding: 16px 20px; border-radius: 16px; background: #FFFFFF; border: 1px solid #DEE2DA; text-align: left; display: flex; flex-direction: column; gap: 6px">
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #4A564E">What you sent</span>
+              <span style="font-weight: 600; font-size: 16px">{{cf.sentConcept}}</span>
+              <span style="font-size: 14px; line-height: 1.55; color: #3E4A42; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden">{{cf.sentMessage}}</span>
+            </div>
+            <button type="button" onClick="{{cf.reset}}" class="pp-link" style="margin-top: 4px; min-height: 44px; padding: 0 22px; border-radius: 999px; border: 1.5px solid #142019; background: transparent; color: #142019; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer">Send another message</button>
+          </div>
+        </sc-if>
+      </form>
     </div>
   </section>
 
@@ -463,15 +659,47 @@ a{color:#1E4D3A}a:hover{color:#123326}
   <footer style="background: {{accent}}; color: #F6F5F0">
     <div style="max-width: 1200px; margin: 0 auto; padding: 0 24px 40px">
       <div style="margin-top: 0; padding-top: 24px; border-top: 1px solid rgba(246,245,240,0.25); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
-        <span>© 2026 Jan Moran</span>
+        <span>© 2026 Jan Moran Ricardo · with <span aria-label="love" role="img">♥</span> from Barcelona</span>
         <div style="display: flex; flex-wrap: wrap; gap: 20px">
-          <a href="https://github.com/Morgan1420" style="color: #F6F5F0">GitHub</a>
+          <a href="mailto:jan.moran.r@gmail.com" style="color: #F6F5F0">Email</a>
           <a href="https://linkedin.com/in/jan-moran" style="color: #F6F5F0">LinkedIn</a>
-          <a href="https://jan-moran.com" style="color: #F6F5F0">jan-moran.com</a>
+          <a href="https://github.com/Morgan1420" style="color: #F6F5F0">GitHub</a>
+          <a href="#" style="color: #F6F5F0">YouTube</a>
+          <a href="/_blob/e8e460a9ab660128026d34be3f372de4" download="Jan_Moran_CV.pdf" style="color: #F6F5F0">CV</a>
         </div>
       </div>
     </div>
   </footer>
+
+  <!-- Achievements pop-over (above the hovered chip) -->
+  <sc-if value="{{tipOpen}}" hint-placeholder-val="{{ false }}">
+    <div id="ach-tip" role="tooltip" class="ach-tip" onMouseEnter="{{tipEnter}}" onMouseLeave="{{tipLeave}}" style="position: fixed; z-index: 90; left: {{tip.x}}px; top: {{tip.y}}px; transform: translate(-50%, -100%); width: 300px; box-sizing: border-box; padding: 18px 20px; border-radius: 16px; background: #F6F5F0; color: #142019; box-shadow: 0 18px 44px rgba(0,0,0,0.30); display: flex; flex-direction: column; gap: 8px">
+      <sc-if value="{{tip.hasImg}}" hint-placeholder-val="{{ false }}">
+        <span style="display: block; margin: -18px -20px 6px; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 16px 16px 0 0; background: #E6EEE8"><img src="{{tip.img}}" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: {{tip.focus}}"></span>
+      </sc-if>
+      <span style="display: flex; flex-wrap: wrap; gap: 6px">
+      <sc-if value="{{tip.won}}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: #F6E7B8; border: 1px solid #D9AE3A; color: #5C4409; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase">★ {{tip.result}}</span></sc-if>
+      <span style="align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: #E6EEE8; color: {{accent}}; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase">{{tip.type}}</span>
+      </span>
+      <span style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px"><strong style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; line-height: 1.15">{{tip.name}}</strong><span style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A564E">{{tip.years}}</span></span>
+      <sc-if value="{{tip.hasMeta}}" hint-placeholder-val="{{ true }}"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A564E">{{tip.meta}}</span></sc-if>
+      <sc-if value="{{tip.hasDescription}}" hint-placeholder-val="{{ true }}"><span style="font-size: 14px; line-height: 1.5; color: #3E4A42">{{tip.description}}</span></sc-if>
+      <sc-if value="{{tip.hasEditions}}" hint-placeholder-val="{{ false }}">
+        <span style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px">
+          <sc-for list="{{tip.editions}}" as="ed" hint-placeholder-count="3"><span style="padding: 2px 8px; border-radius: 999px; border: 1px solid {{ed.border}}; background: {{ed.bg}}; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: {{ed.fg}}">{{ed.y}}</span></sc-for>
+        </span>
+      </sc-if>
+      <sc-if value="{{tip.hasUses}}" hint-placeholder-val="{{ false }}">
+        <span style="display: flex; flex-direction: column; margin: 2px -8px 0; padding-top: 6px; border-top: 1px solid #DEE2DA">
+          <sc-for list="{{tip.uses}}" as="u" hint-placeholder-count="2">
+            <button type="button" class="tip-use" onClick="{{u.open}}" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 36px; margin: 0; padding: 0 8px; border: none; border-radius: 8px; background: transparent; color: #142019; font: inherit; font-size: 14px; font-weight: 600; text-align: left; cursor: pointer"><span>{{u.title}}</span><span style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 400; color: #4A564E">{{u.ctx}} →</span></button>
+          </sc-for>
+        </span>
+      </sc-if>
+      <sc-if value="{{tip.hasUrl}}" hint-placeholder-val="{{ false }}"><a href="{{tip.url}}" target="_blank" rel="noopener" style="align-self: flex-start; margin-top: 2px; font-weight: 600; font-size: 14px; color: {{accent}}">Visit website ↗</a></sc-if>
+      <span aria-hidden="true" style="position: absolute; left: 50%; bottom: -7px; width: 14px; height: 14px; margin-left: -7px; background: #F6F5F0; transform: rotate(45deg); border-radius: 2px"></span>
+    </div>
+  </sc-if>
 
   <!-- Pop-up (projects / education) -->
   <sc-if value="{{popOpen}}" hint-placeholder-val="{{ false }}">
@@ -706,11 +934,11 @@ a{color:#1E4D3A}a:hover{color:#123326}
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#1E4D3A","options":["#1E4D3A","#14532D","#2D5A3D","#0F3D33"]},"$preview":{"width":1440,"height":4600}}'>
+<script type="text/x-dc" data-dc-script data-props="{&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#1E4D3A&quot;,&quot;options&quot;:[&quot;#1E4D3A&quot;,&quot;#14532D&quot;,&quot;#2D5A3D&quot;,&quot;#0F3D33&quot;]},&quot;contactPreview&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;form&quot;,&quot;sent&quot;],&quot;default&quot;:&quot;sent&quot;,&quot;section&quot;:&quot;Preview&quot;},&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:4600}}">
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { lang: 'en', langOpen: false, atStart: false, atEnd: true, vpW: 1440, hoverJob: null, pop: null, mediaIdx: 0 };
+    this.state = { lang: 'en', langOpen: false, atStart: false, atEnd: true, vpW: 1440, hoverJob: null, pop: null, mediaIdx: 0, cfTopic: 'job', cfErr: {}, cfSending: false, cfSent: null };
     this.popOrigin = null;
     this.popBg = null;
     this.popScroll = null;
@@ -728,7 +956,113 @@ class Component extends DCLogic {
       else this.layoutSliders();
     };
   }
+  // ---------- Contact form ----------
+  contactView(accent) {
+    const err = this.state.cfErr || {};
+    // Tweak "contactPreview: sent" shows the confirmation screen with sample data
+    const demo = this.props.contactPreview === 'sent' ? { email: 'you@example.com', concept: 'Job offer — RF engineer', message: 'Hi Jan! We loved your antenna tracking project and we’re hiring for a junior RF engineer role in Barcelona. Would you be up for a quick call next week?' } : null;
+    const sent = this.state.cfSent || demo;
+    const bad = (k) => !!err[k];
+    return {
+      formRef: (el) => { this.cfForm = el; },
+      conceptInvalid: bad('concept'), conceptErr: err.concept || '', conceptErrId: bad('concept') ? 'cf-concept-err' : undefined, conceptBorder: bad('concept') ? '#A4372B' : '#DEE2DA',
+      emailInvalid: bad('email'), emailErr: err.email || '', emailErrId: bad('email') ? 'cf-email-err' : undefined, emailBorder: bad('email') ? '#A4372B' : '#DEE2DA',
+      messageInvalid: bad('message'), messageErr: err.message || '', messageErrId: bad('message') ? 'cf-message-err' : undefined, messageBorder: bad('message') ? '#A4372B' : '#DEE2DA',
+      hasFormError: bad('form'), formError: err.form || '',
+      sending: this.state.cfSending,
+      buttonLabel: this.state.cfSending ? 'Sending…' : 'Send message',
+      sent: !!sent, notSent: !sent,
+      sentEmail: sent ? sent.email : '', sentWithEmail: !!(sent && sent.email), sentAnon: !!(sent && !sent.email),
+      sentConcept: sent ? sent.concept : '', sentMessage: sent ? sent.message : '',
+      // Keep the card the same height when it swaps to the confirmation
+      formMinH: sent ? (this.state.cfH || 520) + 'px' : '0px',
+      reset: () => this.setState({ cfSent: null, cfErr: {} }),
+      submit: (e) => {
+        e.preventDefault();
+        if (this.state.cfSending) return;
+        const f = e.currentTarget;
+        const fd = new FormData(f);
+        const v = (k) => String(fd.get(k) || '').trim();
+        const concept = v('concept'), email = v('email'), message = v('message');
+        const errs = {};
+        if (!concept) errs.concept = 'Give it a short title.';
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errs.email = 'That email doesn’t look right — or leave it empty.';
+        if (message.length < 10) errs.message = 'A little more detail, please (10+ characters).';
+        if (Object.keys(errs).length) {
+          this.setState({ cfErr: errs }, () => {
+            const first = ['concept', 'email', 'message'].find((k) => errs[k]);
+            const el = f.querySelector('[name="' + first + '"]');
+            if (el) el.focus();
+          });
+          return;
+        }
+        const cfH = f.offsetHeight;
+        if (v('website')) { this.setState({ cfSent: { email, concept, message }, cfErr: {}, cfH }); return; } // honeypot: pretend success
+        // Production: POST JSON { concept, email, message, turnstileToken } to /api/contact
+        this.setState({ cfSending: true, cfErr: {} });
+        clearTimeout(this.cfT);
+        this.cfT = setTimeout(() => this.setState({ cfSending: false, cfSent: { email, concept, message }, cfH }), 900);
+      }
+    };
+  }
+  // ---------- Achievements: info pop-over above list chips ----------
+  showTip(it, e) {
+    clearTimeout(this.tipT);
+    const el = e && e.currentTarget;
+    if (!el || !el.getBoundingClientRect) return;
+    const r = el.getBoundingClientRect();
+    const W = 300, M = 16;
+    const x = Math.min(Math.max(r.left + r.width / 2, M + W / 2), window.innerWidth - M - W / 2);
+    this.setState({ achTip: { id: it.id, tip: it.tip, x: Math.round(x), y: Math.round(r.top - 12) } });
+  }
+  hideTip() {
+    clearTimeout(this.tipT);
+    this.tipT = setTimeout(() => { if (this.state.achTip) this.setState({ achTip: null }); }, 140);
+  }
+  // ---------- Projects carousel: slow auto-scroll, pauses on hover/focus/pop-up ----------
+  startCarousel() {
+    if (this.reducedMotion()) return;
+    this.carPos = 0;
+    const SPEED = 0.45; // px per frame
+    const SKILL_COPIES = 4; // each skills row is rendered 4× so it always overflows the screen
+    const tick = () => {
+      const c = this.car;
+      if (c && !this.carPaused && !this.state.pop) {
+        const items = c.querySelectorAll('.car-item');
+        const n = items.length / 2;
+        if (n >= 1) {
+          const setW = items[n].offsetLeft - items[0].offsetLeft;
+          this.carPos += SPEED;
+          if (this.carPos >= setW) this.carPos -= setW;
+          c.scrollLeft = this.carPos;
+        }
+      }
+      // Skills marquee rows: each row has its own speed/direction and pauses on its own
+      (this.sklRows || []).forEach((r) => {
+        if (!r || !r.el || r.paused || this.state.pop) return;
+        const chips = r.el.querySelectorAll('.skill-chip');
+        const m = chips.length / SKILL_COPIES;
+        if (m < 1) return;
+        const setW = chips[m].offsetLeft - chips[0].offsetLeft;
+        if (r.pos == null) r.pos = r.dir > 0 ? setW : 0;
+        r.pos += r.dir > 0 ? -r.speed : r.speed; // dir > 0: content moves left → right
+        if (r.pos <= 0) r.pos += setW;
+        if (r.pos >= setW * 2) r.pos -= setW;
+        r.el.scrollLeft = r.pos;
+      });
+      this.carRaf = requestAnimationFrame(tick);
+    };
+    this.carRaf = requestAnimationFrame(tick);
+  }
   componentDidMount() {
+    // Close the achievements pop-over when the page or its row scrolls (not other scrollers)
+    this.onAnyScroll = (ev) => {
+      if (!this.state.achTip) return;
+      const t = ev.target;
+      if (t === document || t === document.documentElement || (t && t.classList && t.classList.contains('ach-scroll'))) this.setState({ achTip: null });
+    };
+    window.addEventListener('scroll', this.onAnyScroll, true);
+    this.startCarousel();
     window.addEventListener('resize', this.onResize);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (this.vp) this.forceUpdate(); });
     this.t = setTimeout(() => {
@@ -843,65 +1177,511 @@ class Component extends DCLogic {
   // ---------- Project data (mirrors projects_education.json) ----------
   projectData() {
     if (this._pd) return this._pd;
+    // Mirrors src/assets/JSONs/projects/*.json. "pinned": 1–3 = shown in the big cards, in that order.
     this._pd = [
       {
-        id: 'cloud-segmentation', title: 'Cloud segmentation', experienceId: 'cvc', lane: 'projects',
-        start: '2024-02', end: '2024-06',
-        summary: 'A computer-vision model that segments different cloud types in multispectral Sentinel-1 and Sentinel-2 imagery.'
-      },
-      {
-        id: 'signal-processing-ui', title: 'Signal Processing UI', experienceId: 'ieec', lane: 'projects',
-        start: '2024-09', end: '2025-07', context: 'IEEC research team',
-        summary: 'My first project with the team: a web interface that runs fellow researchers’ processing scripts, making shared code easy to use.'
-      },
-      {
-        id: 'rotatory-antenna-system', title: 'Rotatory Antenna System', experienceId: 'ieec', lane: 'projects',
-        tagline: 'A rotating antenna that tracks satellites across the sky and captures their signals — built end to end, from hardware to web interface.',
-        start: '2025-09', end: '2026-02', role: '[Your role]', context: 'IEEC research team',
-        summary: 'End to end: 3D-modelled hardware, part selection and firmware, C code that reads TLE data and propagates orbits with SGP4, and the web interface that controls it all.',
-        overview: [
-          'I designed and built a modular rotating structure that points highly directive antennas at satellites in low Earth orbit and follows them across the sky. The work covered every layer of the system: the mechanical design and parts, the firmware that drives the motors, the C code that predicts each satellite’s position, and the web interface researchers use to control it.',
-          '[Why it was needed — the problem it solved for the team]'
+        "id": "cloud-segmentation",
+        "title": "Cloud Segmentation",
+        "tagline": "A computer-vision model that maps thin, medium and thick clouds in satellite imagery, pixel by pixel.",
+        "summary": "A U-Net computer-vision model that segments cloud types in Sentinel-1 and Sentinel-2 satellite imagery.",
+        "experienceId": "cvc",
+        "lane": "projects",
+        "relatedProjectIds": [],
+        "start": "2024-02",
+        "end": "2024-06",
+        "ongoing": false,
+        "role": "Software Engineer Intern",
+        "context": "Rosa Sensat internship",
+        "overview": [
+          "I designed, prototyped and tested a computer-vision model that labels every pixel of a satellite image as thin, medium or thick cloud — or clear sky. It works on real multispectral Earth-observation data from the Sentinel-1 and Sentinel-2 satellites.",
+          "It was my first deep dive into how AI models are really built: preparing the data, designing the network, training it and measuring how well it performs."
         ],
-        media: [
-          { type: 'image', src: null, alt: 'Hero photo of the antenna', caption: '[Caption — what this image shows]' },
-          { type: 'youtube', url: 'https://www.youtube.com/watch?v=[VIDEO_ID]', alt: 'Demo video: tracking a satellite pass', caption: '[Caption for the video]' },
-          { type: 'image', src: null, alt: 'CAD model of the rotator', caption: 'Square image: shown whole, with pale side bands', demoRatio: '1 / 1' },
-          { type: 'image', src: null, alt: 'Firmware / electronics close-up', caption: 'Portrait photo: shown whole, never cropped', demoRatio: '3 / 4' },
-          { type: 'image', src: null, alt: 'Web control panel screenshot', caption: 'Close to 16:9: fills the frame', demoRatio: '16 / 10' }
+        "media": [
+          {
+            "type": "image",
+            "src": "fotoOutput1",
+            "alt": "Satellite image, ground-truth cloud mask and the model's prediction, side by side",
+            "caption": "Sample result 1 — input · ground truth · prediction"
+          },
+          {
+            "type": "image",
+            "src": "fotoOutput2",
+            "alt": "Satellite image, ground-truth cloud mask and the model's prediction, side by side",
+            "caption": "Sample result 2 — input · ground truth · prediction"
+          },
+          {
+            "type": "image",
+            "src": "fotoOutput3",
+            "alt": "Satellite image, ground-truth cloud mask and the model's prediction, side by side",
+            "caption": "Sample result 3 — input · ground truth · prediction"
+          },
+          {
+            "type": "image",
+            "src": "fotoOutput4",
+            "alt": "Satellite image, ground-truth cloud mask and the model's prediction, side by side",
+            "caption": "Sample result 4 — input · ground truth · prediction"
+          },
+          {
+            "type": "image",
+            "src": "fotoOutput5",
+            "alt": "Satellite image, ground-truth cloud mask and the model's prediction, side by side",
+            "caption": "Sample result 5 — input · ground truth · prediction"
+          }
         ],
-        highlights: [
-          { label: 'Hardware', title: 'Mechanics & parts', text: '3D-modelled the rotating structure and selected the motors, drivers and components.' },
-          { label: 'Firmware', title: 'Motor control', text: 'Firmware that turns pointing commands into precise motor movement.' },
-          { label: 'Orbits', title: 'Satellite tracking', text: 'C code that reads TLE data and propagates each orbit with SGP4 to know where to point.' },
-          { label: 'Interface', title: 'Web control panel', text: 'A browser interface to choose satellites, start tracking and monitor the system.' }
+        "highlights": [
+          {
+            "label": "Data",
+            "title": "Prepare the data",
+            "text": "Real multispectral imagery from Sentinel-1 and Sentinel-2, paired with ground-truth cloud masks."
+          },
+          {
+            "label": "Model",
+            "title": "Design the network",
+            "text": "A convolutional neural network (CNN) with a U-Net architecture, built for pixel-by-pixel segmentation."
+          },
+          {
+            "label": "Training",
+            "title": "Train & evaluate",
+            "text": "Trained the model and iteratively improved its predictions against the ground truth."
+          },
+          {
+            "label": "Handover",
+            "title": "Document it",
+            "text": "Documented the whole pipeline so others can run the model and build on it."
+          }
         ],
-        outcomes: [
-          { value: '[Value]', label: '[e.g. satellites tracked]' },
-          { value: '[Value]', label: '[e.g. pointing accuracy]' },
-          { value: '[Value]', label: '[e.g. passes recorded]' }
+        "skills": [
+          "Computer vision",
+          "Deep learning",
+          "CNN · U-Net",
+          "Model training",
+          "TensorFlow",
+          "Python"
         ],
-        skills: ['C', 'Firmware', '3D modelling', 'TLE · SGP4', 'Web interface'],
-        links: [
-          { label: 'Source code', url: 'https://github.com/Morgan1420', type: 'code' },
-          { label: '[Demo video]', url: '#', type: 'demo' }
+        "links": [
+          {
+            "label": "Project report",
+            "url": "Jans_Report",
+            "type": "report"
+          },
+          {
+            "label": "My internship experience",
+            "url": "My_experience_as_an_intern_of_the_Rosa_Sensat_internship.pdf",
+            "type": "report"
+          },
+          {
+            "label": "LinkedIn post",
+            "url": "https://lnkd.in/p/dV7qfUCF",
+            "type": "post"
+          }
         ]
       },
       {
-        id: 'usrp-x440-tool', title: 'USRP X440 Operating Tool', experienceId: 'ieec', lane: 'projects',
-        start: '2026-02', end: '2026-07', context: 'IEEC research team',
-        summary: 'Scripts and interfaces that make Ettus’ direct-sampling USRP X440 SDR easy for researchers to use.',
-        overview: ['I learned the ins and outs of the USRP X440 and designed the scripts and interfaces that let fellow researchers get the most out of it: they enter the signal parameters they want to record, and the tool works out all the logic the USRP needs. The goal was to cut the workload and learning curve of this new kind of direct-sampling SDR.'],
-        skills: ['SDR', 'USRP X440', 'Direct sampling']
+        "id": "signal-processing-ui",
+        "title": "Signal Processing UI",
+        "tagline": "A web app that lets researchers run each other's signal-processing scripts straight from the browser — no installs, no setup.",
+        "summary": "A single web interface that lets the research team use each other's signal-processing scripts without installing anything or untangling someone else's code.",
+        "experienceId": "ieec",
+        "lane": "projects",
+        "relatedProjectIds": [],
+        "start": "2024-09",
+        "end": "2025-07",
+        "ongoing": false,
+        "role": "Engineer Intern",
+        "context": "IEEC · SPCOMNAV research team",
+        "overview": [
+          "In research, “don't reinvent the wheel” is the rule — especially with signal-processing code, which is intricate and hard to follow from the outside. Actually reusing it, though, is easier said than done.",
+          "Before this project, team members shared code as .zip files over Teams or by cloning and forking GitHub repos, and then had to get it running on their own machines — which often caused more problems than it solved.",
+          "I built one website where anyone on the team can run a colleague's scripts through a simple form and see the results, without dealing with installation or the code itself.",
+          "I developed it as a part-time job during my third year of studies and presented it at the IEEC Forum. It also opened the door to more responsibility on later projects."
+        ],
+        "media": [
+          {
+            "type": "image",
+            "src": "/src/assets/ProjectAssets/signal-processing-ui/GNSSResults.png",
+            "alt": "The GNSS results page of the web app",
+            "caption": "GNSS results page"
+          },
+          {
+            "type": "youtube",
+            "url": "https://www.youtube.com/watch?v=1nLmzI2GYyM",
+            "start": 0,
+            "alt": "Screen recording: filling in the GNSS processing form",
+            "caption": "GNSS form — walkthrough"
+          },
+          {
+            "type": "youtube",
+            "url": "https://www.youtube.com/watch?v=o3qqPV4j-SU",
+            "start": 0,
+            "alt": "Screen recording: exploring the GNSS results",
+            "caption": "GNSS results — walkthrough"
+          },
+          {
+            "type": "youtube",
+            "url": "https://www.youtube.com/watch?v=6eCRlbVYHbM",
+            "start": 0,
+            "alt": "Screen recording: filling in the LEO processing form",
+            "caption": "LEO form — walkthrough"
+          },
+          {
+            "type": "youtube",
+            "url": "https://www.youtube.com/watch?v=ct52ZKiUkoA",
+            "start": 0,
+            "alt": "Screen recording: exploring the LEO results",
+            "caption": "LEO results — walkthrough"
+          }
+        ],
+        "highlights": [
+          {
+            "label": "Share",
+            "title": "Add your scripts",
+            "text": "Researchers plug their scripts into the tool so the whole team can use them."
+          },
+          {
+            "label": "Run",
+            "title": "Use anyone's scripts",
+            "text": "Run a colleague's code as a black box: fill in a form — no installs, no setup."
+          },
+          {
+            "label": "Results",
+            "title": "See the results",
+            "text": "Outputs appear right in the browser, ready to explore."
+          }
+        ],
+        "skills": [
+          "Vue",
+          "Web development",
+          "Linux",
+          "Signal processing"
+        ],
+        "links": [
+          {
+            "label": "IEEC Forum poster",
+            "url": "/src/assets/ProjectAssets/signal-processing-ui/IEEC_Forum_póster_Jan.pdf",
+            "type": "report"
+          },
+          {
+            "label": "Demo video",
+            "url": "https://www.youtube.com/watch?v=o3qqPV4j-SU",
+            "type": "video"
+          }
+        ],
+        "pinned": 3
       },
       {
-        id: 'bsproof', title: 'BSProof', experienceId: 'eye', lane: 'projects', relatedProjectIds: ['bitspace'],
-        start: '2026-07', end: '2027-01',
-        summary: 'An app that grades supplements on scientific evidence, cutting through the noise and confusion of buying them.'
+        "id": "rotatory-antenna-system",
+        "title": "Rotatory Antenna System",
+        "tagline": "A rotating antenna station that tracks LEO satellites across the sky in real time and captures their signals — built end to end, from hardware to web interface.",
+        "summary": "End to end: 3D-modelled hardware, part selection, motor firmware, C code that reads TLE data and propagates orbits with SGP4, and a PHP web interface to control it all.",
+        "experienceId": "ieec",
+        "lane": "projects",
+        "relatedProjectIds": [],
+        "start": "2025-09",
+        "end": "2026-02",
+        "ongoing": false,
+        "role": "Engineer Intern",
+        "context": "IEEC · SPCOMNAV research team",
+        "overview": [
+          "I designed and built a modular rotating structure that points highly directive antennas at satellites in low Earth orbit (LEO) and follows them across the sky in real time.",
+          "Until then, the team captured signals with directive antennas pointed straight up at the zenith, which limited how much of each satellite pass they could record. A tracking antenna stays on target for the whole pass, expanding the team's signal-capture capabilities.",
+          "The work covered every layer of the system: the mechanical design and parts, the firmware that drives the motors, the C code that predicts where each satellite will be, and the web interface researchers use to control it.",
+          "The project was also my bachelor's thesis for the Telecommunications Electronics Engineering degree at UAB."
+        ],
+        "media": [
+          {
+            "type": "video",
+            "src": "/src/assets/ProjectAssets/RotatoryAntenna/AntenaFailedTest.mp4",
+            "poster": "src/assets/ProjectAssets/RotatoryAntenna/antenna_project_photo.png",
+            "alt": "An early field test of the antenna that didn't go as planned",
+            "caption": "An early test — not everything worked (yet)"
+          },
+          {
+            "type": "image",
+            "src": "/src/assets/ProjectAssets/RotatoryAntenna/AntennaWorkStation.png",
+            "alt": "The antenna's control workstation",
+            "caption": "The workstation"
+          },
+          {
+            "type": "image",
+            "src": "/src/assets/ProjectAssets/RotatoryAntenna/AntennaCaptureStation2.jpg",
+            "alt": "The capture station, north side",
+            "caption": "Capture station — north"
+          },
+          {
+            "type": "youtube",
+            "url": "https://www.youtube.com/watch?v=BQt4AMmJ8hA",
+            "start": 0,
+            "alt": "The antenna successfully tracking a satellite pass",
+            "caption": "A successful tracking test during a satellite pass"
+          },
+          {
+            "type": "image",
+            "src": "/src/assets/ProjectAssets/RotatoryAntenna/palurdo.png",
+            "alt": "Running a live outdoor demo of the antenna",
+            "caption": "Live demoing is hard (and cold)"
+          }
+        ],
+        "highlights": [
+          {
+            "label": "Hardware",
+            "title": "Mechanics & parts",
+            "text": "3D-modelled the rotating structure and chose the motors, drivers and components."
+          },
+          {
+            "label": "Firmware",
+            "title": "Motor control",
+            "text": "Firmware that turns pointing commands into precise motor movement."
+          },
+          {
+            "label": "Orbits",
+            "title": "Satellite tracking",
+            "text": "C code that reads TLE data and propagates each orbit with SGP4 to know exactly where to point."
+          },
+          {
+            "label": "Interface",
+            "title": "Web control panel",
+            "text": "A PHP web panel to pick a satellite, start tracking and monitor the system."
+          }
+        ],
+        "skills": [
+          "C",
+          "Embedded firmware",
+          "3D modelling",
+          "TLE · SGP4",
+          "Antenna systems",
+          "PHP"
+        ],
+        "links": [
+          {
+            "label": "GitHub repo",
+            "url": "https://github.com/Morgan1420/Self-Adjusting-Antenna-for-LEO-Satellites",
+            "type": "code"
+          },
+          {
+            "label": "Video on YouTube",
+            "url": "https://www.youtube.com/watch?v=BQt4AMmJ8hA",
+            "type": "video"
+          },
+          {
+            "label": "LinkedIn post",
+            "url": "https://lnkd.in/p/dQEwnQMa",
+            "type": "post"
+          },
+          {
+            "label": "Bachelor's thesis — report",
+            "url": "TFG_GEET_JanMoranRicardo_Informe_Final",
+            "type": "report"
+          },
+          {
+            "label": "Bachelor's thesis — slides",
+            "url": "TFG_GEET_Presentació",
+            "type": "report"
+          }
+        ],
+        "pinned": 1
       },
       {
-        id: 'bitspace', title: 'BitSpace', experienceId: null, lane: 'venture', relatedProjectIds: ['bsproof'],
-        tagline: 'Future startup', role: 'Co-Founder', start: '2025-05', end: null, ongoing: true
+        "id": "usrp-x440-tool",
+        "title": "USRP X440 Tool",
+        "tagline": "A tool that turns signal capture on the USRP X440 — a direct-sampling SDR — into a few simple inputs.",
+        "summary": "A web interface and Python backend that make Ettus' direct-sampling USRP X440 SDR easy for researchers to use.",
+        "experienceId": "ieec",
+        "lane": "projects",
+        "relatedProjectIds": [],
+        "start": "2026-02",
+        "end": "2026-07",
+        "ongoing": false,
+        "role": "Engineer Intern",
+        "context": "IEEC · SPCOMNAV research team",
+        "overview": [
+          "The USRP X440 is a software-defined radio (SDR) built on a direct-sampling architecture: it digitises signals straight at their radio frequency, with no intermediate-frequency stage. That makes it powerful — but also tricky to set up for every capture.",
+          "The goal was to simplify the whole capture pipeline: researchers describe the signal they want to record, and the tool works out everything the device needs.",
+          "The solution is a web interface with a Python backend that handles all the pre-capture calculations and [finish this sentence — e.g. configures the device and runs the capture].",
+          "It was also my bachelor's thesis for the Computer Engineering degree at UAB: a tracking station for LEO satellite mega-constellations built on a programmable high-speed RFSoC device."
+        ],
+        "media": [
+          {
+            "type": "image",
+            "src": "realCapture",
+            "alt": "Setup for capturing a real signal",
+            "caption": "Capture setup — real signal"
+          },
+          {
+            "type": "image",
+            "src": "artificailsignal",
+            "alt": "Setup for capturing an artificially generated signal",
+            "caption": "Capture setup — generated test signal"
+          },
+          {
+            "type": "image",
+            "src": "pipeline.png",
+            "alt": "Diagram of the USRP X440 capture architecture",
+            "caption": "The USRP X440 capture architecture"
+          },
+          {
+            "type": "image",
+            "src": "signal.png",
+            "alt": "An Iridium satellite signal captured with the tool",
+            "caption": "An Iridium signal, captured with the tool"
+          }
+        ],
+        "highlights": [
+          {
+            "label": "Signal",
+            "title": "Choose the signal",
+            "text": "Enter the center frequency and bandwidth of the signal you want to capture."
+          },
+          {
+            "label": "Bands",
+            "title": "Compute the bands",
+            "text": "The tool calculates which capture bands the USRP X440 should use."
+          },
+          {
+            "label": "FPGA",
+            "title": "Load the right image",
+            "text": "Switches the USRP X440's FPGA image to match the capture band."
+          },
+          {
+            "label": "Capture",
+            "title": "Capture the signal",
+            "text": "Records the signal directly at RF — no intermediate frequency needed."
+          }
+        ],
+        "skills": [
+          "SDR",
+          "USRP X440",
+          "Direct sampling",
+          "Signal capture",
+          "Signal processing",
+          "Python"
+        ],
+        "links": [
+          {
+            "label": "Bachelor's thesis — report",
+            "url": "TFG-GEI_Desenvolupament-duna-estació-de-seguiment-de-megaconstel-lacions-de-satèl-lits-LEO-mitjançant-un-dispositiu-RFSoC-programable-dalta-velocitat_JanMoranRicardo",
+            "type": "report"
+          },
+          {
+            "label": "Bachelor's thesis — slides",
+            "url": "TFG_GEI_Presentació",
+            "type": "report"
+          },
+          {
+            "label": "GitHub repo",
+            "url": "https://github.com/Morgan1420/USRP_X440_wizard",
+            "type": "code"
+          }
+        ],
+        "pinned": 2
+      },
+      {
+        "id": "bsproof",
+        "title": "BSProof",
+        "summary": "An app that grades supplements on scientific evidence, cutting through the noise and confusion of buying them.",
+        "experienceId": "eye",
+        "lane": "projects",
+        "relatedProjectIds": [],
+        "start": "2026-07",
+        "end": "2027-01",
+        "ongoing": false,
+        "skills": [
+          "[Skill]",
+          "[Skill]"
+        ]
+      },
+      {
+        "id": "bitspace",
+        "title": "BitSpace",
+        "tagline": "Future startup",
+        "experienceId": null,
+        "lane": "venture",
+        "relatedProjectIds": [],
+        "start": "2025-05",
+        "end": null,
+        "ongoing": true,
+        "role": "Co-Founder",
+        "skills": [
+          "Entrepreneurship",
+          "[Skill]"
+        ]
+      },
+      {
+        "id": "template-1",
+        "title": "Project 1",
+        "summary": "[One or two sentences about this project]",
+        "experienceId": null,
+        "lane": "portfolio",
+        "relatedProjectIds": [],
+        "skills": [
+          "[Skill]",
+          "[Skill]",
+          "[Skill]"
+        ]
+      },
+      {
+        "id": "template-2",
+        "title": "Project 2",
+        "summary": "[One or two sentences about this project]",
+        "experienceId": null,
+        "lane": "portfolio",
+        "relatedProjectIds": [],
+        "skills": [
+          "[Skill]",
+          "[Skill]",
+          "[Skill]"
+        ]
+      },
+      {
+        "id": "template-3",
+        "title": "Project 3",
+        "summary": "[One or two sentences about this project]",
+        "experienceId": null,
+        "lane": "portfolio",
+        "relatedProjectIds": [],
+        "skills": [
+          "[Skill]",
+          "[Skill]",
+          "[Skill]"
+        ]
+      },
+      {
+        "id": "template-4",
+        "title": "Project 4",
+        "summary": "[One or two sentences about this project]",
+        "experienceId": null,
+        "lane": "portfolio",
+        "relatedProjectIds": [],
+        "skills": [
+          "[Skill]",
+          "[Skill]",
+          "[Skill]"
+        ]
+      },
+      {
+        "id": "template-5",
+        "title": "Project 5",
+        "summary": "[One or two sentences about this project]",
+        "experienceId": null,
+        "lane": "portfolio",
+        "relatedProjectIds": [],
+        "skills": [
+          "[Skill]",
+          "[Skill]",
+          "[Skill]"
+        ]
+      },
+      {
+        "id": "template-6",
+        "title": "Project 6",
+        "summary": "[One or two sentences about this project]",
+        "experienceId": null,
+        "lane": "portfolio",
+        "relatedProjectIds": [],
+        "skills": [
+          "[Skill]",
+          "[Skill]",
+          "[Skill]"
+        ]
       }
     ];
     return this._pd;
@@ -919,6 +1699,9 @@ class Component extends DCLogic {
     clearTimeout(this.t);
     clearTimeout(this.hoverT);
     this.stopScroll();
+    if (this.carRaf) cancelAnimationFrame(this.carRaf);
+    if (this.onAnyScroll) window.removeEventListener('scroll', this.onAnyScroll, true);
+    clearTimeout(this.tipT);
     this.lockScroll(false);
   }
   reg(key, part) {
@@ -1173,6 +1956,8 @@ class Component extends DCLogic {
 
     // ---------- Pop-up view model: every block appears only if its data exists ----------
     const pop = this.state.pop;
+    // Prototype can only load full URLs; repo paths (/projects/…) show as labelled placeholders here
+    const isUrl = (v) => typeof v === 'string' && /^https?:\/\//.test(v);
     const has = (v) => Array.isArray(v) ? v.length > 0 : (v !== undefined && v !== null && String(v).trim() !== '');
     const pp = { isProject: false, m: {}, facts: [], thumbs: [], overview: [], highlights: [], outcomes: [], skills: [], links: [], siblings: [], segs: [], prev: {}, next: {} };
     if (pop && pop.type === 'project') {
@@ -1197,11 +1982,11 @@ class Component extends DCLogic {
         const mi = Math.min(this.state.mediaIdx || 0, Math.max(0, media.length - 1));
         const cur = media[mi] || {};
         const m = {
-          isImage: cur.type === 'image' && has(cur.src),
-          isVideo: cur.type === 'video' && has(cur.src),
+          isImage: cur.type === 'image' && isUrl(cur.src),
+          isVideo: cur.type === 'video' && isUrl(cur.src),
           // YouTube embeds can't load inside this prototype; the real site shows the thumbnail + player
-          isPlaceholder: !has(cur.src) || cur.type === 'youtube',
-          isVideoPh: (cur.type === 'video' && !has(cur.src)) || cur.type === 'youtube',
+          isPlaceholder: !isUrl(cur.src) || cur.type === 'youtube',
+          isVideoPh: (cur.type === 'video' && !isUrl(cur.src)) || cur.type === 'youtube',
           src: cur.src || '', poster: cur.poster || '', alt: cur.alt || '',
           phLabel: (cur.type === 'youtube' ? 'YouTube · ' : '') + '[' + (cur.alt || (cur.type === 'image' ? 'Image' : 'Video')) + ']',
           caption: cur.caption || '', hasCaption: has(cur.caption),
@@ -1229,7 +2014,7 @@ class Component extends DCLogic {
           border: k === mi ? accent : 'transparent',
           bg: k === mi ? '#D6E2D9' : '#E6EEE8',
           thumb: it.type === 'video' ? (it.poster || '') : (it.src || ''),
-          hasImg: it.type === 'youtube' ? false : has(it.type === 'video' ? it.poster : it.src),
+          hasImg: it.type === 'youtube' ? false : isUrl(it.type === 'video' ? it.poster : it.src),
           isVideo: it.type !== 'image',
           pick: () => this.setState({ mediaIdx: k })
         }));
@@ -1285,6 +2070,221 @@ class Component extends DCLogic {
       }
     }
     const pe = pop && pop.type === 'education' ? { isEdu: true, title: pop.title, sub: pop.sub } : { isEdu: false };
+
+    // ---------- Achievements (mirrors achievements.json) ----------
+    const ACH = {
+      awards: [
+        // image: demo only (your portrait) — replace with an event photo
+        { id: 'ifest-2025', event: 'iFest', date: '2025', result: 'Winner', description: '[What you built and what you won — one line]', image: '/_blob/75a3dc9404a527939d12519f67da783f', focus: 'center 30%' },
+        { id: 'hackeps-2025', event: 'HackEPS Lleida', date: '2025', result: 'Winner', description: '[What you built and what you won — one line]', image: null },
+        { id: 'innovation-day-2024', event: 'Innovation Day', date: '2024', result: 'Winner', description: '[What you built and what you won — one line]', image: null }
+      ],
+      contests: [
+        // image: demo only (your portrait) — replace with an event photo
+        { id: 'hackupc', name: 'HackUPC', type: 'Hackathon', location: 'Barcelona', editions: ['2022', '2023', '2024', '2025', '2026'], description: '[One line: what the event is and what you built there]', url: 'https://hackupc.com', image: '/_blob/75a3dc9404a527939d12519f67da783f', focus: 'center 30%' },
+        { id: 'uab-the-hack', name: 'UAB the Hack', type: 'Hackathon', location: 'UAB, Bellaterra', editions: ['2024', '2025'], description: '[One line: what the event is and what you built there]', url: null },
+        { id: 'aessbot-upc', name: 'AESSBot UPC', type: '[Competition type]', location: '[City]', editions: ['2026'], description: '[One line: what the event is and what you built there]', url: null },
+        { id: 'hp-codewars', name: 'HP CodeWars', type: 'Programming contest', location: '[City]', editions: ['2019'], results: { '2019': 'Winner' }, description: '[One line: what the event is and how you did]', url: null }
+      ],
+      programs: [
+        { id: 'eye', name: 'Erasmus for Young Entrepreneurs', type: 'Entrepreneurship programme', location: 'Kaunas, Lithuania', start: '2026-07', end: '2027-01', description: 'A six-month exchange with an experienced entrepreneur abroad, to push BitSpace forward.', url: 'https://www.erasmus-entrepreneurs.eu' },
+        { id: 'program-1', name: '[Acceleration program]', type: 'Accelerator', location: '[City]', start: null, end: null, description: '[One line about the programme]', url: null },
+        { id: 'program-2', name: '[Bootcamp]', type: 'Bootcamp', location: '[City]', start: null, end: null, description: '[One line about the course]', url: null }
+      ]
+    };
+    const yy = (y) => '’' + String(y).slice(2, 4);
+    const yearsLabel = (years) => {
+      const ys = Array.from(new Set(years.filter(Boolean).map((v) => +String(v).slice(0, 4)))).sort((a, b) => a - b);
+      if (!ys.length) return '';
+      if (ys.length === 1) return yy(ys[0]);
+      const consecutive = ys.every((v, k) => k === 0 || v === ys[k - 1] + 1);
+      return consecutive ? yy(ys[0]) + '–' + yy(ys[ys.length - 1]) : ys.map(yy).join(' · ');
+    };
+    const byLatest = (a, b) => String(b.key || '').localeCompare(String(a.key || '')); // newest first, undated last
+    const awards = ACH.awards.map((a) => ({
+      event: a.event, description: a.description || '',
+      kicker: [a.result, String(a.date || '').slice(0, 4)].filter(Boolean).join(' · '),
+      aria: [a.result, a.event, String(a.date || '').slice(0, 4)].filter(Boolean).join(', ') + (a.description ? '. ' + a.description : ''),
+      img: a.image || '', hasImg: has(a.image), focus: a.focus || 'center',
+      imgAlt: a.imageAlt || ('Photo from ' + a.event),
+      cls: has(a.image) ? 'aw-unroll' : ''
+    }));
+    const fmtYM = (s) => (s && s.length >= 7 ? fmt(toIdx(s)) : String(s || ''));
+    const tipHandlers = (it) => ({
+      ...it,
+      descId: this.state.achTip && this.state.achTip.id === it.id ? 'ach-tip' : undefined,
+      show: (e) => this.showTip(it, e),
+      hide: () => this.hideTip(),
+      toggle: (e) => (this.state.achTip && this.state.achTip.id === it.id ? this.setState({ achTip: null }) : this.showTip(it, e))
+    });
+    const contestItems = ACH.contests
+      .map((c) => {
+        const eds = (c.editions || []).slice().sort();
+        const res = c.results || {};
+        const wins = eds.filter((y) => has(res[y]));
+        const won = wins.length > 0;
+        return {
+          id: c.id, name: c.name, years: yearsLabel(eds), key: eds[eds.length - 1] || '',
+          won, notWon: !won,
+          chipBorder: won ? '#D9AE3A' : 'rgba(246,245,240,0.4)',
+          chipBg: won ? 'rgba(217,174,58,0.16)' : 'transparent',
+          yearsColor: won ? '#F2D27A' : 'inherit',
+          tip: {
+            type: c.type || 'Contest', name: c.name, years: yearsLabel(eds),
+            meta: [c.location, eds.length > 1 ? eds.length + ' editions' : (eds[0] || '')].filter(has).join(' · '),
+            description: c.description || '',
+            editions: eds.map((y) => ({ y: yy(y), bg: has(res[y]) ? '#F6E7B8' : 'transparent', border: has(res[y]) ? '#D9AE3A' : '#DEE2DA', fg: has(res[y]) ? '#5C4409' : '#3E4A42' })),
+            hasEditions: eds.length > 1,
+            won, result: wins.map((y) => res[y] + ' ' + yy(y)).join(' · '),
+            img: c.image || '', hasImg: has(c.image), focus: c.focus || 'center',
+            url: c.url || '', hasUrl: has(c.url)
+          }
+        };
+      })
+      .sort(byLatest).map((c) => tipHandlers({ ...c, hasYears: has(c.years) }));
+    const programItems = ACH.programs
+      .map((p) => {
+        const sI = p.start && p.start.length >= 7 ? toIdx(p.start) : null;
+        const eI = p.end && p.end.length >= 7 ? toIdx(p.end) : null;
+        const range = [fmtYM(p.start), fmtYM(p.end)].filter(has).join(' – ');
+        return {
+          id: p.id, name: p.name, years: yearsLabel([p.start, p.end]), key: p.end || p.start || '',
+          won: false, notWon: true, chipBorder: 'rgba(246,245,240,0.4)', chipBg: 'transparent', yearsColor: 'inherit',
+          tip: {
+            won: false, result: '', img: p.image || '', hasImg: has(p.image), focus: p.focus || 'center',
+            type: p.type || 'Programme', name: p.name, years: yearsLabel([p.start, p.end]),
+            meta: [p.location, range, sI !== null && eI !== null ? durTxt(Math.max(1, eI - sI)) : ''].filter(has).join(' · '),
+            description: p.description || '', editions: [], hasEditions: false,
+            url: p.url || '', hasUrl: has(p.url)
+          }
+        };
+      })
+      .sort(byLatest).map((p) => tipHandlers({ ...p, hasYears: has(p.years) }));
+    const achRows = [
+      { label: 'Also competed in', items: contestItems, border: '1px solid rgba(246,245,240,0.25)', pad: '20px 0 10px' },
+      { label: 'Took part in', items: programItems, border: 'none', pad: '10px 0 20px' }
+    ];
+    const at = this.state.achTip;
+    const tip = at ? { ...at.tip, x: at.x, y: at.y, hasDescription: has(at.tip.description), hasMeta: has(at.tip.meta) } : null;
+
+    // ---------- Skills: everything from projects + experience + skills.json extras ----------
+    const SKILLS_EXTRA = {
+      // "featured": true = highlighted chip; "aliases" merge spellings coming from other files
+      skills: [
+        { name: 'GNU/Linux', featured: true, aliases: ['Linux'] },
+        { name: 'Git & GitHub', featured: true },
+        { name: 'C / C++', featured: true, aliases: ['C', 'C++'] },
+        { name: 'Python', featured: true },
+        { name: 'Web development', featured: true },
+        { name: 'React Native' },
+        { name: 'Public pitching', featured: true },
+        { name: 'Entrepreneurship', featured: true },
+        { name: 'MATLAB', note: '[Where you learned or used it — e.g. signal-processing coursework at UAB]' },
+        { name: 'Signal processing' },
+        { name: 'TensorFlow' },
+        { name: 'Electronics' },
+        { name: 'PCB fabrication & soldering' },
+        { name: 'Embedded systems', aliases: ['Embedded firmware'] },
+        { name: 'Transmission-line theory' },
+        { name: 'SDR', aliases: ['SDRs'] },
+        { name: 'Ethical hacking' }
+      ],
+      hidden: []
+    };
+    const XP_SKILLS = []; // experience.json skills (empty for now)
+    const canon = {};
+    const skillMap = new Map();
+    const keyOf = (n) => String(n).trim().toLowerCase();
+    SKILLS_EXTRA.skills.forEach((s) => {
+      canon[keyOf(s.name)] = s.name;
+      (s.aliases || []).forEach((a) => { canon[keyOf(a)] = s.name; });
+    });
+    const noteOf = {};
+    SKILLS_EXTRA.skills.forEach((s) => { if (s.note) noteOf[keyOf(s.name)] = s.note; });
+    const addSkill = (raw, featured, use) => {
+      if (!has(raw) || /^\s*\[.*\]\s*$/.test(raw)) return; // skip "[Skill]" placeholders
+      const name = canon[keyOf(raw)] || String(raw).trim();
+      const k = keyOf(name);
+      if ((SKILLS_EXTRA.hidden || []).map(keyOf).includes(k)) return;
+      const prev = skillMap.get(k) || { name, featured: false, uses: [] };
+      prev.featured = !!(featured || prev.featured);
+      if (use && !prev.uses.some((u) => u.id === use.id)) prev.uses.push(use);
+      skillMap.set(k, prev);
+    };
+    SKILLS_EXTRA.skills.forEach((s) => addSkill(s.name, s.featured));
+    PROJECTS.forEach((p) => (p.skills || []).forEach((s) => addSkill(s, false, { id: p.id, title: p.title, org: (J.find((j) => j.key === p.experienceId) || {}).org })));
+    XP_SKILLS.forEach((s) => addSkill(s));
+    const skillBase = Array.from(skillMap.values())
+      .sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }))
+      .map((s, k) => {
+        const n = s.uses.length;
+        const note = noteOf[keyOf(s.name)] || '';
+        return {
+          id: 'skill-' + k, name: s.name, featured: s.featured,
+          bg: s.featured ? accent : '#FFFFFF',
+          fg: s.featured ? '#F6F5F0' : '#142019',
+          border: s.featured ? accent : '#DEE2DA',
+          tip: {
+            type: s.featured ? 'Core skill' : 'Skill', name: s.name, years: '',
+            meta: n ? 'Used in ' + n + (n === 1 ? ' project' : ' projects') : (note ? '' : 'Not linked to a project yet'),
+            description: note, editions: [], hasEditions: false, won: false, result: '',
+            img: '', hasImg: false, focus: 'center', url: '', hasUrl: false,
+            uses: s.uses.map((u) => ({
+              title: u.title, ctx: u.org ? u.org.split(' · ')[0] : 'Personal',
+              open: (e) => { clearTimeout(this.tipT); this.setState({ achTip: null }); this.openProject(u.id, e); }
+            })),
+            hasUses: n > 0
+          }
+        };
+      });
+    // 5 rows, filled round-robin so each row mixes the alphabet and featured chips
+    const ROWS = 5, COPIES = 4;
+    const ROW_SPEED = [0.42, 0.5, 0.36, 0.46, 0.4];
+    if (!this.sklRows) this.sklRows = [];
+    const skillRows = Array.from({ length: ROWS }, (_, r) => {
+      if (!this.sklRows[r]) this.sklRows[r] = { el: null, pos: null, paused: false, dir: r % 2 === 0 ? 1 : -1, speed: ROW_SPEED[r] };
+      const st = this.sklRows[r];
+      const base = skillBase.filter((_, k) => k % ROWS === r);
+      const items = [];
+      for (let c = 0; c < COPIES; c++) base.forEach((s) => items.push(tipHandlers({ ...s, id: s.id + (c ? '-c' + c : ''), hidden: c > 0, tab: c > 0 ? -1 : 0 })));
+      return {
+        items,
+        ref: (el) => { st.el = el; },
+        pause: () => { st.paused = true; },
+        resume: () => { st.paused = false; if (st.el) st.pos = st.el.scrollLeft; }
+      };
+    });
+
+    // ---------- Projects section: pinned cards + carousel ----------
+    const PH = [
+      { bg: '#E6EEE8', fg: '#4A564E' },
+      { bg: accent, fg: '#F6F5F0' },
+      { bg: '#D6E2D9', fg: '#3E4A42' }
+    ];
+    const coverOf = (p) => {
+      if (p.cover) return p.cover;
+      const img = (p.media || []).find((m) => m && m.type === 'image' && m.src);
+      return img ? img.src : '';
+    };
+    const cardOf = (p, k) => {
+      const src = coverOf(p);
+      return {
+        id: p.id, title: p.title,
+        summary: p.summary || p.tagline || '', hasSummary: has(p.summary || p.tagline),
+        skills: (p.skills || []).slice(0, 3).map((s) => ({ s })), hasSkills: has(p.skills),
+        img: src, hasImg: isUrl(src), noImg: !isUrl(src),
+        phBg: PH[k % 3].bg, phFg: PH[k % 3].fg,
+        open: (e) => this.openProject(p.id, e)
+      };
+    };
+    const pinnedP = PROJECTS.filter((p) => p.pinned).sort((a, b) => a.pinned - b.pinned).slice(0, 3);
+    const pinned = pinnedP.map((p, k) => cardOf(p, k));
+    const restP = PROJECTS.filter((p) => !p.pinned)
+      .sort((a, b) => String(b.start || '0000').localeCompare(String(a.start || '0000')));
+    const carBase = restP.map((p, k) => cardOf(p, k + 1));
+    // Two copies make the loop seamless; the copy is hidden from keyboard and screen readers
+    const carItems = carBase.map((c) => ({ ...c, tab: 0, hidden: false }))
+      .concat(carBase.map((c) => ({ ...c, tab: -1, hidden: true })));
     const langData = [
       { id: 'en', name: 'English' },
       { id: 'ca', name: 'Català' },
@@ -1323,6 +2323,16 @@ class Component extends DCLogic {
       stopHover: () => this.stopScroll(),
       popOpen: !!pop,
       pp, pe,
+      pinned, carItems, carCount: carBase.length,
+      awards, achRows,
+      cf: this.contactView(accent),
+      skillRows,
+      tipOpen: !!tip, tip: tip || { editions: [] },
+      tipEnter: () => clearTimeout(this.tipT),
+      tipLeave: () => this.hideTip(),
+      carRef: (el) => { this.car = el; },
+      carPause: () => { this.carPaused = true; },
+      carResume: () => { this.carPaused = false; if (this.car) this.carPos = this.car.scrollLeft; },
       popRef: (el) => { this.popEl = el; },
       popBgRef: (el) => { this.popBg = el; },
       popScrollRef: (el) => { this.popScroll = el; },

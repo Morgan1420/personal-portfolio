@@ -26,9 +26,23 @@ The visual language of jan-moran.com. Tokens live in `src/styles/tokens.css`; th
 | `--color-media-chip` | `rgba(20,32,25,.6)` | "1 / N" counter on pop-up media |
 | `--color-line` | `#DEE2DA` | Borders, dividers |
 | `--color-line-dashed` | `#A9B3AA` | Dashed timeline gaps |
+| `--color-gold` | `#D9AE3A` | Trophy badge, borders of won items |
+| `--color-gold-ink` | `#3B2A05` | Icon on the gold badge |
+| `--color-gold-dark` | `#7A5C0E` | Gold text on cream |
+| `--color-gold-soft` | `#F2D27A` | Gold text and icons on green |
+| `--color-gold-bg` | `#F6E7B8` | Result and winning-year pills |
+| `--color-gold-text` | `#5C4409` | Text on `--color-gold-bg` |
+| `--color-gold-tint` | `rgba(217,174,58,.16)` | Won chip on green |
+| `--color-on-accent-border` | `rgba(246,245,240,.4)` | Chip outline on green |
+| `--color-on-accent-rule` | `rgba(246,245,240,.25)` | Hairline on green |
+| `--color-veil` | `rgba(246,245,240,.74)` | Over an award card's blurred photo |
+| `--color-on-accent-strong` | `rgba(246,245,240,.6)` | Outline button on green (LinkedIn in Contact) |
+| `--color-error` | `#A4372B` | Field errors, failed send |
+| `--color-placeholder` | `#6B756E` | Input placeholders (4.7:1 on white; the prototype's `#7C867F` fails 4.5:1) |
 
 Rules:
 - Green is an **accent**, not a fill for everything: CTAs, one word in a heading, the current role, and three full-bleed bands (Achievements, Contact, Footer).
+- Gold means **won**, and appears only on awards and won contests.
 - On green, text is `--color-on-accent`; secondary text on green uses `opacity: .85`, never a grey.
 - Section backgrounds alternate cream / white with a 1px `--color-line` border between them. Green bands break the rhythm on purpose.
 
@@ -38,7 +52,7 @@ Rules:
 | Hero | cream |
 | 01 About | white, top + bottom border |
 | 02 Experience | cream (full-bleed timeline) |
-| 03 Projects | white, borders |
+| 03 Projects | white, borders (carousel full-bleed) |
 | 04 Achievements | green |
 | 05 Skills | cream |
 | 06 Gallery | white, top border |
@@ -72,7 +86,7 @@ Mono is the "data voice": section numbers, dates, durations, tags, codes (EN, CA
 
 ### Radii
 
-pill `999px` · xl `28px` (hero photo, modal) · card `22px` · md `20px` · tile `18px` (pop-up cards) · sm `16px` · xs `14px` · lane `12px` · logo `10px`.
+pill `999px` · xl `28px` (hero photo, modal) · card `22px` · md `20px` · tile `18px` (pop-up cards, carousel items) · sm `16px` · xs `14px` · lane `12px` · logo `10px` · xxs `8px` (rows inside the chip pop-over).
 
 ### Motion
 
@@ -93,7 +107,8 @@ pill `999px` · xl `28px` (hero photo, modal) · card `22px` · md `20px` · til
 | **Hero CTA (outline)** — "Download CV" | transparent, 1.5px ink border, ink text | becomes accent fill + on-accent text + accent border, grows like above |
 | **Social circle** (GitHub, LinkedIn, YouTube) | 52×52 circle, white bg, 1.5px ink border, 20px icon | accent fill, on-accent icon, 58×58, shadow |
 | **Nav "Contact"** | accent filled pill, h 44, pad 0 20 | transparent bg, accent text, inset 1.5px accent ring |
-| **Light on green** (contact email) | cream bg, ink text, h 56 | transparent, cream text, inset cream ring |
+| **Light on green** (contact email) | cream bg, ink text, h 56, pill, pad 0 28, 600/17, ↗ icon | no change (it's the main action) |
+| **Ghost on green** (contact LinkedIn) | transparent, cream text, 1.5px `--color-on-accent-strong` border, h 56 | cream fill, ink text |
 
 Hero buttons: `box-sizing: border-box`, `flex-shrink: 0`. Their row has a **fixed min-height of 64px** so growing buttons never move the content above (siblings may slide sideways — intended). All buttons: `:active { transform: scale(.96) }`.
 
@@ -105,7 +120,7 @@ A 2px accent bar drawn with `background-image` that grows left→right: `backgro
 
 - Sticky, translucent cream (see table), bottom border, inner container `padding: 14px 24px`, `flex-wrap`, space-between.
 - Left: 36×36 accent square (radius 10) with "JM" (Bricolage 16, on-accent) + "Jan Moran Ricardo" (Bricolage 700, 22px, ink).
-- Right (gap 4px 22px, 15px/500): About · Experience · Projects · Achievements · Skills · Gallery (ink-2, hover underline) · **Contact** (filled pill) · **Language picker**.
+- Right (gap 4px 22px, 15px/500): About · Experience · Projects · Achievements · Skills · Gallery (hidden until the section exists) (ink-2, hover underline) · **Contact** (filled pill) · **Language picker**.
 - Order of links = order of sections on the page. If sections change, update the nav.
 
 ### Language picker ✅
@@ -144,6 +159,52 @@ Full spec in `docs/TIMELINE.md`. Visual summary:
 - Hover on a work box → it grows upward and shows its description; its projects slide out from behind it; upper lanes fade to 18%.
 - Studies bars, BitSpace bar and project boxes are clickable → open the pop-up (project or education).
 
+### 03 Projects ✅
+
+Full spec in `docs/PROJECTS_SECTION.md`. White section, top and bottom borders; container padding `96px 24px 0` (the carousel supplies the bottom spacing). Header: label, H2 "Things I've built", "More on GitHub ↗" on the right. Cards come from the project JSONs: `pinned` (1–3) sets the pinned order, everything else goes to the carousel, newest first. `cover` overrides the card image (default: first image in `media`); with no image, a rotating placeholder (`--color-tint` / `--color-accent` / `--color-tint-2`).
+
+- **Pinned cards:** grid `repeat(auto-fit, minmax(300px, 1fr))`, gap 20, cream, radius 22. 16:10 image, pin badge (38px cream circle, pin rotated −35°), green skill chips (first 3), title. **The card never changes height:** an invisible copy of the text reserves the resting height, and the visible panel is anchored to the bottom.
+- **Pinned hover / focus:** the panel grows upward over the image (`.35s`), showing summary + "View project →". Card lifts 4px with `--shadow-card-hover` and an accent border; image scales 1.04; badge turns accent and the pin swings to 0° (`--ease-spring`).
+- **Carousel:** full-bleed, no label, edge fade 48px, rendered twice for a seamless loop (the second copy is hidden from keyboard and screen readers). Auto-scrolls 0.45px per frame; pauses on pointer over it, keyboard focus inside, touch, an open pop-up or off-screen. Never auto-scrolls with reduced motion.
+- **Carousel items:** height 168, white, radius `--radius-tile`, image 224px wide. Hover / focus opens a 300px info panel to the right (title, chips, "View project →"), pushing later items; accent border and `--shadow-item-hover`. A focused item scrolls fully into view once expanded.
+- **Touch (`hover: none`):** pinned summary and carousel panel always open.
+- Click on either opens the project pop-up from that element.
+
+### 04 Achievements ✅
+
+Full spec in `docs/ACHIEVEMENTS_SECTION.md`. Full-bleed green band, padding `96px 24px`. Header: label (cream at .85), H2 "Awards & hackathons", one-liner "Not every lesson is on the map." on the right. Content comes from `achievements.json`.
+
+- **Award cards:** grid `repeat(auto-fit, minmax(260px, 1fr))`, gap 16, cream, radius 22. Gold kicker, title 30px, 36px gold trophy badge. An invisible ghost sets the slot's height, so the grid never moves. A photo sits blurred behind the text under `--color-veil`.
+- **Card hover / focus:** gold border, `--shadow-award-hover`, badge tilts (`--ease-spring`). Cards with a photo unroll to exactly twice their height over the rows below (`.5s`), with the sharp photo in the top half. `z-index` drops only after the card has collapsed. An image path that doesn't resolve counts as no photo.
+- **Rows:** "Also competed in" and "Took part in", newest first, one hairline above the first row only. Fixed 168px label (above the strip at ≤640px); the chip strip scrolls sideways with a 48px right-edge fade.
+- **Chips:** 15px outline pills, min height 44, years in mono 12. Hover / focus / open: cream fill, ink text. Won: gold border, `--color-gold-tint`, trophy, years in `--color-gold-soft`, which turn `--color-gold-dark` on the cream fill.
+- **Pop-over:** teleported to `<body>`, 300px, radius 16, `--shadow-popover`, 12px above the chip and kept 16px inside the viewport. It flips below the chip when there's no room above, and the arrow follows the chip. Rises 6px, 180ms. Opens on mouse hover, keyboard focus or tap. Closes 140ms after the pointer leaves, and on Esc, tap outside, page scroll or its own row scrolling.
+- **Keyboard:** Tab from an open chip enters the pop-over's link, then continues to the next chip.
+
+### 05 Skills ✅
+
+Full spec in `docs/SKILLS_SECTION.md`. Cream, padding `96px 0`. Header in the container: label, H2 "What I work with". The list merges `skills.json`, every project's `skills` and `experience.json`, through aliases and `hidden`, skipping `[…]` placeholders, sorted A→Z and dealt round-robin into 5 rows.
+
+- **Rows:** full-bleed, 20px between chips, 64px edge fades. Rows 1, 3, 5 move left → right and rows 2, 4 right → left, at `.42 / .50 / .36 / .46 / .40` px per frame. Each set is rendered 4 times; only the first copy is reachable by keyboard and screen readers.
+- **Pausing:** each row stops on its own for pointer over it, keyboard focus, touch or its chip's open pop-over. All stop while a project pop-up is open, and off-screen. No movement with reduced motion: rows are plain scrollers. They share one animation loop with the projects carousel (`useMarquee`).
+- **Chips:** pills `10px 18px`, 16/500. Featured: accent fill, cream text. Others: white, ink, 1px line. Hover / focus / open: lifts 2px, `--shadow-chip-hover`, accent border. Keyboard focus adds the outline, and lifts the fade on that row.
+- **Pop-over:** the same one as Achievements. Type pill ("Core skill" / "Skill"), name, "Used in N projects" or "Not linked to a project yet", note, then a line and one 44px row per project: title on the left, org + "→" on the right, `--color-tint` on hover. A row closes the pop-over and opens that project, growing from the row. A marquee scrolling doesn't close the pop-over.
+
+### 07 Contact ✅
+
+Full spec in `docs/CONTACT_SECTION.md`; backend and setup in `docs/CONTACT_SETUP.md`. Green, container padding `96px 24px 40px`.
+
+- **Header:** wraps, bottom-aligned, gap 32. Left (`flex: 1 1 480px`): label `07 — Contact` (cream, .85), H2 "Let's build / something." at `--fs-contact`, line-height 1, -0.02em; lead 18px, .9 opacity, max 460px. Right: the email button above "Message me on LinkedIn", both the same width (see Buttons).
+- **Form card:** 56px below, cream, radius 22, padding `clamp(24px, 4vw, 40px)`. Top row: H3 "Or write to me right here" (Bricolage 28) + mono 12 note. Fields Concept + Email in `repeat(auto-fit, minmax(260px, 1fr))`, gap 16, then Message (textarea, min 160px). Inputs: white, 1.5px `--color-line`, radius `--radius-lane`, min-height 48, 16px text, `--color-placeholder`; focus → accent border + `--shadow-focus-ring`; invalid → `--color-error` border and a 13px error line below. Hidden honeypot `website`.
+- **Footer row:** min-height 73 (the Turnstile widget, 300×73), wraps; left = Turnstile (Managed, light, loaded when the form is ~600px from the viewport) + privacy note 13px muted; right = the hero-style "Send message" button with a paper plane. It grows into 6px margins it already reserves, so the row never re-wraps on hover. Sending: "Sending…", disabled, `cursor: progress`.
+- **Validation (on submit):** concept required; email optional but valid; message ≥ 10 characters. Focus goes to the first invalid field; an error clears as soon as that field is edited. Submitting before Turnstile has a token shows "Please complete the security check first."
+- **Success** (only after HTTP 200, `role="status"`): replaces the form in the same card, at least the form's height. 64px check circle that pops in, a ring ripple and a drawn tick; "Message sent!" (focused); text with or without the visitor's email; "What you sent" recap (concept + message clamped to 3 lines); outline "Send another message" → empty form, focus on Concept. Reduced motion: no animation, end state shown.
+- **Failure** (`role="alert"`, `--color-error`): fields kept, focus back on the button, message with a `mailto:` link. Turnstile resets after every submit.
+
+### Footer ✅
+
+Green, container padding `0 24px 40px`. Top hairline `--color-on-accent-rule`, padding-top 24; wraps, space-between, gap 12; mono 13. Left: "© {year} Jan Moran Ricardo · with ♥ from Barcelona" (heart `role="img" aria-label="love"`). Right (`<nav aria-label="Elsewhere">`, gap 20): Email · LinkedIn · GitHub · YouTube · CV (download). Links are cream, 44px tall, thicker underline on hover/focus.
+
 ### Project pop-up ✅
 
 Full spec, data schema and behaviour in `docs/PROJECT_POPUP.md`. Opens from a project box or the BitSpace lane. Every block renders only when its data exists.
@@ -161,12 +222,7 @@ Placeholder in the same shell: kind pill, title, subtitle, dashed "Under constru
 
 ### Drafts (🟡 — will be redesigned)
 
-- **03 Projects**: 3-column auto-fit grid (min 300px) of cards: 16:10 image area, mono tag line, title, summary, "View project →".
-- **04 Achievements**: green band; three cream cards ("WINNER · YEAR", event name, one-line placeholder); "Also competed in" row of outline chips.
-- **05 Skills**: two cards — "Core strengths" (accent, translucent chips) and "Also worked with" (white, tint chips).
 - **06 Gallery**: grid `auto-fill minmax(260px,1fr)`, rows 220px, some tiles span 2; captions as white chips bottom-left.
-- **07 Contact**: placeholder — big "Let's build something." + email button + dashed area.
-- **Footer**: green, top hairline at 25% cream, © line + links (mono 13).
 
 ---
 

@@ -4,6 +4,8 @@
   "tagline": "A tool that turns signal capture on the USRP X440 — a direct-sampling SDR — into a few simple inputs.",
   "summary": "A web interface and Python backend that make Ettus' direct-sampling USRP X440 SDR easy for researchers to use.",
 
+  "pinned": 2,
+
   "experienceId": "ieec",
   "lane": "projects",
   "relatedProjectIds": [],
