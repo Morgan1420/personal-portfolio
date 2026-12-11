@@ -63,3 +63,8 @@ Things waiting on Jan. Remove an entry once it's decided, and record the outcome
 ## Experience pop-up
 
 - [ ] **Fill the placeholders in `experience.json`:** taglines, `overview`, `tasks`, the photo for each role (`media`), IEEC's `location` (`[City]`), and IEEC's role skills (empty for now).
+
+## Languages
+
+- [ ] **Translations.** The language picker remembers the choice (and shows the DE/LT notice), but every text is still English. Real translations (and `<html lang>`) come with i18n later — ask before adding `vue-i18n`.
+- [ ] **Mobile navbar.** At 390px the nav wraps and the language button sits on the left; its menu now opens to the right there so it stays on screen. The wrapping itself is the open mobile-nav item.

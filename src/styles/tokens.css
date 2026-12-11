@@ -55,9 +55,12 @@
   --shadow-box-open: 0 14px 32px rgba(20, 32, 25, 0.16);
   --shadow-project: 0 8px 20px rgba(20, 32, 25, 0.10);
   --shadow-modal: 0 30px 80px rgba(20, 32, 25, 0.30);
+  --shadow-lang-pop: 0 16px 36px rgba(20, 32, 25, 0.16); /* About language pop-over */
+  --shadow-ok-hover: 0 8px 18px rgba(30, 77, 58, 0.25); /* language notice: primary button */
   --glow-clickable: drop-shadow(0 6px 14px rgba(30, 77, 58, 0.30));
   --edge-shade: rgba(20, 32, 25, 0.16);
   --color-overlay: rgba(20, 32, 25, 0.45); /* pop-up backdrop */
+  --color-overlay-light: rgba(20, 32, 25, 0.40); /* language notice backdrop */
   --color-media-chip: rgba(20, 32, 25, 0.6); /* "1 / N" counter on media */
   --shadow-nav-hover: 0 8px 20px rgba(30, 77, 58, 0.14); /* prev / next buttons */
   --shadow-pin-badge: 0 6px 16px rgba(20, 32, 25, 0.18);

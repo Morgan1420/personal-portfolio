@@ -24,6 +24,21 @@ a{color:#1E4D3A}a:hover{color:#123326}
 .btn-outline:hover,.btn-outline:focus-visible{background:#142019 !important;color:#F6F5F0 !important}
 .btn-light:hover,.btn-light:focus-visible{background:transparent !important;color:#F6F5F0 !important;box-shadow:inset 0 0 0 1.5px #F6F5F0}
 .langopt{transition:background-color .15s ease}
+.ln-bg{animation:lnFade .2s ease both}
+.ln-card{animation:lnIn .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes lnFade{from{opacity:0}to{opacity:1}}
+@keyframes lnIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.ln-ok,.ln-alt{transition:background-color .15s ease,color .15s ease,translate .15s ease}
+.ln-ok:hover,.ln-ok:focus-visible{translate:0 -1px;box-shadow:0 8px 18px rgba(30,77,58,.25)}
+.ln-alt:hover,.ln-alt:focus-visible{background:#142019 !important;color:#F6F5F0 !important}
+.ln-ok:focus-visible,.ln-alt:focus-visible{outline:2px solid var(--accent,#1E4D3A);outline-offset:3px}
+@media (prefers-reduced-motion: reduce){.ln-bg,.ln-card{animation:none}.ln-ok,.ln-alt{transition:none}}
+.lang-chip{transition:background-color .15s ease,color .15s ease}
+.lang-chip:hover,.lang-chip:focus-visible{background:#E6EEE8}
+.lang-chip:focus-visible{box-shadow:0 0 0 2px var(--accent,#1E4D3A)}
+.lang-pop{opacity:0;visibility:hidden;transform:translate(-50%,6px) scale(.96);transform-origin:50% 100%;transition:opacity .18s ease,transform .22s cubic-bezier(.2,.8,.2,1),visibility 0s linear .22s}
+.lang-chip:hover .lang-pop,.lang-chip:focus-visible .lang-pop{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1);transition:opacity .18s ease,transform .22s cubic-bezier(.2,.8,.2,1),visibility 0s}
+@media (prefers-reduced-motion: reduce){.lang-pop,.lang-chip:hover .lang-pop,.lang-chip:focus-visible .lang-pop{transition:none;transform:translate(-50%,0)}}
 .langopt:not([aria-pressed="true"]):hover{background:#F0F3EE !important}
 .hb{box-sizing:border-box;flex-shrink:0;transition:background-color .22s ease,color .22s ease,border-color .22s ease,padding .22s ease,min-height .22s ease,width .22s ease,height .22s ease,box-shadow .22s ease,transform .12s ease}
 .hb:hover,.hb:focus-visible{background:var(--accent,#1E4D3A) !important;color:#F6F5F0 !important;border-color:var(--accent,#1E4D3A) !important;box-shadow:0 10px 24px rgba(30,77,58,.24)}
@@ -211,12 +226,13 @@ a{color:#1E4D3A}a:hover{color:#123326}
             </sc-if>
           </button>
           <sc-if value="{{langOpen}}" hint-placeholder-val="{{ false }}">
-            <ul aria-label="Choose language" style="position: absolute; right: 0; top: calc(100% + 10px); z-index: 20; margin: 0; padding: 6px; list-style: none; width: 168px; background: #FFFFFF; border: 1px solid #DEE2DA; border-radius: 14px; box-shadow: 0 14px 36px rgba(20,32,25,0.14)">
+            <ul aria-label="Choose language" style="position: absolute; right: 0; top: calc(100% + 10px); z-index: 20; margin: 0; padding: 6px; list-style: none; width: 210px; background: #FFFFFF; border: 1px solid #DEE2DA; border-radius: 14px; box-shadow: 0 14px 36px rgba(20,32,25,0.14)">
               <sc-for list="{{langs}}" as="l" hint-placeholder-count="5">
                 <li>
                   <button type="button" class="langopt" aria-pressed="{{l.selected}}" onClick="{{l.pick}}" style="width: 100%; min-height: 44px; display: flex; align-items: center; gap: 12px; padding: 0 12px; border: none; border-radius: 10px; background: {{l.bg}}; color: #142019; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 500; text-align: left; cursor: pointer">
                     <span style="width: 24px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: {{accent}}">{{l.code}}</span>
                     <span style="flex: 1">{{l.name}}</span>
+                    <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #4A564E">{{l.level}}</span>
                   </button>
                 </li>
               </sc-for>
@@ -303,12 +319,54 @@ a{color:#1E4D3A}a:hover{color:#123326}
         </div>
         <div style="background: #F6F5F0; border-radius: 16px; padding: 18px 20px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 16px">
           <p style="margin: 0; flex: 0 0 96px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A564E; text-transform: uppercase; letter-spacing: 0.06em">Languages</p>
-          <div style="display: flex; flex-wrap: wrap; gap: 6px 16px; font-family: 'JetBrains Mono', monospace; font-size: 15px">
-            <abbr title="Catalan — native" style="text-decoration: none; font-weight: 700; color: #142019">CA</abbr>
-            <abbr title="Spanish — native" style="text-decoration: none; font-weight: 700; color: #142019">ES</abbr>
-            <abbr title="English — C1" style="text-decoration: none; font-weight: 700; color: #142019">EN</abbr>
-            <abbr title="Lithuanian — A1" style="text-decoration: none; font-weight: 400; color: #4A564E">LT</abbr>
-            <abbr title="German — A1" style="text-decoration: none; font-weight: 400; color: #4A564E">DE</abbr>
+          <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; font-family: 'JetBrains Mono', monospace; font-size: 15px">
+            <sc-for list="{{langsMain}}" as="lg" hint-placeholder-count="3">
+              <span class="lang-chip" tabindex="0" aria-label="{{lg.aria}}" style="position: relative; display: inline-flex; padding: 3px 7px; border-radius: 8px; font-weight: {{lg.weight}}; color: {{lg.color}}; cursor: default; outline: none">{{lg.code}}
+                <span class="lang-pop" aria-hidden="true" style="position: absolute; left: 50%; bottom: calc(100% + 12px); z-index: 30; width: 224px; box-sizing: border-box; padding: 14px 16px 16px; border-radius: 14px; background: #FFFFFF; border: 1px solid #DEE2DA; box-shadow: 0 16px 36px rgba(20,32,25,0.16); color: #142019; font-family: 'Inter', sans-serif; font-weight: 400; text-align: left; display: flex; flex-direction: column; gap: 10px; pointer-events: none">
+                  <span style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px">
+                    <span style="display: flex; flex-direction: column; gap: 1px; min-width: 0">
+                      <strong style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 19px; line-height: 1.15">{{lg.name}}</strong>
+                      <span style="font-size: 13px; color: #4A564E">{{lg.own}}</span>
+                    </span>
+                    <span style="flex: 0 0 auto; padding: 3px 9px; border-radius: 999px; background: {{lg.badgeBg}}; color: {{lg.badgeFg}}; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.04em">{{lg.level}}</span>
+                  </span>
+                  <span style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px">
+                    <sc-for list="{{lg.bars}}" as="br" hint-placeholder-count="6">
+                      <span style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+                        <span style="display: block; width: 100%; height: 6px; border-radius: 3px; background: {{br.bg}}"></span>
+                        <span style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: {{br.fg}}">{{br.l}}</span>
+                      </span>
+                    </sc-for>
+                  </span>
+                  <span style="font-size: 13px; color: #3E4A42">{{lg.note}}</span>
+                  <span style="position: absolute; left: 50%; bottom: -7px; width: 12px; height: 12px; margin-left: -6px; background: #FFFFFF; border-right: 1px solid #DEE2DA; border-bottom: 1px solid #DEE2DA; transform: rotate(45deg)"></span>
+                </span>
+              </span>
+            </sc-for>
+            <span aria-hidden="true" style="padding: 0 4px; color: #A9B3AA; font-weight: 700">·</span>
+            <sc-for list="{{langsMore}}" as="lg" hint-placeholder-count="2">
+              <span class="lang-chip" tabindex="0" aria-label="{{lg.aria}}" style="position: relative; display: inline-flex; padding: 3px 7px; border-radius: 8px; font-weight: {{lg.weight}}; color: {{lg.color}}; cursor: default; outline: none">{{lg.code}}
+                <span class="lang-pop" aria-hidden="true" style="position: absolute; left: 50%; bottom: calc(100% + 12px); z-index: 30; width: 224px; box-sizing: border-box; padding: 14px 16px 16px; border-radius: 14px; background: #FFFFFF; border: 1px solid #DEE2DA; box-shadow: 0 16px 36px rgba(20,32,25,0.16); color: #142019; font-family: 'Inter', sans-serif; font-weight: 400; text-align: left; display: flex; flex-direction: column; gap: 10px; pointer-events: none">
+                  <span style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px">
+                    <span style="display: flex; flex-direction: column; gap: 1px; min-width: 0">
+                      <strong style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 19px; line-height: 1.15">{{lg.name}}</strong>
+                      <span style="font-size: 13px; color: #4A564E">{{lg.own}}</span>
+                    </span>
+                    <span style="flex: 0 0 auto; padding: 3px 9px; border-radius: 999px; background: {{lg.badgeBg}}; color: {{lg.badgeFg}}; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.04em">{{lg.level}}</span>
+                  </span>
+                  <span style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px">
+                    <sc-for list="{{lg.bars}}" as="br" hint-placeholder-count="6">
+                      <span style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+                        <span style="display: block; width: 100%; height: 6px; border-radius: 3px; background: {{br.bg}}"></span>
+                        <span style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: {{br.fg}}">{{br.l}}</span>
+                      </span>
+                    </sc-for>
+                  </span>
+                  <span style="font-size: 13px; color: #3E4A42">{{lg.note}}</span>
+                  <span style="position: absolute; left: 50%; bottom: -7px; width: 12px; height: 12px; margin-left: -6px; background: #FFFFFF; border-right: 1px solid #DEE2DA; border-bottom: 1px solid #DEE2DA; transform: rotate(45deg)"></span>
+                </span>
+              </span>
+            </sc-for>
           </div>
           <p style="margin: 0; flex: 1 1 100%; padding-top: 12px; border-top: 1px solid #DEE2DA; display: flex; align-items: flex-start; gap: 8px; font-size: 12px; line-height: 1.5; color: #4A564E"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto; margin-top: 2px"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg><span>This site is available in every language I speak</span></p>
         </div>
@@ -1391,6 +1449,28 @@ a{color:#1E4D3A}a:hover{color:#123326}
     </div>
   </sc-if>
 
+  <!-- Language notice: shown when switching to a language I only speak a little (DE, LT) -->
+  <sc-if value="{{ln.open}}" hint-placeholder-val="{{ false }}">
+    <div class="ln-wrap" style="position: fixed; inset: 0; z-index: 140; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box">
+      <button type="button" class="ln-bg" tabindex="-1" aria-label="Close notice" onClick="{{ln.close}}" style="position: absolute; inset: 0; margin: 0; padding: 0; border: none; background: rgba(20,32,25,0.40); backdrop-filter: blur(3px); cursor: pointer"></button>
+      <div class="ln-card" role="dialog" aria-modal="true" aria-labelledby="ln-title" onKeyDown="{{ln.key}}" style="position: relative; width: min(460px, 100%); box-sizing: border-box; padding: 28px 28px 24px; border-radius: 24px; background: #F6F5F0; color: #142019; box-shadow: 0 30px 80px rgba(20,32,25,0.30); display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; align-items: center; gap: 12px">
+          <span aria-hidden="true" style="flex: 0 0 auto; width: 48px; height: 48px; border-radius: 14px; background: {{accent}}; color: #F6F5F0; display: inline-flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700">{{ln.code}}</span>
+          <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+            <h2 id="ln-title" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; line-height: 1.15">{{ln.title}}</h2>
+            <span style="display: inline-flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A564E">{{ln.name}} · <span style="padding: 1px 8px; border-radius: 999px; background: #E6EEE8; color: {{accent}}; font-weight: 700">{{ln.level}}</span></span>
+          </div>
+        </div>
+        <p lang="{{ln.id}}" style="margin: 0; font-size: 17px; line-height: 1.6">{{ln.body}}</p>
+        <p lang="en" style="margin: 0; padding-top: 14px; border-top: 1px solid #DEE2DA; font-size: 14px; line-height: 1.6; color: #4A564E">{{ln.en}}</p>
+        <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 4px">
+          <button type="button" class="ln-alt" onClick="{{ln.toEnglish}}" style="min-height: 46px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #142019; background: transparent; color: #142019; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{ln.alt}}</button>
+          <button type="button" class="ln-ok" ref="{{ln.okRef}}" onClick="{{ln.close}}" style="min-height: 46px; padding: 0 22px; border-radius: 999px; border: none; background: {{accent}}; color: #F6F5F0; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{ln.ok}}</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#1E4D3A&quot;,&quot;options&quot;:[&quot;#1E4D3A&quot;,&quot;#14532D&quot;,&quot;#2D5A3D&quot;,&quot;#0F3D33&quot;]},&quot;contactPreview&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;form&quot;,&quot;sent&quot;],&quot;default&quot;:&quot;sent&quot;,&quot;section&quot;:&quot;Preview&quot;},&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:4600}}">
@@ -1535,8 +1615,21 @@ class Component extends DCLogic {
       });
     }, 60);
   }
+  // Switching to a language I only speak a little shows a one-off notice (once per visit and language)
+  pickLang(id) {
+    const seen = this.state.lnSeen || {};
+    const notice = (id === 'de' || id === 'lt') && !seen[id];
+    if (notice) this.lnFocus = document.activeElement;
+    this.setState({ lang: id, langOpen: false, lnOpen: notice ? id : null, lnSeen: notice ? { ...seen, [id]: true } : seen });
+  }
+  closeLangNotice(toEnglish) {
+    this.setState(toEnglish ? { lnOpen: null, lang: 'en' } : { lnOpen: null });
+    const f = this.lnFocus;
+    if (f && f.isConnected && f.focus) setTimeout(() => f.focus(), 0);
+  }
   componentDidUpdate(prevProps, prevState) {
     this.layoutSliders();
+    if (this.state.lnOpen && (!prevState || prevState.lnOpen !== this.state.lnOpen) && this.lnOk) this.lnOk.focus();
     const was = prevState && prevState.pop, is = this.state.pop;
     if (is && is.type === 'education' && (!was || was.id !== is.id)) {
       requestAnimationFrame(() => { const y = this.edYearsEl; if (y) y.scrollLeft = y.scrollWidth; });
@@ -3112,25 +3205,67 @@ class Component extends DCLogic {
     // Two copies make the loop seamless; the copy is hidden from keyboard and screen readers
     const carItems = carBase.map((c) => ({ ...c, tab: 0, hidden: false }))
       .concat(carBase.map((c) => ({ ...c, tab: -1, hidden: true })));
+    // One list for the navbar menu and the About languages box. level: 'Native' or a CEFR level (A1–C2)
     const langData = [
-      { id: 'en', name: 'English' },
-      { id: 'ca', name: 'Català' },
-      { id: 'es', name: 'Español' },
-      { id: 'lt', name: 'Lietuvių' },
-      { id: 'de', name: 'Deutsch' }
+      { id: 'en', name: 'English', en: 'English', level: 'C1' },
+      { id: 'ca', name: 'Català', en: 'Catalan', level: 'Native' },
+      { id: 'es', name: 'Español', en: 'Spanish', level: 'Native' },
+      { id: 'de', name: 'Deutsch', en: 'German', level: 'A2' },
+      { id: 'lt', name: 'Lietuvių', en: 'Lithuanian', level: 'A1' }
     ];
+    const CEFR = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+    const CEFR_NOTE = { A1: 'Beginner', A2: 'Elementary', B1: 'Intermediate', B2: 'Upper intermediate', C1: 'Advanced', C2: 'Proficient', Native: 'Mother tongue' };
+    const aboutLang = (l) => {
+      const nat = l.level === 'Native';
+      const lvl = nat ? 6 : CEFR.indexOf(l.level) + 1;
+      const strong = nat || lvl >= 5;
+      return {
+        code: l.id.toUpperCase(), name: l.en, own: l.name, level: l.level,
+        aria: l.en + ', ' + (nat ? 'native' : l.level),
+        weight: strong ? 700 : 400, color: strong ? '#142019' : '#4A564E',
+        badgeBg: nat ? accent : '#E6EEE8', badgeFg: nat ? '#F6F5F0' : accent,
+        note: CEFR_NOTE[l.level] || '',
+        bars: CEFR.map((c, k) => ({ l: c, bg: k < lvl ? accent : '#DEE2DA', fg: k < lvl ? accent : '#A9B3AA' }))
+      };
+    };
+    const ABOUT_ORDER = ['ca', 'es', 'en', 'de', 'lt'];
+    const aboutLangs = ABOUT_ORDER.map((id) => langData.find((l) => l.id === id)).map(aboutLang);
+    const langsMain = aboutLangs.filter((l) => l.weight === 700), langsMore = aboutLangs.filter((l) => l.weight !== 700);
     const lang = this.state.lang;
     const langOpen = this.state.langOpen;
+    // Notice texts, written at my own level in each language (keep them simple)
+    const LN = {
+      de: {
+        title: 'Ein kurzer Hinweis', ok: 'Verstanden', alt: 'Auf Englisch lesen',
+        body: 'Mein Deutsch ist noch nicht so gut (A2). Ich übersetze diese Seite selbst, ohne Übersetzungsprogramm. Deshalb ist der Text einfach – aber von mir geschrieben.'
+      },
+      lt: {
+        title: 'Trumpa pastaba', ok: 'Supratau', alt: 'Skaityti angliškai',
+        body: 'Mano lietuvių kalba dar pradinio lygio (A1). Šį puslapį verčiu pats, be automatinio vertėjo, todėl tekstas paprastas, bet parašytas mano paties.'
+      }
+    };
+    const lnId = this.state.lnOpen;
+    const lnL = langData.find((l) => l.id === lnId) || {};
+    const ln = lnId && LN[lnId] ? {
+      open: true, id: lnId, code: lnId.toUpperCase(), name: lnL.name, level: lnL.level, ...LN[lnId],
+      en: 'Heads up: my ' + lnL.en + ' is still limited (' + lnL.level + '). I’m translating this page by hand instead of using a translator, so the text matches what I can actually read and write — simple, but mine.',
+      close: () => this.closeLangNotice(false),
+      toEnglish: () => this.closeLangNotice(true),
+      key: (e) => { if (e.key === 'Escape') { e.stopPropagation(); this.closeLangNotice(false); } else if (e.key === 'Tab') { const b = e.currentTarget.querySelectorAll('button'); const first = b[0], last = b[b.length - 1]; if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } } },
+      okRef: (el) => { this.lnOk = el; }
+    } : { open: false, okRef: () => {} };
     const current = langData.find((l) => l.id === lang) || langData[0];
     const langs = langData.map((l) => ({
       code: l.id.toUpperCase(),
       name: l.name,
+      level: l.level,
       selected: l.id === lang,
       bg: l.id === lang ? '#E6EEE8' : 'transparent',
-      pick: () => this.setState({ lang: l.id, langOpen: false })
+      pick: () => this.pickLang(l.id)
     }));
     return {
-      langs,
+      langs, ln,
+      langsMain, langsMore,
       langOpen,
       langClosed: !langOpen,
       langUl: langOpen ? 'on' : '',

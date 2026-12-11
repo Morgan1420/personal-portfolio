@@ -3,6 +3,7 @@ import { education } from '../../composables/useEducation.js'
 import IconAntenna from '../ui/icons/IconAntenna.vue'
 import IconMonitor from '../ui/icons/IconMonitor.vue'
 import IconPen from '../ui/icons/IconPen.vue'
+import LanguageChips from '../about/LanguageChips.vue'
 
 const degreeIcons = {
   telecom: IconAntenna,
@@ -18,13 +19,6 @@ const degrees = education.map((entry) => ({
   icon: degreeIcons[entry.id] ?? IconMonitor,
 }))
 
-const spokenLanguages = [
-  { code: 'CA', title: 'Catalan — native', strong: true },
-  { code: 'ES', title: 'Spanish — native', strong: true },
-  { code: 'EN', title: 'English — C1', strong: true },
-  { code: 'LT', title: 'Lithuanian — A1', strong: false },
-  { code: 'DE', title: 'German — A1', strong: false },
-]
 </script>
 
 <template>
@@ -69,17 +63,7 @@ const spokenLanguages = [
 
           <div class="card card--languages">
             <h3 class="card__label card__label--fixed">Languages</h3>
-            <div class="languages">
-              <abbr
-                v-for="lang in spokenLanguages"
-                :key="lang.code"
-                :title="lang.title"
-                class="languages__code"
-                :class="{ 'is-strong': lang.strong }"
-              >
-                {{ lang.code }}
-              </abbr>
-            </div>
+            <LanguageChips />
             <p class="languages__note">
               <IconPen :size="14" class="languages__note-icon" />
               <span>This site is available in every language I speak</span>
@@ -252,25 +236,8 @@ const spokenLanguages = [
   flex: 0 0 96px;
 }
 
-.languages {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 16px;
-  font-family: var(--font-mono);
-  font-size: var(--fs-small);
-}
 
-.languages__code {
-  text-decoration: none;
-  font-weight: 400;
-  color: var(--color-muted);
-  cursor: help;
-}
 
-.languages__code.is-strong {
-  font-weight: 700;
-  color: var(--color-ink);
-}
 
 .languages__note {
   flex: 1 1 100%;

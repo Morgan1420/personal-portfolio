@@ -13,4 +13,6 @@ Possibles millores
 - fer apte per telèfons
 - Fer que al lituà i a l'alemany apareguin textos dient el que se i el que no se
 - fer que al pop up de canvi d'idioma es vegi el nivell de l'idioma i que en canviar d'idioma al about me canvii (també puc millorar el on hover d'aquests).
-- 
+- Afegir projectes: Conecta 4, AESSBOT, musical AI, Salvat per la campana, mini projectes de soldadura, projected hackathons (mirar github), menchen machine, FGC connect, el del 
+- Actualitzar curriculum i fer-lo apte per idioma
+- Afegir apadrina tic

@@ -40,10 +40,11 @@ Never run `wrangler deploy`, `wrangler secret …` or anything that logs into Cl
 | Education pop-up (data, behaviour) | `docs/EDUCATION_POPUP.md` |
 | Experience pop-up (data schema, behaviour) | `docs/EXPERIENCE_POPUP.md` |
 | Projects section | `docs/PROJECTS_SECTION.md` |
-| Content data | `src/assets/JSONs/experience.json` (work boxes + experience pop-ups), `src/assets/JSONs/education.json` (degrees: timeline lanes, About, education pop-ups), `src/assets/JSONs/projects/<id>.json` (one per project), `src/assets/JSONs/achievements.json`, `src/assets/JSONs/skills.json` |
+| Content data | `src/assets/JSONs/experience.json` (work boxes + experience pop-ups), `src/assets/JSONs/education.json` (degrees: timeline lanes, About, education pop-ups), `src/assets/JSONs/projects/<id>.json` (one per project), `src/assets/JSONs/achievements.json`, `src/assets/JSONs/skills.json`, `src/assets/JSONs/languages.json` |
 | Achievements section | `docs/ACHIEVEMENTS_SECTION.md` |
 | Skills section | `docs/SKILLS_SECTION.md` |
 | Contact section + footer | `docs/CONTACT_SECTION.md`; backend setup and checklist `docs/CONTACT_SETUP.md` |
+| Languages (menu levels, About pop-overs, DE/LT notice) | `docs/LANGUAGES.md`; data `src/assets/JSONs/languages.json` (notice texts are Jan's — never translate or edit them) |
 | Project assets | `public/projects/<id>/` — no heavy videos: they go on YouTube |
 | Achievement photos | `public/achievements/` |
 | Open questions | `docs/TODO.md` |
@@ -75,7 +76,8 @@ src/
   assets/
     images/  JSONs/  CV_Jan-Moran.pdf  hero.png
   components/
-    layout/    NavBar.vue  LanguagePicker.vue  SiteFooter.vue
+    layout/    NavBar.vue  LanguagePicker.vue  LanguageNotice.vue  SiteFooter.vue
+    about/     LanguageChips.vue
     sections/  HeroSection.vue  AboutSection.vue  ExperienceSection.vue
                ProjectsSection.vue  AchievementsSection.vue  SkillsSection.vue
                GallerySection.vue  ContactSection.vue
@@ -102,6 +104,7 @@ src/
     useEventPopover.js        # the pop-over shared by the achievement and skill chips
     useSkills.js              # merges every skills source: aliases, uses, rows
     useMarquee.js             # shared auto-scroll loop: skills rows + projects carousel
+    useLanguage.js            # languages.json, chosen language (localStorage), DE/LT notice (once per visit)
   utils/                      # dates.js (shared with the timeline), media.js, sendContact.js
 worker/                       # Cloudflare Worker: index.js (routes /api/*, else static assets), contact.js
 wrangler.jsonc                # Worker config: assets, run_worker_first, SEND_EMAIL binding
@@ -113,7 +116,8 @@ This is a guide, not a contract — keep it simple and don't over-split.
 
 | # | Section | Status | Notes |
 |---|---|---|---|
-| — | NavBar | ✅ Final | Includes language picker (UI only, English copy for now) |
+| — | NavBar | ✅ Final | Language picker with levels; choice remembered, English copy for now |
+| — | Languages | ✅ Final | Menu levels, About language pop-overs, DE/LT notice. See `docs/LANGUAGES.md` |
 | — | Hero | ✅ Final | Full-screen, stable hover animations |
 | 01 | About | ✅ Final | |
 | 02 | Experience timeline | ✅ Final | See `docs/TIMELINE.md` |

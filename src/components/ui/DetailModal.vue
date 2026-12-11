@@ -133,7 +133,8 @@ async function animateClose() {
 
 function onKeydown(event) {
   // An open chip pop-over takes the first Esc (it listens too)
-  if (event.key === 'Escape' && !popover.open.value) close()
+  // The language notice (above this pop-up) handles its own Esc
+  if (event.key === 'Escape' && !popover.open.value && !event.defaultPrevented) close()
 }
 
 // Keep Tab inside the dialog
@@ -156,6 +157,7 @@ function onCardKeydown(event) {
 // Safety net for what the Tab handler can't see, e.g. tabbing out of a cross-origin iframe
 function onFocusIn(event) {
   if (popover.element.value?.contains(event.target)) return // the chip pop-over's own links
+  if (event.target.closest?.('.lang-notice')) return // the language notice sits above the pop-up
   if (card.value && !card.value.contains(event.target)) card.value.focus()
 }
 

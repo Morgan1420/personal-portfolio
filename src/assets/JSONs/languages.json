@@ -1,0 +1,32 @@
+{
+  "_comment": "One list for the navbar language menu and the About 'Languages' box. level: 'Native' or a CEFR level (A1–C2). Menu order = array order; About order = aboutOrder. notice: shown once per visit when switching to that language (only languages I speak a little). The notice texts are written by me on purpose at my own level — do NOT machine-translate or 'improve' them.",
+  "languages": [
+    { "id": "en", "name": "English",  "en": "English",    "level": "C1" },
+    { "id": "ca", "name": "Català",   "en": "Catalan",    "level": "Native" },
+    { "id": "es", "name": "Español",  "en": "Spanish",    "level": "Native" },
+    {
+      "id": "de", "name": "Deutsch", "en": "German", "level": "A2",
+      "notice": {
+        "title": "Ein kurzer Hinweis",
+        "body": "Mein Deutsch ist noch nicht so gut (A2). Ich übersetze diese Seite selbst, ohne Übersetzungsprogramm. Deshalb ist der Text einfach – aber von mir geschrieben.",
+        "ok": "Verstanden",
+        "toEnglish": "Auf Englisch lesen"
+      }
+    },
+    {
+      "id": "lt", "name": "Lietuvių", "en": "Lithuanian", "level": "A1",
+      "notice": {
+        "title": "Trumpa pastaba",
+        "body": "Mano lietuvių kalba dar pradinio lygio (A1). Šį puslapį verčiu pats, be automatinio vertėjo, todėl tekstas paprastas, bet parašytas mano paties.",
+        "ok": "Supratau",
+        "toEnglish": "Skaityti angliškai"
+      }
+    }
+  ],
+  "aboutOrder": ["ca", "es", "en", "de", "lt"],
+  "cefrNotes": {
+    "A1": "Beginner", "A2": "Elementary", "B1": "Intermediate", "B2": "Upper intermediate",
+    "C1": "Advanced", "C2": "Proficient", "Native": "Mother tongue"
+  },
+  "noticeEnglish": "Heads up: my {language} is still limited ({level}). I’m translating this page by hand instead of using a translator, so the text matches what I can actually read and write — simple, but mine."
+}

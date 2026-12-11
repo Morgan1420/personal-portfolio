@@ -23,6 +23,7 @@ The visual language of jan-moran.com. Tokens live in `src/styles/tokens.css`; th
 | `--color-on-accent` | `#F6F5F0` | Text on green |
 | `--color-on-accent-soft` | `rgba(246,245,240,.16)` | Translucent tile on green — unused since the work boxes got real logos |
 | `--color-overlay` | `rgba(20,32,25,.45)` | Pop-up backdrop |
+| `--color-overlay-light` | `rgba(20,32,25,.40)` | Language notice backdrop (+ `blur(3px)`) |
 | `--color-media-chip` | `rgba(20,32,25,.6)` | "1 / N" counter on pop-up media |
 | `--color-line` | `#DEE2DA` | Borders, dividers |
 | `--color-line-dashed` | `#A9B3AA` | Dashed timeline gaps |
@@ -97,6 +98,7 @@ pill `999px` · xl `28px` (hero photo, modal) · card `22px` · md `20px` · til
 - Press feedback: `transform: scale(.96)` on `:active`.
 - Hover styles also apply on `:focus-visible`.
 - `--shadow-lift` `0 8px 20px rgba(30,77,58,.12)`: education pop-up bars and cards on hover / focus, with an accent border and `translate: 0 -2px`.
+- `--shadow-lang-pop` `0 16px 36px rgba(20,32,25,.16)`: About language pop-over. `--shadow-ok-hover` `0 8px 18px rgba(30,77,58,.25)`: the language notice's primary button on hover / focus.
 - `prefers-reduced-motion: reduce` → no transitions/animations; end states only.
 
 ---
@@ -130,9 +132,10 @@ A 2px accent bar drawn with `background-image` that grows left→right: `backgro
 ### Language picker ✅
 
 - Trigger: mono 14px/500 code (`EN`), small chevron (down when closed, up when open), no border, ≥44×44 target. Underline shows on hover/focus **and while open**.
-- Menu: 168px wide, white, 1px line border, radius 14, `--shadow-menu`, 6px padding, opens below-right (`top: calc(100% + 10px); right: 0`).
-- Rows: h 44, radius 10, gap 12: code (mono 13, accent, 24px wide) + native name (Inter 15/500). Selected row bg `--color-tint`; others hover `--color-tint-hover`. No checkmark.
-- Languages: EN English · CA Català · ES Español · LT Lietuvių · DE Deutsch.
+- Menu: 210px wide, white, 1px line border, radius 14, `--shadow-menu`, 6px padding, opens below-right (`top: calc(100% + 10px); right: 0`); when the button is too close to the left edge (wrapped mobile nav) it opens below-left instead.
+- Rows: h 44, radius 10, gap 12: code (mono 13, accent, 24px wide) + native name (Inter 15/500, flex 1) + level on the right (mono 11, muted: "Native", "C1", "A2", "A1"). Selected row bg `--color-tint`; others hover `--color-tint-hover`. No checkmark.
+- Languages and levels come from `src/assets/JSONs/languages.json` (`docs/LANGUAGES.md`), in this order: EN English · CA Català · ES Español · DE Deutsch · LT Lietuvių.
+- The choice is remembered in `localStorage`; copy is still English-only.
 - Behaviour: click toggles; choosing closes; **Esc and outside click close** (the prototype lacked outside-click — implement it). Use `aria-haspopup`, `aria-expanded`.
 
 ### Hero ✅
@@ -153,7 +156,7 @@ A 2px accent bar drawn with `background-image` that grows left→right: `backgro
   - Left (`flex: 1.5 1 480px`): H2 "Dual engineer **& entrepreneur**" (the "& entrepreneur" in accent), then two 17px/1.7 paragraphs, ink-2, max 600px.
   - Right (`flex: 1 1 360px`), stacked 12px:
     - **Education card**: cream on white, radius 20. Header row: "EDUCATION" (mono 12 uppercase muted) + "Dual degree" outline pill (accent). Two rows split by a line: 40×40 accent icon tile (radius 12; antenna icon for Telecom, monitor for Computer) + degree (17/600) + "Universitat Autònoma de Barcelona · 2021 – 2026" (14, muted).
-    - **Languages card**: cream, radius 16. "LANGUAGES" label (96px column) + codes in mono 15: **CA ES EN** at weight 700 ink, LT DE at 400 muted, each an `<abbr title="Catalan — native">`. Below a 1px line: pen icon + note (12px muted) "This site is available in every language I speak".
+    - **Languages card**: cream, radius 16. "LANGUAGES" label (96px column) + codes in mono 15, from `languages.json`: **CA ES EN** (Native / C1+: 700 ink) · DE LT (400 muted), separated by a `--color-line-dashed` "·". Each code is a focusable chip (`aria-label="German, A2"`, padding 3px 7px, radius 8; hover/focus tint, keyboard focus adds a 2px accent ring) with a CSS pop-over above it: 224px white card, radius 14, `--shadow-lang-pop`, English name (Bricolage 19) + native name, level badge (Native: accent fill; CEFR: tint), a 6-segment A1–C2 bar and the CEFR note. It shifts to stay 12px inside the viewport, with the arrow still on the chip; a tap shows it, a tap elsewhere hides it. Below a 1px line: pen icon + note (12px muted) "This site is available in every language I speak".
 
 ### 02 Experience ✅
 
@@ -232,6 +235,15 @@ Full spec, data and behaviour in `docs/EDUCATION_POPUP.md`. Same shell as the pr
 - **Sidequests:** awards, contests and programmes during the degree as chips (won: gold border, `--color-gold-wash`, trophy); same pop-over as Achievements.
 - **Skills gained:** groups From the degree / my thesis / projects / internships, each skill once; tint chips that open the skill pop-over.
 - **Chip pop-over inside the pop-up:** z-index 110 (above the modal's 100); Esc closes only the pop-over first; scrolling the pop-up body or the year scroller closes it; switching content closes it.
+
+### Language notice ✅
+
+Spec in `docs/LANGUAGES.md` §4. Shown when switching to German or Lithuanian (the languages with a `notice` in `languages.json`), once per visit per language, also when a visit starts in one of them.
+
+- Overlay above everything (z 140): `--color-overlay-light` + `blur(3px)`, fades in .2s, click to close.
+- Card `min(460px, 100%)`, cream, radius 24, padding `28px 28px 24px`, `--shadow-modal`, gap 16; enters from `translateY(14px) scale(.96)` (.32s). 48px accent tile with the code · title (Bricolage 24) + "Deutsch · A2" (mono 12, level in a tint pill) · the body in that language (17/1.6) · the English version (14/1.6 muted, top line) · buttons right-aligned, h 46: outline "read in English" (hover ink fill) and accent OK (hover lifts 1px, `--shadow-ok-hover`).
+- Texts come from `languages.json` exactly as written — never translated or edited.
+- Focus starts on OK, Tab is trapped, Esc closes, focus returns to the language button. Reduced motion: no animations.
 
 ### Experience pop-up ✅
 
