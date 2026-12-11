@@ -1,21 +1,35 @@
-// Shared state for the project / education pop-up: open, switch, close, #project/<id> history.
-// Closing is two-phase: close() flags it, DetailModal animates, then calls finishClose().
+// Shared state for the project / education pop-up: open, switch, close, and the
+// #project/<id> · #education/<id> history. Closing is two-phase: close() flags it,
+// DetailModal animates, then calls finishClose().
 import { readonly, ref } from 'vue'
+import { educationById } from './useEducation.js'
 import { projectById } from './useProjects.js'
 
-const HASH_PREFIX = '#project/'
+const KINDS = {
+  Project: { prefix: '#project/', exists: projectById },
+  Education: { prefix: '#education/', exists: educationById },
+}
 
-const detail = ref(null) // { kind: 'Project', id } | { kind: 'Education', id, title, subtitle }
+const detail = ref(null) // { kind: 'Project' | 'Education', id }
 const closing = ref(false)
 
-let origin = null // rect of the clicked element; null = no FLIP (direct link, or switched project)
+let origin = null // rect of the clicked element; null = no FLIP (direct link, or switched content)
 let returnFocusTo = null
 let pushedEntry = false // true: our history entry is on the stack, so closing goes back
 let ignoreNextPop = false
 
-const hashProjectId = () => {
+const exists = (kind, id) => !!KINDS[kind]?.exists(id)
+const hashOf = (kind, id) => `${KINDS[kind].prefix}${encodeURIComponent(id)}`
+
+/** { kind, id } from the URL hash, or null. */
+function fromHash() {
   const { hash } = window.location
-  return hash.startsWith(HASH_PREFIX) ? decodeURIComponent(hash.slice(HASH_PREFIX.length)) : null
+  for (const [kind, { prefix }] of Object.entries(KINDS)) {
+    if (!hash.startsWith(prefix)) continue
+    const id = decodeURIComponent(hash.slice(prefix.length))
+    return exists(kind, id) ? { kind, id } : null
+  }
+  return null
 }
 
 // While open, the browser must not restore scroll on Back: the pop-up's entries are not page positions
@@ -32,28 +46,33 @@ function show(entry, { trigger, fallback } = {}) {
   detail.value = entry
 }
 
-/** @param focus { trigger: element that opened it, fallback: focus target if the trigger is gone by then } */
-function openProject(id, focus) {
-  if (!projectById(id)) return
-  window.history.pushState({ detailModal: true }, '', `${HASH_PREFIX}${id}`)
-  pushedEntry = true
-  show({ kind: 'Project', id }, focus)
-}
-
-function openEducation({ id, title, subtitle }, focus) {
-  // No hash of its own, but an entry all the same so that Back closes it
-  window.history.pushState({ detailModal: true }, '', window.location.href)
-  pushedEntry = true
-  show({ kind: 'Education', id, title, subtitle }, focus)
-}
-
-/** Swap to another project in place. Closing after this fades instead of flying back. */
-function switchTo(id) {
-  if (!projectById(id)) return
-  window.history.replaceState(window.history.state, '', `${HASH_PREFIX}${id}`)
+/** Swap the content of an open pop-up in place. Closing after this fades instead of flying back. */
+function switchDetail(kind, id) {
+  if (!exists(kind, id)) return
+  window.history.replaceState(window.history.state, '', hashOf(kind, id))
   origin = null
-  detail.value = { kind: 'Project', id }
+  detail.value = { kind, id }
 }
+
+/**
+ * Opens a pop-up, or switches the open one in place (e.g. from a skill pop-over inside it).
+ * @param focus { trigger: element that opened it, fallback: focus target if the trigger is gone by then }
+ */
+function open(kind, id, focus) {
+  if (!exists(kind, id)) return
+  if (detail.value && !closing.value) {
+    switchDetail(kind, id)
+    return
+  }
+  window.history.pushState({ detailModal: true }, '', hashOf(kind, id))
+  pushedEntry = true
+  show({ kind, id }, focus)
+}
+
+const openProject = (id, focus) => open('Project', id, focus)
+const openEducation = (id, focus) => open('Education', id, focus)
+const switchTo = (id) => switchDetail('Project', id)
+const switchToEducation = (id) => switchDetail('Education', id)
 
 function close() {
   if (!detail.value || closing.value) return
@@ -81,10 +100,10 @@ function finishClose() {
 }
 
 function openFromHash() {
-  const id = hashProjectId()
-  if (!id || !projectById(id)) return
+  const entry = fromHash()
+  if (!entry) return
   pushedEntry = window.history.state?.detailModal === true
-  show({ kind: 'Project', id })
+  show(entry)
   origin = null
   returnFocusTo = null
 }
@@ -99,11 +118,11 @@ function onPopState() {
     openFromHash()
     return
   }
-  const id = hashProjectId()
-  if (id && projectById(id)) {
-    if (id !== detail.value.id) {
+  const entry = fromHash()
+  if (entry) {
+    if (entry.kind !== detail.value.kind || entry.id !== detail.value.id) {
       origin = null
-      detail.value = { kind: 'Project', id }
+      detail.value = entry
     }
   } else if (!closing.value) {
     // Browser Back: the entry is already gone
@@ -112,7 +131,7 @@ function onPopState() {
   }
 }
 
-/** Call once from the modal: listens to Back/Forward and honours #project/<id> on load. */
+/** Call once from the modal: listens to Back/Forward and honours #project/<id> and #education/<id> on load. */
 function startHistorySync() {
   window.addEventListener('popstate', onPopState)
   openFromHash()
@@ -130,6 +149,7 @@ export function useDetailModal() {
     openProject,
     openEducation,
     switchTo,
+    switchToEducation,
     close,
     finishClose,
     startHistorySync,

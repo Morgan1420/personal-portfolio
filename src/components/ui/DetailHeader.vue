@@ -1,5 +1,6 @@
 <script setup>
 // Fixed header of the pop-up: pills + close, title, tagline, and an optional slot (facts strip).
+// The "pills" slot replaces the kind + chip pills (the education pop-up has three).
 import IconClose from './icons/IconClose.vue'
 
 defineProps({
@@ -15,8 +16,10 @@ defineEmits(['close'])
   <header class="head">
     <div class="head__row">
       <div class="head__pills" data-stagger>
-        <span class="head__kind">{{ kind }}</span>
-        <span v-if="chip" class="head__chip">{{ chip }}</span>
+        <slot name="pills">
+          <span class="head__kind">{{ kind }}</span>
+          <span v-if="chip" class="head__chip">{{ chip }}</span>
+        </slot>
       </div>
       <button type="button" class="head__close" aria-label="Close" @click="$emit('close')">
         <IconClose />

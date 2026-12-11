@@ -1,0 +1,69 @@
+{
+  "_comment": "Education entries: the timeline studies lanes, the About card and the two education pop-ups (one source of truth). fullName = the About card title; laneLabel = the text on the timeline bar. Text in [brackets] is a placeholder Jan will fill in. grade/credits: null = hidden. media: same rules as projects (image | video | youtube; src null = placeholder). years: one entry per academic year, oldest first.",
+  "education": [
+    {
+      "id": "telecom",
+      "degree": "Telecommunications Engineering",
+      "fullName": "BSc in Electronic Telecom. Engineering",
+      "type": "Bachelor’s degree",
+      "institution": "Universitat Autònoma de Barcelona",
+      "institutionShort": "UAB",
+      "laneLabel": { "left": "Engineering Student", "right": "Telecommunications Engineering · UAB" },
+      "start": "2021-09",
+      "end": "2026-07",
+      "grade": null,
+      "credits": null,
+      "pairId": "computer",
+      "tagline": "[One line about this degree — e.g. what drew you to signals, radio and space]",
+      "media": [
+        { "type": "image", "src": null, "alt": "Campus, lab or graduation photo", "caption": "" }
+      ],
+      "overview": [
+        "[Your take on your path through the degree.] I studied it as a dual degree at UAB, together with Computer Engineering."
+      ],
+      "years": [
+        { "line": "[One line about this year]", "subjects": [] },
+        { "line": "[One line about this year]", "subjects": [] },
+        { "line": "[One line about this year]", "subjects": [] },
+        { "line": "[One line about this year]", "subjects": [] },
+        { "line": "[One line about this year]", "subjects": [] }
+      ],
+      "thesisProjectId": "rotatory-antenna-system",
+      "internshipIds": ["cvc", "ieec"],
+      "skills": ["Signal processing", "Transmission-line theory", "Electronics", "MATLAB", "PCB fabrication & soldering"],
+      "links": []
+    },
+    {
+      "id": "computer",
+      "degree": "Computer Engineering",
+      "fullName": "BSc in Computer Engineering",
+      "type": "Bachelor’s degree",
+      "institution": "Universitat Autònoma de Barcelona",
+      "institutionShort": "UAB",
+      "laneLabel": { "left": "Engineering Student", "right": "Computer Engineering · UAB" },
+      "start": "2021-09",
+      "end": "2026-07",
+      "grade": null,
+      "credits": null,
+      "pairId": "telecom",
+      "tagline": "[One line about this degree — e.g. from algorithms to the systems that run them]",
+      "media": [
+        { "type": "image", "src": null, "alt": "Campus, lab or graduation photo", "caption": "" }
+      ],
+      "overview": [
+        "[Your take on your path through the degree.] I studied it as a dual degree at UAB, together with Telecommunications Engineering."
+      ],
+      "years": [
+        { "line": "[One line about this year]", "subjects": [] },
+        { "line": "[One line about this year]", "subjects": [] },
+        { "line": "[One line about this year]", "subjects": [] },
+        { "line": "[One line about this year]", "subjects": [] },
+        { "line": "[One line about this year]", "subjects": [] }
+      ],
+      "thesisProjectId": "usrp-x440-tool",
+      "internshipIds": ["cvc", "ieec"],
+      "skills": ["C / C++", "Python", "GNU/Linux", "Git & GitHub", "Web development", "Ethical hacking"],
+      "links": []
+    }
+  ]
+}

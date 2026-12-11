@@ -91,6 +91,36 @@ a{color:#1E4D3A}a:hover{color:#123326}
 /* Projects: carousel */
 .car-vp{scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,transparent,#000 48px,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(to right,transparent,#000 48px,#000 calc(100% - 48px),transparent)}
 .car-vp::-webkit-scrollbar{display:none}
+/* Education pop-up */
+.ed-bar,.ed-proj{transition:border-color .2s ease,translate .2s ease,box-shadow .2s ease}
+.ed-bar:hover,.ed-bar:focus-visible,.ed-proj:hover,.ed-proj:focus-visible{border-color:var(--accent,#1E4D3A) !important;translate:0 -2px;box-shadow:0 8px 20px rgba(30,77,58,.12);outline:none}
+.ed-also{transition:background-color .15s ease}
+.ed-also:hover,.ed-also:focus-visible{background:#E6EEE8 !important;outline:none}
+.ed-pair:hover span,.ed-pair:focus-visible span{text-decoration:underline;text-underline-offset:4px}
+.ed-years{scrollbar-width:thin;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 40px),transparent)}
+.ed-years:focus-visible{outline:2px solid var(--accent,#1E4D3A);outline-offset:4px}
+/* Year cards: hover lifts the card and reveals the "Also that year" peek.
+   Outer height stays the same (btn padding 18 + margin 38 = margin 18 + peek 38) so nothing below moves. */
+.ed-yr{margin-bottom:38px;transition:border-color .2s ease,translate .2s ease,box-shadow .2s ease,margin-bottom .25s ease}
+.ed-yr-btn{padding-bottom:18px !important;transition:padding-bottom .25s ease}
+.ed-yr-peek{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;box-sizing:border-box;height:0;border-top:1px solid transparent;opacity:0;overflow:hidden;transition:height .25s ease,opacity .2s ease,border-color .2s ease}
+.ed-yr:hover,.ed-yr:focus-within{border-color:var(--accent,#1E4D3A) !important;translate:0 -2px;box-shadow:0 8px 20px rgba(30,77,58,.12);margin-bottom:18px}
+.ed-yr[data-open="y"]{border-color:var(--accent,#1E4D3A) !important;margin-bottom:0}
+.ed-yr:hover .ed-yr-btn,.ed-yr:focus-within .ed-yr-btn,.ed-yr[data-open="y"] .ed-yr-btn{padding-bottom:0 !important}
+.ed-yr:hover .ed-yr-peek,.ed-yr:focus-within .ed-yr-peek,.ed-yr[data-open="y"] .ed-yr-peek{height:38px;opacity:1;border-top-color:#DEE2DA}
+.ed-yr-btn:focus-visible{outline:none}
+.ed-yr-arrow,.ed-int-arrow{display:inline-block;transition:transform .25s ease}
+.ed-yr[data-open="y"] .ed-yr-arrow,.ed-int[data-open="y"] .ed-int-arrow{transform:rotate(180deg)}
+.ed-int{transition:border-color .2s ease,box-shadow .2s ease}
+.ed-int:hover,.ed-int:focus-within,.ed-int[data-open="y"]{border-color:var(--accent,#1E4D3A) !important}
+.ed-int:hover{box-shadow:0 8px 20px rgba(30,77,58,.10)}
+.ed-int>button:focus-visible{outline:none}
+@media (max-width: 700px){.ed-int-body{padding-left:18px !important}}
+@media (prefers-reduced-motion: reduce){.ed-yr,.ed-yr-btn,.ed-yr-peek,.ed-yr-arrow,.ed-int-arrow,.ed-int{transition:none}}
+.sq-chip,.ed-skill{transition:border-color .2s ease,background-color .2s ease}
+.sq-chip:hover,.sq-chip:focus-visible,.ed-skill:hover,.ed-skill:focus-visible{border-color:var(--accent,#1E4D3A) !important;outline:none}
+@media (max-width: 700px){.ed-bar-dates{display:none}}
+@media (prefers-reduced-motion: reduce){.ed-bar,.ed-proj,.ed-also,.sq-chip,.ed-skill{transition:none}}
 /* Contact form */
 .btn-ghost-light{transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .12s ease}
 .btn-ghost-light:hover,.btn-ghost-light:focus-visible{background:#F6F5F0 !important;color:#142019 !important;border-color:#F6F5F0 !important}
@@ -671,36 +701,6 @@ a{color:#1E4D3A}a:hover{color:#123326}
     </div>
   </footer>
 
-  <!-- Achievements pop-over (above the hovered chip) -->
-  <sc-if value="{{tipOpen}}" hint-placeholder-val="{{ false }}">
-    <div id="ach-tip" role="tooltip" class="ach-tip" onMouseEnter="{{tipEnter}}" onMouseLeave="{{tipLeave}}" style="position: fixed; z-index: 90; left: {{tip.x}}px; top: {{tip.y}}px; transform: translate(-50%, -100%); width: 300px; box-sizing: border-box; padding: 18px 20px; border-radius: 16px; background: #F6F5F0; color: #142019; box-shadow: 0 18px 44px rgba(0,0,0,0.30); display: flex; flex-direction: column; gap: 8px">
-      <sc-if value="{{tip.hasImg}}" hint-placeholder-val="{{ false }}">
-        <span style="display: block; margin: -18px -20px 6px; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 16px 16px 0 0; background: #E6EEE8"><img src="{{tip.img}}" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: {{tip.focus}}"></span>
-      </sc-if>
-      <span style="display: flex; flex-wrap: wrap; gap: 6px">
-      <sc-if value="{{tip.won}}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: #F6E7B8; border: 1px solid #D9AE3A; color: #5C4409; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase">★ {{tip.result}}</span></sc-if>
-      <span style="align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: #E6EEE8; color: {{accent}}; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase">{{tip.type}}</span>
-      </span>
-      <span style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px"><strong style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; line-height: 1.15">{{tip.name}}</strong><span style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A564E">{{tip.years}}</span></span>
-      <sc-if value="{{tip.hasMeta}}" hint-placeholder-val="{{ true }}"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A564E">{{tip.meta}}</span></sc-if>
-      <sc-if value="{{tip.hasDescription}}" hint-placeholder-val="{{ true }}"><span style="font-size: 14px; line-height: 1.5; color: #3E4A42">{{tip.description}}</span></sc-if>
-      <sc-if value="{{tip.hasEditions}}" hint-placeholder-val="{{ false }}">
-        <span style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px">
-          <sc-for list="{{tip.editions}}" as="ed" hint-placeholder-count="3"><span style="padding: 2px 8px; border-radius: 999px; border: 1px solid {{ed.border}}; background: {{ed.bg}}; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: {{ed.fg}}">{{ed.y}}</span></sc-for>
-        </span>
-      </sc-if>
-      <sc-if value="{{tip.hasUses}}" hint-placeholder-val="{{ false }}">
-        <span style="display: flex; flex-direction: column; margin: 2px -8px 0; padding-top: 6px; border-top: 1px solid #DEE2DA">
-          <sc-for list="{{tip.uses}}" as="u" hint-placeholder-count="2">
-            <button type="button" class="tip-use" onClick="{{u.open}}" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 36px; margin: 0; padding: 0 8px; border: none; border-radius: 8px; background: transparent; color: #142019; font: inherit; font-size: 14px; font-weight: 600; text-align: left; cursor: pointer"><span>{{u.title}}</span><span style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 400; color: #4A564E">{{u.ctx}} →</span></button>
-          </sc-for>
-        </span>
-      </sc-if>
-      <sc-if value="{{tip.hasUrl}}" hint-placeholder-val="{{ false }}"><a href="{{tip.url}}" target="_blank" rel="noopener" style="align-self: flex-start; margin-top: 2px; font-weight: 600; font-size: 14px; color: {{accent}}">Visit website ↗</a></sc-if>
-      <span aria-hidden="true" style="position: absolute; left: 50%; bottom: -7px; width: 14px; height: 14px; margin-left: -7px; background: #F6F5F0; transform: rotate(45deg); border-radius: 2px"></span>
-    </div>
-  </sc-if>
-
   <!-- Pop-up (projects / education) -->
   <sc-if value="{{popOpen}}" hint-placeholder-val="{{ false }}">
     <div class="pp-wrap" style="position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box">
@@ -909,26 +909,282 @@ a{color:#1E4D3A}a:hover{color:#123326}
           </div>
         </sc-if>
 
-        <!-- ===== EDUCATION (placeholder for now) ===== -->
+        <!-- ===== EDUCATION ===== -->
         <sc-if value="{{pe.isEdu}}" hint-placeholder-val="{{ false }}">
-          <div style="flex: 1; min-height: 0; overflow: auto; padding: clamp(28px, 5vw, 56px); display: flex; flex-direction: column; gap: 28px">
-            <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 24px">
-              <div data-stagger="" style="min-width: 0">
+          <header class="pp-head" style="flex: 0 0 auto; padding: 32px 48px 26px; border-bottom: 1px solid #DEE2DA; display: flex; flex-direction: column; gap: 14px">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+              <div data-stagger="" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-width: 0">
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: {{accent}}; padding: 6px 12px; border: 1px solid {{accent}}; border-radius: 999px">Education</span>
-                <h2 id="pop-title" style="margin: 20px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(34px, 4.2vw, 54px); line-height: 1.02; letter-spacing: -0.02em">{{pe.title}}</h2>
-                <p style="margin: 12px 0 0; font-size: 17px; color: #4A564E">{{pe.sub}}</p>
+                <span style="display: inline-flex; align-items: center; min-height: 30px; padding: 0 12px; border-radius: 999px; background: #E6EEE8; color: #142019; font-family: 'JetBrains Mono', monospace; font-size: 12px">{{pe.type}}</span>
+                <sc-if value="{{pe.hasPair}}" hint-placeholder-val="{{ true }}">
+                  <span style="display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 12px; border-radius: 999px; background: #E6EEE8; color: #142019; font-family: 'JetBrains Mono', monospace; font-size: 12px"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="6"></circle><circle cx="15" cy="12" r="6"></circle></svg>Dual degree</span>
+                </sc-if>
               </div>
               <button type="button" class="pop-close" aria-label="Close" onClick="{{closePop}}" style="flex: 0 0 auto; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid #142019; background: #FFFFFF; color: #142019; cursor: pointer; display: inline-flex; align-items: center; justify-content: center">
                 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12"></path><path d="M18 6 6 18"></path></svg>
               </button>
             </div>
-            <div data-stagger="" style="flex: 1; min-height: 240px; border: 1.5px dashed #A9B3AA; border-radius: 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 32px">
-              <p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 700">Under construction</p>
-              <p style="margin: 0; max-width: 420px; font-size: 15px; color: #4A564E">The education pop-up will be designed next.</p>
+            <h2 id="pop-title" class="pp-title" data-stagger="" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(34px, 4.2vw, 54px); line-height: 1.02; letter-spacing: -0.02em">{{pe.title}}</h2>
+            <sc-if value="{{pe.hasTagline}}" hint-placeholder-val="{{ true }}">
+              <p data-stagger="" style="margin: 0; max-width: 720px; font-size: 18px; line-height: 1.55; color: #3E4A42">{{pe.tagline}}</p>
+            </sc-if>
+            <sc-if value="{{pe.hasPair}}" hint-placeholder-val="{{ true }}">
+              <button type="button" class="ed-pair" data-stagger="" onClick="{{pe.goPair}}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; margin: -4px 0 0; padding: 0; border: 0; background: transparent; color: {{accent}}; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                <span>Studied together with {{pe.pairName}} →</span>
+              </button>
+            </sc-if>
+            <dl class="pp-facts" data-stagger="" style="margin: 4px 0 0; display: grid; grid-template-columns: {{pe.factCols}}; gap: 1px; background: #DEE2DA; border: 1px solid #DEE2DA; border-radius: 16px; overflow: hidden">
+              <sc-for list="{{pe.facts}}" as="f" hint-placeholder-count="3">
+                <div style="background: #FFFFFF; padding: 12px 18px; min-width: 0">
+                  <dt style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #4A564E">{{f.label}}</dt>
+                  <dd style="margin: 4px 0 0; font-weight: 600; font-size: 15px">{{f.value}}</dd>
+                </div>
+              </sc-for>
+            </dl>
+          </header>
+
+          <div ref="{{popScrollRef}}" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain">
+            <div class="pp-body" data-stagger="" style="padding: 32px 48px 48px; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: start">
+
+              <!-- Main column -->
+              <div style="display: flex; flex-direction: column; gap: 40px; min-width: 0">
+
+                <!-- Bachelor's thesis: slim bar -->
+                <sc-if value="{{pe.hasThesis}}" hint-placeholder-val="{{ true }}">
+                  <button type="button" class="ed-bar" onClick="{{pe.thesis.go}}" style="width: 100%; box-sizing: border-box; margin: 0; display: flex; align-items: center; gap: 16px; min-height: 68px; padding: 12px 18px; border-radius: 16px; border: 1px solid #DEE2DA; background: #FFFFFF; color: #142019; font: inherit; text-align: left; cursor: pointer">
+                    <span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: {{accent}}; color: #F6F5F0; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"></path><path d="M6 12v5c3 2 9 2 12 0v-5"></path></svg></span>
+                    <span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+                      <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #4A564E">Bachelor's thesis</span>
+                      <span style="font-weight: 600; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{pe.thesis.title}}</span>
+                    </span>
+                    <span class="ed-bar-dates" style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A564E; white-space: nowrap">{{pe.thesis.dates}}</span>
+                    <span style="flex: 0 0 auto; font-weight: 600; font-size: 14px; color: {{accent}}; white-space: nowrap">View <span aria-hidden="true">→</span></span>
+                  </button>
+                </sc-if>
+
+                <!-- Photo / video -->
+                <sc-if value="{{pe.hasMedia}}" hint-placeholder-val="{{ true }}">
+                  <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+                    <div class="pp-media" style="position: relative; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; background: #E6EEE8; color: #F6F5F0">
+                      <sc-if value="{{pe.m.isImage}}" hint-placeholder-val="{{ false }}">
+                        <img src="{{pe.m.src}}" alt="{{pe.m.alt}}" style="display: block; width: 100%; height: 100%; object-fit: {{pe.m.fit}}; object-position: {{pe.m.focus}}">
+                      </sc-if>
+                      <sc-if value="{{pe.m.isVideo}}" hint-placeholder-val="{{ false }}">
+                        <video src="{{pe.m.src}}" poster="{{pe.m.poster}}" controls="" playsinline="" style="display: block; width: 100%; height: 100%; object-fit: cover; background: #142019"></video>
+                      </sc-if>
+                      <sc-if value="{{pe.m.isPlaceholder}}" hint-placeholder-val="{{ true }}">
+                        <div style="position: absolute; inset: 0; padding: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; background: {{accent}}; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+                          <sc-if value="{{pe.m.isVideoPh}}" hint-placeholder-val="{{ false }}">
+                            <span aria-hidden="true" style="width: 56px; height: 56px; border-radius: 50%; border: 1.5px solid rgba(246,245,240,0.6); display: inline-flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"></path></svg></span>
+                          </sc-if>
+                          <span>{{pe.m.phLabel}}</span>
+                        </div>
+                      </sc-if>
+                      <sc-if value="{{pe.hasThumbs}}" hint-placeholder-val="{{ false }}">
+                        <span style="position: absolute; right: 14px; bottom: 14px; padding: 4px 10px; border-radius: 999px; background: rgba(20,32,25,0.6); color: #F6F5F0; font-family: 'JetBrains Mono', monospace; font-size: 12px">{{pe.counter}}</span>
+                      </sc-if>
+                    </div>
+                    <sc-if value="{{pe.hasThumbs}}" hint-placeholder-val="{{ false }}">
+                      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 10px">
+                        <sc-for list="{{pe.thumbs}}" as="th" hint-placeholder-count="3">
+                          <button type="button" class="pp-thumb" aria-label="{{th.label}}" aria-pressed="{{th.sel}}" onClick="{{th.pick}}" style="position: relative; aspect-ratio: 4 / 3; margin: 0; padding: 0; border-radius: 12px; border: 2px solid {{th.border}}; background: {{th.bg}}; overflow: hidden; cursor: pointer">
+                            <sc-if value="{{th.hasImg}}" hint-placeholder-val="{{ false }}"><img src="{{th.thumb}}" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover"></sc-if>
+                            <sc-if value="{{th.isVideo}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: {{accent}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"></path></svg></span></sc-if>
+                          </button>
+                        </sc-for>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{pe.m.hasCaption}}" hint-placeholder-val="{{ false }}"><figcaption style="font-size: 14px; color: #4A564E">{{pe.m.caption}}</figcaption></sc-if>
+                  </figure>
+                </sc-if>
+
+                <!-- Overview -->
+                <sc-if value="{{pe.hasOverview}}" hint-placeholder-val="{{ true }}">
+                  <section style="display: flex; flex-direction: column; gap: 12px">
+                    <h3 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-weight: 400; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: {{accent}}">Overview</h3>
+                    <sc-for list="{{pe.overview}}" as="o" hint-placeholder-count="1">
+                      <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #3E4A42">{{o.t}}</p>
+                    </sc-for>
+                  </section>
+                </sc-if>
+
+                <!-- Year by year -->
+                <sc-if value="{{pe.hasYears}}" hint-placeholder-val="{{ true }}">
+                  <section style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
+                    <h3 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-weight: 400; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: {{accent}}">Year by year</h3>
+                    <ol class="ed-years" ref="{{edYearsRef}}" tabindex="0" aria-label="Year by year, scrollable" style="margin: 0; padding: 6px 40px 6px 2px; list-style: none; display: flex; align-items: flex-start; gap: 12px; overflow-x: auto; scroll-snap-type: x proximity">
+                      <sc-for list="{{pe.years}}" as="yr" hint-placeholder-count="5">
+                        <li class="ed-yr" data-open="{{yr.openFlag}}" style="flex: 0 0 300px; scroll-snap-align: end; box-sizing: border-box; background: #FFFFFF; border: 1px solid #DEE2DA; border-radius: 18px; overflow: hidden">
+                          <button type="button" class="ed-yr-btn" aria-expanded="{{yr.open}}" onClick="{{yr.toggle}}" style="display: flex; flex-direction: column; gap: 10px; width: 100%; margin: 0; padding: 18px 18px 0; border: 0; background: transparent; color: #142019; font: inherit; text-align: left; cursor: pointer">
+                            <span style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px; width: 100%">
+                              <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px">{{yr.title}}</span>
+                              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A564E">{{yr.label}}</span>
+                            </span>
+                            <sc-if value="{{yr.hasLine}}" hint-placeholder-val="{{ true }}"><span class="ed-yr-line" style="display: block; font-size: 14px; line-height: 1.55; color: #3E4A42">{{yr.line}}</span></sc-if>
+                            <sc-if value="{{yr.hasSubjects}}" hint-placeholder-val="{{ false }}">
+                              <span style="display: flex; flex-wrap: wrap; gap: 6px">
+                                <sc-for list="{{yr.subjects}}" as="sb" hint-placeholder-count="2"><span style="padding: 3px 9px; border-radius: 999px; background: #E6EEE8; color: {{accent}}; font-family: 'JetBrains Mono', monospace; font-size: 11px">{{sb.s}}</span></sc-for>
+                              </span>
+                            </sc-if>
+                            <span class="ed-yr-peek" aria-hidden="{{yr.peekHidden}}">
+                              <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #4A564E">{{yr.peekLabel}}</span>
+                              <span class="ed-yr-arrow" aria-hidden="true" style="color: {{accent}}; font-weight: 700">↓</span>
+                            </span>
+                          </button>
+                          <sc-if value="{{yr.open}}" hint-placeholder-val="{{ false }}">
+                            <div style="padding: 0 12px 14px; display: flex; flex-direction: column; gap: 2px">
+                              <sc-for list="{{yr.also}}" as="it" hint-placeholder-count="2">
+                                <sc-if value="{{it.isLink}}" hint-placeholder-val="{{ false }}">
+                                  <button type="button" class="ed-also" onClick="{{it.go}}" style="display: flex; align-items: center; gap: 8px; width: 100%; min-height: 34px; margin: 0; padding: 0 6px; border: 0; border-radius: 8px; background: transparent; color: #142019; font: inherit; font-size: 13px; text-align: left; cursor: pointer"><span aria-hidden="true" style="flex: 0 0 auto; width: 7px; height: 7px; border-radius: 50%; background: {{it.dot}}"></span><span style="flex: 1; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{it.label}}</span><span style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #4A564E">{{it.sub}} →</span></button>
+                                </sc-if>
+                                <sc-if value="{{it.isText}}" hint-placeholder-val="{{ true }}">
+                                  <span style="display: flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 6px; font-size: 13px"><span aria-hidden="true" style="flex: 0 0 auto; width: 7px; height: 7px; border-radius: 50%; background: {{it.dot}}"></span><span style="flex: 1; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{it.label}}</span><span style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #4A564E">{{it.sub}}</span></span>
+                                </sc-if>
+                              </sc-for>
+                              <sc-if value="{{yr.noAlso}}" hint-placeholder-val="{{ false }}">
+                                <span style="padding: 6px; font-size: 13px; color: #4A564E">Just the degree this year.</span>
+                              </sc-if>
+                            </div>
+                          </sc-if>
+                        </li>
+                      </sc-for>
+                    </ol>
+                  </section>
+                </sc-if>
+
+                <!-- Internships (open to see overview + projects) -->
+                <sc-if value="{{pe.hasInternships}}" hint-placeholder-val="{{ true }}">
+                  <section style="display: flex; flex-direction: column; gap: 10px">
+                    <h3 style="margin: 0 0 4px; font-family: 'JetBrains Mono', monospace; font-weight: 400; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: {{accent}}">Internships</h3>
+                    <sc-for list="{{pe.internships}}" as="in" hint-placeholder-count="2">
+                      <div class="ed-int" data-open="{{in.openFlag}}" style="border-radius: 16px; border: 1px solid #DEE2DA; background: #FFFFFF; overflow: hidden">
+                        <button type="button" aria-expanded="{{in.open}}" onClick="{{in.toggle}}" style="display: flex; align-items: center; gap: 16px; width: 100%; min-height: 64px; margin: 0; padding: 12px 18px; box-sizing: border-box; border: 0; background: transparent; color: #142019; font: inherit; text-align: left; cursor: pointer">
+                          <span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #E6EEE8; color: {{accent}}; display: inline-flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700">{{in.short}}</span>
+                          <span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+                            <span style="font-weight: 600; font-size: 16px">{{in.role}}</span>
+                            <span style="font-size: 14px; color: #4A564E; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{in.org}}</span>
+                          </span>
+                          <span class="ed-bar-dates" style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A564E; white-space: nowrap">{{in.dates}}</span>
+                          <span class="ed-int-arrow" aria-hidden="true" style="flex: 0 0 auto; color: {{accent}}; font-weight: 700">↓</span>
+                        </button>
+                        <sc-if value="{{in.open}}" hint-placeholder-val="{{ false }}">
+                          <div class="ed-int-body" style="padding: 4px 18px 18px 74px; display: flex; flex-direction: column; gap: 14px">
+                            <sc-if value="{{in.hasDesc}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 15px; line-height: 1.65; color: #3E4A42">{{in.desc}}</p></sc-if>
+                            <sc-if value="{{in.hasProjects}}" hint-placeholder-val="{{ true }}">
+                              <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px">
+                                <sc-for list="{{in.projects}}" as="pj" hint-placeholder-count="2">
+                                  <button type="button" class="ed-proj" onClick="{{pj.go}}" style="margin: 0; padding: 8px; display: flex; align-items: center; gap: 12px; border-radius: 14px; border: 1px solid #DEE2DA; background: #F6F5F0; color: #142019; font: inherit; text-align: left; cursor: pointer">
+                                    <span style="position: relative; flex: 0 0 auto; width: 48px; height: 48px; border-radius: 10px; overflow: hidden; background: {{pj.phBg}}">
+                                      <sc-if value="{{pj.hasImg}}" hint-placeholder-val="{{ false }}"><img src="{{pj.img}}" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover"></sc-if>
+                                    </span>
+                                    <span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+                                      <span style="font-weight: 600; font-size: 14px; line-height: 1.25">{{pj.title}}</span>
+                                      <sc-if value="{{pj.hasYear}}" hint-placeholder-val="{{ false }}"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #4A564E">{{pj.year}}</span></sc-if>
+                                    </span>
+                                    <span aria-hidden="true" style="flex: 0 0 auto; padding-right: 4px; color: {{accent}}; font-weight: 600">→</span>
+                                  </button>
+                                </sc-for>
+                              </div>
+                            </sc-if>
+                          </div>
+                        </sc-if>
+                      </div>
+                    </sc-for>
+                  </section>
+                </sc-if>
+
+                <!-- Projects for this degree -->
+                <sc-if value="{{pe.hasProjects}}" hint-placeholder-val="{{ true }}">
+                  <section style="display: flex; flex-direction: column; gap: 14px">
+                    <h3 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-weight: 400; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: {{accent}}">Projects</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px">
+                      <sc-for list="{{pe.projects}}" as="pj" hint-placeholder-count="3">
+                        <button type="button" class="ed-proj" onClick="{{pj.go}}" style="margin: 0; padding: 10px; display: flex; align-items: center; gap: 14px; border-radius: 16px; border: 1px solid #DEE2DA; background: #FFFFFF; color: #142019; font: inherit; text-align: left; cursor: pointer">
+                          <span style="position: relative; flex: 0 0 auto; width: 64px; height: 64px; border-radius: 12px; overflow: hidden; background: {{pj.phBg}}">
+                            <sc-if value="{{pj.hasImg}}" hint-placeholder-val="{{ false }}"><img src="{{pj.img}}" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover"></sc-if>
+                          </span>
+                          <span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+                            <span style="font-weight: 600; font-size: 15px; line-height: 1.25">{{pj.title}}</span>
+                            <span style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
+                              <sc-if value="{{pj.hasYear}}" hint-placeholder-val="{{ false }}"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #4A564E">{{pj.year}}</span></sc-if>
+                              <sc-for list="{{pj.skills}}" as="sk" hint-placeholder-count="2"><span style="padding: 2px 8px; border-radius: 999px; background: #E6EEE8; color: {{accent}}; font-family: 'JetBrains Mono', monospace; font-size: 11px">{{sk.s}}</span></sc-for>
+                            </span>
+                          </span>
+                          <span aria-hidden="true" style="flex: 0 0 auto; padding-right: 6px; color: {{accent}}; font-weight: 600">→</span>
+                        </button>
+                      </sc-for>
+                    </div>
+                  </section>
+                </sc-if>
+
+                <!-- Sidequests -->
+                <sc-if value="{{pe.hasSidequests}}" hint-placeholder-val="{{ true }}">
+                  <section style="display: flex; flex-direction: column; gap: 12px">
+                    <h3 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-weight: 400; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: {{accent}}">Sidequests</h3>
+                    <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px">
+                      <sc-for list="{{pe.sidequests}}" as="ev" hint-placeholder-count="4">
+                        <li>
+                          <button type="button" class="sq-chip" aria-describedby="{{ev.descId}}" onMouseEnter="{{ev.show}}" onMouseLeave="{{ev.hide}}" onFocus="{{ev.show}}" onBlur="{{ev.hide}}" onClick="{{ev.toggle}}" style="display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 6px 12px; border-radius: 999px; border: 1px solid {{ev.sqBorder}}; background: {{ev.sqBg}}; color: #142019; font: inherit; font-size: 14px; white-space: nowrap; cursor: default"><sc-if value="{{ev.won}}" hint-placeholder-val="{{ false }}"><svg aria-label="Winner" role="img" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#B8901F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg></sc-if>{{ev.name}}<sc-if value="{{ev.hasYears}}" hint-placeholder-val="{{ true }}"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: {{ev.sqYears}}">{{ev.years}}</span></sc-if></button>
+                        </li>
+                      </sc-for>
+                    </ul>
+                  </section>
+                </sc-if>
+              </div>
+
+              <!-- Sidebar: skills gained -->
+              <aside class="pp-side" style="position: sticky; top: 0; display: flex; flex-direction: column; gap: 16px">
+                <div style="background: #FFFFFF; border: 1px solid #DEE2DA; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 18px">
+                  <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px">Skills gained</h3>
+                  <sc-if value="{{pe.hasSkills}}" hint-placeholder-val="{{ true }}">
+                    <sc-for list="{{pe.skillGroups}}" as="g" hint-placeholder-count="3">
+                      <div style="display: flex; flex-direction: column; gap: 8px">
+                        <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #4A564E">{{g.label}}</span>
+                        <div style="display: flex; flex-wrap: wrap; gap: 6px">
+                          <sc-for list="{{g.chips}}" as="c" hint-placeholder-count="3">
+                            <button type="button" class="ed-skill" aria-describedby="{{c.descId}}" onMouseEnter="{{c.show}}" onMouseLeave="{{c.hide}}" onFocus="{{c.show}}" onBlur="{{c.hide}}" onClick="{{c.toggle}}" style="margin: 0; padding: 5px 11px; border-radius: 999px; border: 1px solid #E6EEE8; background: #E6EEE8; color: #142019; font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: default">{{c.name}}</button>
+                          </sc-for>
+                        </div>
+                      </div>
+                    </sc-for>
+                  </sc-if>
+                </div>
+              </aside>
             </div>
           </div>
         </sc-if>
       </div>
+    </div>
+  </sc-if>
+
+  <!-- Achievements pop-over (above the hovered chip) -->
+  <sc-if value="{{tipOpen}}" hint-placeholder-val="{{ false }}">
+    <div id="ach-tip" role="tooltip" class="ach-tip" onMouseEnter="{{tipEnter}}" onMouseLeave="{{tipLeave}}" style="position: fixed; z-index: 120; left: {{tip.x}}px; top: {{tip.y}}px; transform: translate(-50%, -100%); width: 300px; box-sizing: border-box; padding: 18px 20px; border-radius: 16px; background: #F6F5F0; color: #142019; box-shadow: 0 18px 44px rgba(0,0,0,0.30); display: flex; flex-direction: column; gap: 8px">
+      <sc-if value="{{tip.hasImg}}" hint-placeholder-val="{{ false }}">
+        <span style="display: block; margin: -18px -20px 6px; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 16px 16px 0 0; background: #E6EEE8"><img src="{{tip.img}}" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: {{tip.focus}}"></span>
+      </sc-if>
+      <span style="display: flex; flex-wrap: wrap; gap: 6px">
+      <sc-if value="{{tip.won}}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: #F6E7B8; border: 1px solid #D9AE3A; color: #5C4409; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase">★ {{tip.result}}</span></sc-if>
+      <span style="align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: #E6EEE8; color: {{accent}}; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase">{{tip.type}}</span>
+      </span>
+      <span style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px"><strong style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; line-height: 1.15">{{tip.name}}</strong><span style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A564E">{{tip.years}}</span></span>
+      <sc-if value="{{tip.hasMeta}}" hint-placeholder-val="{{ true }}"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A564E">{{tip.meta}}</span></sc-if>
+      <sc-if value="{{tip.hasDescription}}" hint-placeholder-val="{{ true }}"><span style="font-size: 14px; line-height: 1.5; color: #3E4A42">{{tip.description}}</span></sc-if>
+      <sc-if value="{{tip.hasEditions}}" hint-placeholder-val="{{ false }}">
+        <span style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px">
+          <sc-for list="{{tip.editions}}" as="ed" hint-placeholder-count="3"><span style="padding: 2px 8px; border-radius: 999px; border: 1px solid {{ed.border}}; background: {{ed.bg}}; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: {{ed.fg}}">{{ed.y}}</span></sc-for>
+        </span>
+      </sc-if>
+      <sc-if value="{{tip.hasUses}}" hint-placeholder-val="{{ false }}">
+        <span style="display: flex; flex-direction: column; margin: 2px -8px 0; padding-top: 6px; border-top: 1px solid #DEE2DA">
+          <sc-for list="{{tip.uses}}" as="u" hint-placeholder-count="2">
+            <button type="button" class="tip-use" onClick="{{u.open}}" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 36px; margin: 0; padding: 0 8px; border: none; border-radius: 8px; background: transparent; color: #142019; font: inherit; font-size: 14px; font-weight: 600; text-align: left; cursor: pointer"><span>{{u.title}}</span><span style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 400; color: #4A564E">{{u.ctx}} →</span></button>
+          </sc-for>
+        </span>
+      </sc-if>
+      <sc-if value="{{tip.hasUrl}}" hint-placeholder-val="{{ false }}"><a href="{{tip.url}}" target="_blank" rel="noopener" style="align-self: flex-start; margin-top: 2px; font-weight: 600; font-size: 14px; color: {{accent}}">Visit website ↗</a></sc-if>
+      <span aria-hidden="true" style="position: absolute; left: 50%; bottom: -7px; width: 14px; height: 14px; margin-left: -7px; background: #F6F5F0; transform: rotate(45deg); border-radius: 2px"></span>
     </div>
   </sc-if>
 
@@ -1059,7 +1315,7 @@ class Component extends DCLogic {
     this.onAnyScroll = (ev) => {
       if (!this.state.achTip) return;
       const t = ev.target;
-      if (t === document || t === document.documentElement || (t && t.classList && t.classList.contains('ach-scroll'))) this.setState({ achTip: null });
+      if (t === document || t === document.documentElement || t === this.popScroll || (t && t.classList && (t.classList.contains('ach-scroll') || t.classList.contains('ed-years')))) this.setState({ achTip: null });
     };
     window.addEventListener('scroll', this.onAnyScroll, true);
     this.startCarousel();
@@ -1079,6 +1335,9 @@ class Component extends DCLogic {
   componentDidUpdate(prevProps, prevState) {
     this.layoutSliders();
     const was = prevState && prevState.pop, is = this.state.pop;
+    if (is && is.type === 'education' && (!was || was.id !== is.id)) {
+      requestAnimationFrame(() => { const y = this.edYearsEl; if (y) y.scrollLeft = y.scrollWidth; });
+    }
     if (is && !was) {
       this.lockScroll(true);
       if (this.popEl) this.popEl.focus();
@@ -1113,10 +1372,49 @@ class Component extends DCLogic {
     clearTimeout(this.hoverT);
     this.setState({ pop: { type: 'project', id }, hoverJob: null, mediaIdx: 0 });
   }
-  openEdu(title, sub, e) {
+  openEdu(id, e) {
     this.rememberOrigin(e);
     clearTimeout(this.hoverT);
-    this.setState({ pop: { type: 'education', title, sub }, hoverJob: null });
+    this.setState({ pop: { type: 'education', id }, hoverJob: null, mediaIdx: 0, edYear: null, edIntern: null, achTip: null });
+  }
+  goEdu(id) {
+    this.popOrigin = null;
+    this.setState({ pop: { type: 'education', id }, mediaIdx: 0, edYear: null, edIntern: null, achTip: null });
+  }
+  // ---------- Education data (mirrors the education entries in the JSON) ----------
+  // Every field except id, degree, start and end is optional: missing parts simply don't render.
+  eduData() {
+    if (this._ed) return this._ed;
+    const yearsPh = () => [1, 2, 3, 4, 5].map(() => ({ line: '[One line about this year]', subjects: [] }));
+    this._ed = [
+      {
+        id: 'telecom', degree: 'Telecommunications Engineering', type: 'Bachelor’s degree',
+        institution: 'Universitat Autònoma de Barcelona', start: '2021-09', end: '2026-07',
+        grade: null, credits: null, pairId: 'computer',
+        tagline: '[One line about this degree — e.g. what drew you to signals, radio and space]',
+        media: [{ type: 'image', src: null, alt: 'Campus, lab or graduation photo', caption: '' }],
+        overview: ['[Your take on your path through the degree.] I studied it as a dual degree at UAB, together with Computer Engineering.'],
+        years: yearsPh(),
+        thesisProjectId: 'rotatory-antenna-system',
+        internshipIds: ['cvc', 'ieec'],
+        skills: ['Signal processing', 'Transmission-line theory', 'Electronics', 'MATLAB', 'PCB fabrication & soldering'],
+        links: []
+      },
+      {
+        id: 'computer', degree: 'Computer Engineering', type: 'Bachelor’s degree',
+        institution: 'Universitat Autònoma de Barcelona', start: '2021-09', end: '2026-07',
+        grade: null, credits: null, pairId: 'telecom',
+        tagline: '[One line about this degree — e.g. from algorithms to the systems that run them]',
+        media: [{ type: 'image', src: null, alt: 'Campus, lab or graduation photo', caption: '' }],
+        overview: ['[Your take on your path through the degree.] I studied it as a dual degree at UAB, together with Telecommunications Engineering.'],
+        years: yearsPh(),
+        thesisProjectId: 'usrp-x440-tool',
+        internshipIds: ['cvc', 'ieec'],
+        skills: ['C / C++', 'Python', 'GNU/Linux', 'Git & GitHub', 'Web development', 'Ethical hacking'],
+        links: []
+      }
+    ];
+    return this._ed;
   }
   goProject(id) {
     this.popOrigin = null; // closing after switching just fades out
@@ -1607,6 +1905,7 @@ class Component extends DCLogic {
       },
       {
         "id": "template-1",
+        "educationIds": ["computer"],
         "title": "Project 1",
         "summary": "[One or two sentences about this project]",
         "experienceId": null,
@@ -1620,6 +1919,7 @@ class Component extends DCLogic {
       },
       {
         "id": "template-2",
+        "educationIds": ["telecom"],
         "title": "Project 2",
         "summary": "[One or two sentences about this project]",
         "experienceId": null,
@@ -1633,6 +1933,7 @@ class Component extends DCLogic {
       },
       {
         "id": "template-3",
+        "educationIds": ["telecom", "computer"],
         "title": "Project 3",
         "summary": "[One or two sentences about this project]",
         "experienceId": null,
@@ -1788,8 +2089,8 @@ class Component extends DCLogic {
     };
     // Studies lanes (shown above the work lane). SAMPLE MONTHS: adjust to the real start/end.
     const studyData = [
-      { left: 'Engineering Student', right: 'Telecommunications Engineering · UAB', start: '2021-09', end: '2026-07' },
-      { left: 'Engineering Student', right: 'Computer Engineering · UAB', start: '2021-09', end: '2026-07' }
+      { id: 'telecom', left: 'Engineering Student', right: 'Telecommunications Engineering · UAB', start: '2021-09', end: '2026-07' },
+      { id: 'computer', left: 'Engineering Student', right: 'Computer Engineering · UAB', start: '2021-09', end: '2026-07' }
     ];
     const accent = this.props.accent ?? '#1E4D3A';
     const vpW = this.state.vpW || 1440;
@@ -1921,7 +2222,7 @@ class Component extends DCLogic {
         aria: (d.venture ? 'Open project: BitSpace' : 'Open studies: ' + d.right),
         open: d.venture
           ? (e) => this.openProject('bitspace', e)
-          : (e) => this.openEdu(d.right.split(' · ')[0], 'Universitat Autònoma de Barcelona', e),
+          : (e) => this.openEdu(d.id, e),
         boxRef: this.reg(key, 'box'), tRef: this.reg(key, 't'), lRef: this.reg(key, 'l')
       };
     });
@@ -2069,7 +2370,6 @@ class Component extends DCLogic {
         pp.isSparse = !pp.hasMedia && !pp.hasOverview && !pp.hasHighlights && !pp.hasOutcomes;
       }
     }
-    const pe = pop && pop.type === 'education' ? { isEdu: true, title: pop.title, sub: pop.sub } : { isEdu: false };
 
     // ---------- Achievements (mirrors achievements.json) ----------
     const ACH = {
@@ -2214,10 +2514,13 @@ class Component extends DCLogic {
     SKILLS_EXTRA.skills.forEach((s) => addSkill(s.name, s.featured));
     PROJECTS.forEach((p) => (p.skills || []).forEach((s) => addSkill(s, false, { id: p.id, title: p.title, org: (J.find((j) => j.key === p.experienceId) || {}).org })));
     XP_SKILLS.forEach((s) => addSkill(s));
+    this.eduData().forEach((ed) => (ed.skills || []).forEach((s) => addSkill(s, false, { id: 'edu-' + ed.id, eduId: ed.id, title: ed.degree, org: 'UAB' })));
     const skillBase = Array.from(skillMap.values())
       .sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }))
       .map((s, k) => {
         const n = s.uses.length;
+        const nP = s.uses.filter((u) => !u.eduId).length, nD = n - nP;
+        const usedIn = [nP ? nP + (nP === 1 ? ' project' : ' projects') : '', nD ? nD + (nD === 1 ? ' degree' : ' degrees') : ''].filter(Boolean).join(' · ');
         const note = noteOf[keyOf(s.name)] || '';
         return {
           id: 'skill-' + k, name: s.name, featured: s.featured,
@@ -2226,12 +2529,12 @@ class Component extends DCLogic {
           border: s.featured ? accent : '#DEE2DA',
           tip: {
             type: s.featured ? 'Core skill' : 'Skill', name: s.name, years: '',
-            meta: n ? 'Used in ' + n + (n === 1 ? ' project' : ' projects') : (note ? '' : 'Not linked to a project yet'),
+            meta: n ? 'Used in ' + usedIn : (note ? '' : 'Not linked to a project yet'),
             description: note, editions: [], hasEditions: false, won: false, result: '',
             img: '', hasImg: false, focus: 'center', url: '', hasUrl: false,
             uses: s.uses.map((u) => ({
               title: u.title, ctx: u.org ? u.org.split(' · ')[0] : 'Personal',
-              open: (e) => { clearTimeout(this.tipT); this.setState({ achTip: null }); this.openProject(u.id, e); }
+              open: (e) => { clearTimeout(this.tipT); this.setState({ achTip: null }); if (u.eduId) this.openEdu(u.eduId, e); else this.openProject(u.id, e); }
             })),
             hasUses: n > 0
           }
@@ -2254,6 +2557,175 @@ class Component extends DCLogic {
         resume: () => { st.paused = false; if (st.el) st.pos = st.el.scrollLeft; }
       };
     });
+
+    // ---------- Education pop-up view model ----------
+    const EDU = this.eduData();
+    const skillByKey = new Map(skillBase.map((s) => [keyOf(s.name), s]));
+    let pe = { isEdu: false, m: {}, facts: [], thumbs: [], overview: [], years: [], internships: [], projects: [], sidequests: [], skillGroups: [], thesis: {} };
+    if (pop && pop.type === 'education') {
+      const ed = EDU.find((x) => x.id === pop.id) || EDU[0];
+      const sI = toIdx(ed.start), eI = ed.end ? toIdx(ed.end) : nowIdx;
+      const facts = [
+        { label: 'Dates', value: fmt(sI) + ' – ' + (ed.end ? fmt(eI) : 'Present') },
+        { label: 'Duration', value: durTxt(Math.max(1, eI - sI)) }
+      ];
+      if (has(ed.institution)) facts.push({ label: 'Institution', value: ed.institution });
+      if (has(ed.grade)) facts.push({ label: 'Final grade', value: ed.grade });
+      if (has(ed.credits)) facts.push({ label: 'Credits', value: ed.credits });
+      const pair = EDU.find((x) => x.id === ed.pairId);
+      const datesOf = (p) => (p.start ? fmt(toIdx(p.start)) + (p.end ? ' – ' + fmt(toIdx(p.end)) : (p.ongoing ? ' – Present' : '')) : '');
+
+      // Media (same rules as projects, simplified)
+      const media = (ed.media || []).filter((x) => x && (x.type === 'image' || x.type === 'video' || x.type === 'youtube'));
+      const mi = Math.min(this.state.mediaIdx || 0, Math.max(0, media.length - 1));
+      const cur = media[mi] || {};
+      const m = {
+        isImage: cur.type === 'image' && isUrl(cur.src), isVideo: cur.type === 'video' && isUrl(cur.src),
+        isPlaceholder: !isUrl(cur.src) || cur.type === 'youtube',
+        isVideoPh: (cur.type === 'video' && !isUrl(cur.src)) || cur.type === 'youtube',
+        src: cur.src || '', poster: cur.poster || '', alt: cur.alt || '',
+        phLabel: (cur.type === 'youtube' ? 'YouTube · ' : '') + '[' + (cur.alt || 'Image') + ']',
+        caption: cur.caption || '', hasCaption: has(cur.caption), focus: cur.focus || 'center', fit: cur.fit || 'cover'
+      };
+      const thumbs = media.map((it, k) => ({
+        label: (it.type === 'image' ? 'Image ' : 'Video ') + (k + 1) + (it.alt ? ': ' + it.alt : ''), sel: k === mi,
+        border: k === mi ? accent : 'transparent', bg: k === mi ? '#D6E2D9' : '#E6EEE8',
+        thumb: it.type === 'video' ? (it.poster || '') : (it.src || ''),
+        hasImg: it.type === 'youtube' ? false : isUrl(it.type === 'video' ? it.poster : it.src),
+        isVideo: it.type !== 'image', pick: () => this.setState({ mediaIdx: k })
+      }));
+
+      // Thesis
+      const th = PROJECTS.find((p) => p.id === ed.thesisProjectId);
+      const thesis = th ? { title: th.title, dates: datesOf(th), go: () => this.goProject(th.id) } : {};
+
+      // Year by year: academic years Sep–Aug, with what else was happening (work, projects, contests)
+      const y0 = Math.floor(sI / 12);
+      const nYears = Math.max(1, Math.ceil((eI - sI) / 12));
+      const years = Array.from({ length: nYears }, (_, k) => {
+        const Y = y0 + k;
+        const ws = Y * 12 + 8, we = (Y + 1) * 12 + 7;
+        const src = (ed.years || [])[k] || {};
+        const also = [];
+        J.forEach((j) => { if (j.s <= we && j.e >= ws) also.push({ kind: 'work', label: j.role, sub: j.org.split(' · ')[0] }); });
+        PROJECTS.forEach((p) => {
+          if (!p.start || p.lane === 'venture') return;
+          const ps = toIdx(p.start), pe2 = p.end ? toIdx(p.end) : (p.ongoing ? nowIdx : ps);
+          if (ps <= we && pe2 >= ws) also.push({ kind: 'project', label: p.title, sub: p.id === ed.thesisProjectId ? 'Thesis' : 'Project', go: () => this.goProject(p.id) });
+        });
+        ACH.contests.forEach((c) => (c.editions || []).forEach((yr) => {
+          if (+yr - 1 === Y) also.push({ kind: 'contest', label: c.name, sub: (c.results && c.results[yr]) ? c.results[yr] : (c.type || 'Contest'), won: !!(c.results && c.results[yr]) });
+        }));
+        ACH.awards.forEach((a) => { if (+String(a.date || '').slice(0, 4) - 1 === Y) also.push({ kind: 'contest', label: a.event, sub: a.result || 'Award', won: true }); });
+        const open = this.state.edYear === k;
+        return {
+          open, openFlag: open ? 'y' : 'n', toggle: () => this.setState({ edYear: open ? null : k }),
+          peekLabel: 'Also that year', peekHidden: open ? 'false' : 'true',
+          noAlso: also.length === 0,
+          title: 'Year ' + (k + 1), label: String(Y).slice(2) + '–' + String(Y + 1).slice(2),
+          line: src.line || '', hasLine: has(src.line),
+          subjects: (src.subjects || []).map((s) => ({ s })), hasSubjects: has(src.subjects),
+          also: also.map((a) => ({
+            ...a, isLink: !!a.go, isText: !a.go,
+            dot: a.kind === 'work' ? accent : a.kind === 'project' ? '#2F8F5B' : (a.won ? '#D9AE3A' : '#A9B3AA')
+          })),
+          hasAlso: also.length > 0
+        };
+      });
+
+      // Internships (same for both degrees)
+      const internships = (ed.internshipIds || []).map((id) => J.find((j) => j.key === id)).filter(Boolean).map((j) => {
+        const open = this.state.edIntern === j.key;
+        const desc = XP_DESC[j.key] || '';
+        const projects = projectsOf(j.key).map((p, k) => {
+          const firstImg = (p.media || []).find((x) => x && x.type === 'image' && x.src);
+          const img = p.cover || (firstImg ? firstImg.src : '');
+          return { title: p.title, year: p.start ? p.start.slice(0, 4) : '', hasYear: !!p.start, img, hasImg: isUrl(img), phBg: k % 2 ? '#D6E2D9' : '#E6EEE8', go: () => this.goProject(p.id) };
+        });
+        return {
+          role: j.role, org: j.org, dates: fmt(j.s) + ' – ' + (j.ongoing ? 'Present' : fmt(j.e)), short: j.org.split(' · ')[0].slice(0, 4),
+          open, openFlag: open ? 'y' : 'n', toggle: () => this.setState({ edIntern: open ? null : j.key }),
+          desc, hasDesc: has(desc), projects, hasProjects: projects.length > 0
+        };
+      });
+
+      // Projects done for this degree (thesis excluded: it has its own bar)
+      const edProjects = PROJECTS.filter((p) => (p.educationIds || []).includes(ed.id) && p.id !== ed.thesisProjectId);
+      const projects = edProjects.map((p, k) => {
+        const firstImg = (p.media || []).find((x) => x && x.type === 'image' && x.src);
+        const img = p.cover || (firstImg ? firstImg.src : '');
+        return {
+          title: p.title, year: p.start ? p.start.slice(0, 4) : '', hasYear: !!p.start,
+          skills: (p.skills || []).filter((s) => !/^\s*\[.*\]\s*$/.test(s)).slice(0, 2).map((s) => ({ s })),
+          img, hasImg: isUrl(img), noImg: !isUrl(img),
+          phBg: k % 2 ? '#D6E2D9' : '#E6EEE8',
+          go: () => this.goProject(p.id)
+        };
+      });
+
+      // Sidequests: contests, awards and programmes during the degree (reuse the achievements chips + pop-over)
+      const yS = +ed.start.slice(0, 4), yE = +(ed.end || String(Math.floor(nowIdx / 12))).slice(0, 4);
+      const inDegree = (y) => y >= yS && y <= yE;
+      const sqStyle = (won) => ({
+        sqBorder: won ? '#D9AE3A' : '#DEE2DA', sqBg: won ? '#FBF3DC' : '#FFFFFF', sqYears: won ? '#7A5C0E' : '#4A564E'
+      });
+      const sidequests = [];
+      ACH.awards.forEach((a) => {
+        const y = +String(a.date || '').slice(0, 4);
+        if (!inDegree(y)) return;
+        sidequests.push(tipHandlers({
+          id: 'sq-' + a.id, name: a.event, years: yy(y), hasYears: true, won: true, key: String(y), ...sqStyle(true),
+          tip: { type: 'Award', name: a.event, years: yy(y), meta: '', description: a.description || '', editions: [], hasEditions: false, won: true, result: (a.result || 'Winner') + ' ' + yy(y), img: a.image || '', hasImg: has(a.image), focus: a.focus || 'center', url: a.url || '', hasUrl: has(a.url) }
+        }));
+      });
+      contestItems.forEach((c) => {
+        const src = ACH.contests.find((x) => x.id === c.id) || {};
+        if (!(src.editions || []).some((y) => inDegree(+y))) return;
+        sidequests.push({ ...c, ...sqStyle(c.won) });
+      });
+      programItems.forEach((p) => {
+        const src = ACH.programs.find((x) => x.id === p.id) || {};
+        if (!src.start || toIdx(src.start) >= eI || toIdx(src.end || src.start) < sI) return;
+        sidequests.push({ ...p, ...sqStyle(false) });
+      });
+      sidequests.sort((a, b) => String(b.key || '').localeCompare(String(a.key || '')));
+
+      // Sidebar: skills gained, grouped by where they came from (each skill shown once)
+      const seen = new Set();
+      const chipOf = (raw, g) => {
+        if (!has(raw) || /^\s*\[.*\]\s*$/.test(raw)) return null;
+        const name = canon[keyOf(raw)] || String(raw).trim();
+        const k = keyOf(name);
+        if (seen.has(k)) return null;
+        seen.add(k);
+        const s = skillByKey.get(k);
+        return tipHandlers({ id: 'eds-' + g + '-' + k, name, tip: s ? s.tip : { type: 'Skill', name, years: '', meta: '', description: '', editions: [], hasEditions: false, won: false, result: '', img: '', hasImg: false, url: '', hasUrl: false } });
+      };
+      const internProjects = (ed.internshipIds || []).flatMap((id) => projectsOf(id));
+      const groupsSrc = [
+        ['From the degree', ed.skills || []],
+        ['From my thesis', th ? th.skills || [] : []],
+        ['From projects', edProjects.flatMap((p) => p.skills || [])],
+        ['From internships', internProjects.flatMap((p) => p.skills || [])]
+      ];
+      const skillGroups = groupsSrc.map(([label, list], g) => ({ label, chips: list.map((s) => chipOf(s, g)).filter(Boolean) })).filter((g) => g.chips.length);
+
+      pe = {
+        isEdu: true,
+        title: ed.degree, type: ed.type || 'Bachelor’s degree',
+        tagline: ed.tagline || '', hasTagline: has(ed.tagline),
+        hasPair: !!pair, pairName: pair ? pair.degree : '', goPair: () => pair && this.goEdu(pair.id),
+        facts, factCols: 'repeat(' + facts.length + ', minmax(0, 1fr))',
+        hasThesis: !!th, thesis,
+        hasMedia: media.length > 0, m, thumbs, hasThumbs: media.length > 1, counter: (mi + 1) + ' / ' + media.length,
+        overview: (ed.overview || []).filter(has).map((t) => ({ t })), hasOverview: has((ed.overview || []).filter(has)),
+        years, hasYears: years.length > 0,
+        internships, hasInternships: internships.length > 0,
+        projects, hasProjects: projects.length > 0,
+        sidequests, hasSidequests: sidequests.length > 0,
+        skillGroups, hasSkills: skillGroups.length > 0
+      };
+    }
 
     // ---------- Projects section: pinned cards + carousel ----------
     const PH = [
@@ -2336,6 +2808,7 @@ class Component extends DCLogic {
       popRef: (el) => { this.popEl = el; },
       popBgRef: (el) => { this.popBg = el; },
       popScrollRef: (el) => { this.popScroll = el; },
+      edYearsRef: (el) => { this.edYearsEl = el; },
       closePop: () => this.closePop(),
       dragCursor: this.state.dragging ? 'grabbing' : 'grab',
       dragStart: (e) => {

@@ -1,20 +1,20 @@
 <script setup>
-import { education } from '../../assets/JSONs/projects_education.json'
+import { education } from '../../composables/useEducation.js'
 import IconAntenna from '../ui/icons/IconAntenna.vue'
 import IconMonitor from '../ui/icons/IconMonitor.vue'
 import IconPen from '../ui/icons/IconPen.vue'
 
 const degreeIcons = {
-  'telecom-eng': IconAntenna,
-  'computer-eng': IconMonitor,
+  telecom: IconAntenna,
+  computer: IconMonitor,
 }
 
 const year = (date) => (date ? date.slice(0, 4) : 'Present')
 
 const degrees = education.map((entry) => ({
   id: entry.id,
-  title: entry.degree,
-  meta: `${entry.institution.name} · ${year(entry.start)} – ${year(entry.end)}`,
+  title: entry.fullName,
+  meta: `${entry.institution} · ${year(entry.start)} – ${year(entry.end)}`,
   icon: degreeIcons[entry.id] ?? IconMonitor,
 }))
 

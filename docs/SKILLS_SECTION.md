@@ -15,7 +15,7 @@ Rules:
 - Canonical name: if a raw skill (case-insensitive, trimmed) equals a `name` or any `alias` in skills.json → use that `name`. Otherwise keep the raw text.
 - Skip placeholders matching `^\[.*\]$` (e.g. `[Skill]`) and anything in `hidden` (case-insensitive).
 - Dedupe case-insensitively. `featured` is true if any source marks it.
-- For each skill, collect **uses**: the projects (and later experiences) that list it — `{ projectId, title, org short name | "Personal" }`, no duplicates.
+- For each skill, collect **uses**: the projects that list it — `{ key: 'project:<id>', projectId, title, org short name | "Personal" }` — and the degrees in `education.json` that list it — `{ key: 'education:<id>', educationId, title, 'UAB' }`. No duplicates (by `key`).
 - Sort A→Z (`localeCompare(…, 'en', { sensitivity: 'base' })`).
 
 Put this in `useSkills()` and validate in dev (warn about aliases pointing at nothing, etc.).
@@ -49,9 +49,9 @@ Reuse the Achievements pop-over component (`EventPopover`, teleported, anchored 
 Content:
 1. Type pill: `Core skill` (featured) or `Skill`.
 2. Name (Bricolage 20).
-3. Meta (mono 12 muted): `Used in N project(s)`; if no uses and no note → `Not linked to a project yet`; if no uses but a note → nothing.
+3. Meta (mono 12 muted): `Used in N project(s) · M degree(s)` (a zero part is left out); if no uses and no note → `Not linked to a project yet`; if no uses but a note → nothing.
 4. Note (14/1.5 ink-2), when present.
-5. **Uses list** (when N > 0): a 1px line above, then one button per project — full-width row, min-height 44, radius 8, title 14/600 left, org (mono 11 muted) + “→” right, hover/focus background `--color-tint`. Click → close the pop-over and open that project's pop-up (FLIP from the clicked row). When the project closes, focus returns to the chip.
+5. **Uses list** (when N > 0): a 1px line above, then one button per project — full-width row, min-height 44, radius 8, title 14/600 left, org (mono 11 muted) + “→” right, hover/focus background `--color-tint`. Click → close the pop-over and open that project's (or degree's) pop-up (FLIP from the clicked row); inside an open pop-up it switches the content in place. When the project closes, focus returns to the chip.
 
 Scrolling a row by hand moves the pop-over with its chip. On the keyboard, Tab from an open chip goes through its project rows, then on to the next chip.
 

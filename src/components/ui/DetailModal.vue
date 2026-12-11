@@ -3,20 +3,25 @@
 // See docs/PROJECT_POPUP.md §3, §5–§7.
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useDetailModal } from '../../composables/useDetailModal.js'
+import { useEventPopover } from '../../composables/useEventPopover.js'
+import { educationById } from '../../composables/useEducation.js'
 import { experienceById, projectById, projectsOfExperience } from '../../composables/useProjects.js'
+import EducationDetail from '../education/EducationDetail.vue'
 import ProjectDetail from '../project/ProjectDetail.vue'
-import DetailHeader from './DetailHeader.vue'
-import IconConstruction from './icons/IconConstruction.vue'
 
 const EASE_OPEN = 'cubic-bezier(.2,.7,.2,1)'
 const EASE_CLOSE = 'cubic-bezier(.4,0,.2,1)'
 
-const { detail, closing, getOrigin, close, finishClose, switchTo, startHistorySync, stopHistorySync } = useDetailModal()
+const { detail, closing, getOrigin, close, finishClose, switchTo, switchToEducation, startHistorySync, stopHistorySync } =
+  useDetailModal()
+
+const popover = useEventPopover() // the chip pop-over, teleported to <body> above this one
 
 const card = ref(null)
 const backdrop = ref(null)
 
 const project = computed(() => (detail.value?.kind === 'Project' ? projectById(detail.value.id) : null))
+const education = computed(() => (detail.value?.kind === 'Education' ? educationById(detail.value.id) : null))
 const experience = computed(() => (project.value?.experienceId ? experienceById(project.value.experienceId) : null))
 const siblings = computed(() => (experience.value ? projectsOfExperience(experience.value.id) : []))
 
@@ -115,12 +120,14 @@ async function animateClose() {
 // ---- Keyboard & focus ----
 
 function onKeydown(event) {
-  if (event.key === 'Escape') close()
+  // An open chip pop-over takes the first Esc (it listens too)
+  if (event.key === 'Escape' && !popover.open.value) close()
 }
 
 // Keep Tab inside the dialog
 function onCardKeydown(event) {
-  if (event.key !== 'Tab') return
+  // A chip with its pop-over open has already moved focus into the pop-over
+  if (event.key !== 'Tab' || event.defaultPrevented) return
   const focusable = [...card.value.querySelectorAll('button, a[href], video[controls], iframe, [tabindex]:not([tabindex="-1"])')]
   if (!focusable.length) return
   const first = focusable[0]
@@ -136,6 +143,7 @@ function onCardKeydown(event) {
 
 // Safety net for what the Tab handler can't see, e.g. tabbing out of a cross-origin iframe
 function onFocusIn(event) {
+  if (popover.element.value?.contains(event.target)) return // the chip pop-over's own links
   if (card.value && !card.value.contains(event.target)) card.value.focus()
 }
 
@@ -159,16 +167,18 @@ watch(
 
 watch(closing, async (isClosing) => {
   if (!isClosing) return
+  popover.close()
   await animateClose()
   setOpen(false)
   finishClose()
 })
 
-// Switching project: same card, new content
+// Switching content (project ↔ project ↔ degree): same card, new content
 watch(
-  () => detail.value?.id,
-  async (id, previous) => {
-    if (!id || !previous) return
+  () => (detail.value ? `${detail.value.kind}:${detail.value.id}` : null),
+  async (key, previous) => {
+    if (!key || !previous) return
+    popover.close()
     await nextTick()
     const body = card.value?.querySelector('[data-modal-scroll]')
     if (body) body.scrollTop = 0
@@ -214,16 +224,14 @@ onBeforeUnmount(() => {
           @close="close"
           @switch="switchTo"
         />
-        <template v-else>
-          <DetailHeader :kind="detail.kind" :title="detail.title" :tagline="detail.subtitle" @close="close" />
-          <div class="modal__body" data-modal-scroll>
-            <div class="modal__placeholder" data-stagger>
-              <span class="modal__placeholder-icon" aria-hidden="true"><IconConstruction :size="26" /></span>
-              <p class="modal__placeholder-title">Under construction</p>
-              <p class="modal__placeholder-text">The full story — images, details and results — is coming soon.</p>
-            </div>
-          </div>
-        </template>
+        <EducationDetail
+          v-else-if="education"
+          :key="education.id"
+          :education="education"
+          @close="close"
+          @switch-education="switchToEducation"
+          @open-project="switchTo"
+        />
       </div>
     </div>
   </Teleport>
@@ -265,52 +273,6 @@ onBeforeUnmount(() => {
   outline: none;
 }
 
-.modal__body {
-  flex: 1 1 auto;
-  min-height: 0;
-  display: flex;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 36px 48px 48px;
-}
-
-.modal__placeholder {
-  flex: 1;
-  min-height: 240px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  padding: 32px;
-  text-align: center;
-  border: 1.5px dashed var(--color-line-dashed);
-  border-radius: var(--radius-card);
-}
-
-.modal__placeholder-icon {
-  width: 56px;
-  height: 56px;
-  border-radius: var(--radius-sm);
-  background: var(--color-tint);
-  color: var(--color-accent);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.modal__placeholder-title {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 28px;
-}
-
-.modal__placeholder-text {
-  max-width: 420px;
-  font-size: var(--fs-small);
-  color: var(--color-muted);
-}
-
 /* Mobile: full-screen sheet */
 @media (max-width: 700px) {
   .modal__card {
@@ -318,10 +280,6 @@ onBeforeUnmount(() => {
     height: 100%;
     border-radius: 0;
     box-shadow: none;
-  }
-
-  .modal__body {
-    padding: 20px 16px 32px;
   }
 }
 </style>

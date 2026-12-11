@@ -33,6 +33,7 @@ The visual language of jan-moran.com. Tokens live in `src/styles/tokens.css`; th
 | `--color-gold-bg` | `#F6E7B8` | Result and winning-year pills |
 | `--color-gold-text` | `#5C4409` | Text on `--color-gold-bg` |
 | `--color-gold-tint` | `rgba(217,174,58,.16)` | Won chip on green |
+| `--color-gold-wash` | `#FBF3DC` | Won chip on cream (education Sidequests) |
 | `--color-on-accent-border` | `rgba(246,245,240,.4)` | Chip outline on green |
 | `--color-on-accent-rule` | `rgba(246,245,240,.25)` | Hairline on green |
 | `--color-veil` | `rgba(246,245,240,.74)` | Over an award card's blurred photo |
@@ -93,6 +94,7 @@ pill `999px` · xl `28px` (hero photo, modal) · card `22px` · md `20px` · til
 - Default transition `.2–.25s ease`; box geometry `.3s ease`; entrances use `cubic-bezier(.2,.7,.2,1)`.
 - Press feedback: `transform: scale(.96)` on `:active`.
 - Hover styles also apply on `:focus-visible`.
+- `--shadow-lift` `0 8px 20px rgba(30,77,58,.12)`: education pop-up bars and cards on hover / focus, with an accent border and `translate: 0 -2px`.
 - `prefers-reduced-motion: reduce` → no transitions/animations; end states only.
 
 ---
@@ -216,9 +218,18 @@ Full spec, data schema and behaviour in `docs/PROJECT_POPUP.md`. Opens from a pr
 - **Mobile (≤700px):** full-screen sheet that slides up (`.34s`) and down (`.26s`), title 34px, one column, sidebar below and not sticky, facts 2×2, media 4:3.
 - **Access:** `role="dialog"`, `aria-modal`, `aria-labelledby`; focus moves in on open and back to the trigger (or the timeline) on close; Tab trapped; Esc and browser Back close; page scroll locked; `#project/<id>` links open it directly.
 
-### Education pop-up ⬜
+### Education pop-up ✅
 
-Placeholder in the same shell: kind pill, title, subtitle, dashed "Under construction" panel.
+Full spec, data and behaviour in `docs/EDUCATION_POPUP.md`. Same shell as the project pop-up; opens from a studies bar on the timeline, from a skill pop-over, and from `#education/<id>` links.
+
+- **Header (fixed):** pills Education (outline) · type chip · "Dual degree" chip; title, tagline; "Studied together with … →" link (44px tall, switches in place); facts Dates · Duration · Institution, + Final grade / Credits when set (shared `DetailFacts`).
+- **Body:** `minmax(0,1fr) 300px`. Main: thesis bar (graduation tile, "Bachelor's thesis", title, dates hidden ≤700px, "View →"), media (empty image = green `[alt]` tile), Overview, Year by year, Internships, Projects, Sidequests. Sidebar (sticky; below the main column on mobile): "Skills gained".
+- **Year by year:** horizontal scroller, 300px cards, right-edge fade, starts on the newest year. Hover / focus lifts the card and reveals the "Also that year ↓" peek without moving anything below (padding and margin swap, outer height constant). One card open at a time: jobs (accent dot), projects (green dot, open in place), contests (gold dot if won, grey otherwise). Empty: "Just the degree this year."
+- **Internships:** accordion rows (40px short-name tile, role, organisation, dates, ↓). Open: description + compact project cards (48px thumb) that open in place.
+- **Projects:** projects tagged with the degree in `educationIds`, thesis excluded; cards with a 64px thumb, year and the first two skills. Hidden when none are tagged.
+- **Sidequests:** awards, contests and programmes during the degree as chips (won: gold border, `--color-gold-wash`, trophy); same pop-over as Achievements.
+- **Skills gained:** groups From the degree / my thesis / projects / internships, each skill once; tint chips that open the skill pop-over.
+- **Chip pop-over inside the pop-up:** z-index 110 (above the modal's 100); Esc closes only the pop-over first; scrolling the pop-up body or the year scroller closes it; switching content closes it.
 
 ### Drafts (🟡 — will be redesigned)
 

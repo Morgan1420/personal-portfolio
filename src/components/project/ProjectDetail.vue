@@ -3,6 +3,7 @@
 import { computed } from 'vue'
 import { currentMonthIndex, formatDuration, formatMonth, toMonthIndex } from '../../utils/dates.js'
 import { isValidMedia } from '../../utils/media.js'
+import DetailFacts from '../ui/DetailFacts.vue'
 import DetailHeader from '../ui/DetailHeader.vue'
 import IconPen from '../ui/icons/IconPen.vue'
 import ProjectMedia from './ProjectMedia.vue'
@@ -69,12 +70,7 @@ const hasSidebar = computed(() => skills.value.length > 0 || links.value.length 
     :tagline="project.tagline || project.summary || ''"
     @close="$emit('close')"
   >
-    <dl v-if="facts.length" class="facts" :style="{ '--fact-columns': facts.length }" data-stagger>
-      <div v-for="fact in facts" :key="fact.label" class="fact">
-        <dt class="fact__label">{{ fact.label }}</dt>
-        <dd class="fact__value">{{ fact.value }}</dd>
-      </div>
-    </dl>
+    <DetailFacts :facts="facts" />
   </DetailHeader>
 
   <div class="scroll" data-modal-scroll>
@@ -174,38 +170,6 @@ const hasSidebar = computed(() => skills.value.length > 0 || links.value.length 
 </template>
 
 <style scoped>
-/* Facts strip: 1px lines come from the gap over a line-coloured background */
-.facts {
-  margin: 4px 0 0;
-  display: grid;
-  grid-template-columns: repeat(var(--fact-columns), minmax(0, 1fr));
-  gap: 1px;
-  background: var(--color-line);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-}
-
-.fact {
-  min-width: 0;
-  padding: 12px 18px;
-  background: var(--color-surface);
-}
-
-.fact__label {
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-muted);
-}
-
-.fact__value {
-  margin: 4px 0 0;
-  font-weight: 600;
-  font-size: var(--fs-small);
-}
-
 .scroll {
   flex: 1 1 auto;
   min-height: 0;
@@ -546,19 +510,6 @@ const hasSidebar = computed(() => skills.value.length > 0 || links.value.length 
 }
 
 @media (max-width: 700px) {
-  .facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  /* An odd last fact takes the whole row, so no grey hole is left in the grid */
-  .fact:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-  }
-
-  .fact {
-    padding: 10px 14px;
-  }
-
   .body,
   .body--with-sidebar {
     grid-template-columns: minmax(0, 1fr);

@@ -29,6 +29,7 @@
   --color-gold-bg: #F6E7B8;       /* result and winning-year pills */
   --color-gold-text: #5C4409;     /* text on --color-gold-bg */
   --color-gold-tint: rgba(217, 174, 58, 0.16); /* won chip on green */
+  --color-gold-wash: #FBF3DC;     /* won chip on cream (education Sidequests) */
 
   /* Colour — on the green band */
   --color-on-accent-border: rgba(246, 245, 240, 0.4);  /* chip outline */
@@ -67,6 +68,7 @@
   --shadow-popover: 0 18px 44px rgba(0, 0, 0, 0.30); /* chip pop-over */
   --shadow-focus-ring: 0 0 0 3px rgba(30, 77, 58, 0.16); /* focused input */
   --shadow-chip-hover: 0 8px 18px rgba(20, 32, 25, 0.12); /* skill chip */
+  --shadow-lift: 0 8px 20px rgba(30, 77, 58, 0.12); /* education pop-up bars and cards on hover */
 
   /* Typography */
   --font-display: 'Bricolage Grotesque', system-ui, sans-serif;

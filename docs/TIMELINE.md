@@ -7,7 +7,7 @@ Technical spec for the horizontal, scrollable experience timeline. The working p
 From `src/assets/JSONs/`:
 
 - `experience.json` → work boxes (main lane). Fields used: `id`, `role`, `organization.name/short`, `start`, `end`, `description`, `projectIds`.
-- `projects_education.json` → `education[]` → studies lanes (`laneLabel.left` / `laneLabel.right`, `start`, `end`).
+- `education.json` → `education[]` → studies lanes (`laneLabel.left` / `laneLabel.right`, `start`, `end`); each bar opens its own education pop-up.
 - `projects/<id>.json` (via `useProjects.js`) →
   - `lane: "venture"` → BitSpace lane (`laneLabel`, `end: null` = ongoing).
   - `lane: "projects"` → shown above their work box (`experienceId`) on hover.

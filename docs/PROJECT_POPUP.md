@@ -22,7 +22,7 @@ const files = import.meta.glob('@/assets/JSONs/projects/[!_]*.json', { eager: tr
 export const projects = Object.values(files)
 ```
 
-This **replaces the `projects` array in `projects_education.json`** — move education to its own `education.json` (or keep `projects_education.json` with only `education`) and update the timeline to read projects from the new loader. Validate on load in dev: warn (console) about a missing `id`/`title`, duplicate ids, unknown `experienceId`, bad dates.
+Education lives in its own `education.json` (see `docs/EDUCATION_POPUP.md`); `projects_education.json` no longer exists. Validate on load in dev: warn (console) about a missing `id`/`title`, duplicate ids, unknown `experienceId`, bad dates.
 
 ### Schema (only `id` and `title` are required)
 
@@ -33,6 +33,7 @@ This **replaces the `projects` array in `projects_education.json`** — move edu
 | `tagline` | string | one sentence under the title; falls back to `summary` |
 | `summary` | string | short; used where space is tight |
 | `experienceId` | string \| null | id in `experience.json`; null = independent |
+| `educationIds` | string[] | optional; degrees in `education.json` the project belongs to (`["telecom"]`, `["telecom","computer"]`). Lists it in that degree's pop-up (Projects grid, Skills gained) |
 | `lane` | `"projects"` \| `"venture"` \| `"portfolio"` | `projects`: shown above its work box on hover. `venture`: own lane (BitSpace). `portfolio`: Projects section only |
 | `pinned` | `1` \| `2` \| `3` | pinned card in the Projects section, in that order; absent = carousel (`docs/PROJECTS_SECTION.md`) |
 | `cover` | string | card image; falls back to the first image in `media` |

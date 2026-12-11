@@ -9,3 +9,5 @@ Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://
 # NOTES
 Possibles millores
 - Abour me: Idiomes, fer que quedi clar el nivell i tal
+- Fotos: fer grans i poder moure amb fletxes
+- Pop up experiència

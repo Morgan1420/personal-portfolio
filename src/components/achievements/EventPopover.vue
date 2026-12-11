@@ -6,11 +6,14 @@ import { useDetailModal } from '../../composables/useDetailModal.js'
 import { useEventPopover } from '../../composables/useEventPopover.js'
 
 const { open, element, popoverHandlers, close } = useEventPopover()
-const { openProject } = useDetailModal()
+const { openProject, openEducation } = useDetailModal()
 
+// Inside an open pop-up this switches its content in place (useDetailModal).
 function openUse(use, event) {
-  // The row is about to disappear, so focus comes back to the chip when the project closes
-  openProject(use.projectId, { trigger: event.currentTarget, fallback: open.value.chip })
+  // The row is about to disappear, so focus comes back to the chip when the pop-up closes
+  const focus = { trigger: event.currentTarget, fallback: open.value.chip }
+  if (use.educationId) openEducation(use.educationId, focus)
+  else openProject(use.projectId, focus)
   close()
 }
 
@@ -58,7 +61,7 @@ watch(
       </ul>
 
       <div v-if="open.item.uses?.length" class="popover__uses">
-        <button v-for="use in open.item.uses" :key="use.projectId" type="button" class="use" @click="openUse(use, $event)">
+        <button v-for="use in open.item.uses" :key="use.key" type="button" class="use" @click="openUse(use, $event)">
           <span>{{ use.title }}</span>
           <span class="use__org">{{ use.org }} →</span>
         </button>
@@ -74,7 +77,7 @@ watch(
 <style scoped>
 .popover {
   position: fixed;
-  z-index: 90;
+  z-index: 110; /* above the project / education pop-up (100) */
   width: 300px;
   padding: 18px 20px;
   border-radius: var(--radius-sm);

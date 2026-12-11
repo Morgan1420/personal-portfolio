@@ -53,3 +53,9 @@ Things waiting on Jan. Remove an entry once it's decided, and record the outcome
 
 - [ ] **Gallery link hidden.** The section isn't on the page yet, so the link is commented out in `NavBar.vue`. Restore it together with `GallerySection`.
 - [ ] **No mobile layout — visible on launch.** At 390px the nav links wrap onto three lines and cover the top of the page (the nav has no breakpoint or menu). Not part of the contact work — needs its own design decision (e.g. a menu button under ~900px).
+
+## Education pop-up
+
+- [ ] **Tag projects with `educationIds`.** The Projects grid stays hidden until a project lists a degree id (`telecom`, `computer`). Candidates: `cloud-segmentation`, `signal-processing-ui`, `bsproof`, `bitspace` (the theses are shown in their own bar and are left out of the grid anyway).
+- [ ] **Fill the placeholders in `education.json`:** taglines, overview, the per-year `line` / `subjects`, media photo, final grade, credits.
+- [ ] **Hover on a moving skills row (Skills section).** In headless Firefox a real mouse hover on a scrolling row doesn't open the pop-over (it does with the rows paused or with reduced motion, and the committed code behaves the same). Check by eye in a real browser.

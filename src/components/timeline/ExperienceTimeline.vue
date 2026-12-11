@@ -2,7 +2,7 @@
 // Horizontal, scrollable experience timeline — spec in docs/TIMELINE.md.
 import { computed, nextTick, onBeforeUnmount, onMounted, onUpdated, ref, shallowRef, watch } from 'vue'
 import { experience } from '../../assets/JSONs/experience.json'
-import { education } from '../../assets/JSONs/projects_education.json'
+import { education } from '../../composables/useEducation.js'
 import { projects, projectById } from '../../composables/useProjects.js'
 import { buildTimeline, createTextMeasurer } from '../../composables/useTimelineScale.js'
 import { currentMonthIndex } from '../../utils/dates.js'
@@ -47,7 +47,7 @@ const lanes = [
     right: entry.laneLabel.right,
     start: entry.start,
     end: entry.end,
-    education: { id: entry.id, title: entry.degree, subtitle: entry.institution.name },
+    educationId: entry.id,
     ariaLabel: `Open studies: ${entry.laneLabel.right}`,
   })),
   ...projects
@@ -112,7 +112,7 @@ function openLane(lane, event) {
   openJob.value = null
   const focus = { trigger: event.currentTarget }
   if (lane.kind === 'venture') openProjectDetail(lane.id, focus)
-  else openEducation(lane.education, focus)
+  else openEducation(lane.educationId, focus)
 }
 
 function openProject(project, index, event) {
