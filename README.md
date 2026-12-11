@@ -10,6 +10,7 @@ Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://
 Possibles millores
 - Abour me: Idiomes, fer que quedi clar el nivell i tal
 - Fotos: fer grans i poder moure amb fletxes
-- Pop up experiència
 - fer apte per telèfons
 - Fer que al lituà i a l'alemany apareguin textos dient el que se i el que no se
+- fer que al pop up de canvi d'idioma es vegi el nivell de l'idioma i que en canviar d'idioma al about me canvii (també puc millorar el on hover d'aquests).
+- 

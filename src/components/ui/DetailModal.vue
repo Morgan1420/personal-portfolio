@@ -7,13 +7,24 @@ import { useEventPopover } from '../../composables/useEventPopover.js'
 import { educationById } from '../../composables/useEducation.js'
 import { experienceById, projectById, projectsOfExperience } from '../../composables/useProjects.js'
 import EducationDetail from '../education/EducationDetail.vue'
+import ExperienceDetail from '../experience/ExperienceDetail.vue'
 import ProjectDetail from '../project/ProjectDetail.vue'
 
 const EASE_OPEN = 'cubic-bezier(.2,.7,.2,1)'
 const EASE_CLOSE = 'cubic-bezier(.4,0,.2,1)'
 
-const { detail, closing, getOrigin, close, finishClose, switchTo, switchToEducation, startHistorySync, stopHistorySync } =
-  useDetailModal()
+const {
+  detail,
+  closing,
+  getOrigin,
+  close,
+  finishClose,
+  switchTo,
+  switchToEducation,
+  switchToExperience,
+  startHistorySync,
+  stopHistorySync,
+} = useDetailModal()
 
 const popover = useEventPopover() // the chip pop-over, teleported to <body> above this one
 
@@ -23,6 +34,7 @@ const backdrop = ref(null)
 const project = computed(() => (detail.value?.kind === 'Project' ? projectById(detail.value.id) : null))
 const education = computed(() => (detail.value?.kind === 'Education' ? educationById(detail.value.id) : null))
 const experience = computed(() => (project.value?.experienceId ? experienceById(project.value.experienceId) : null))
+const role = computed(() => (detail.value?.kind === 'Experience' ? experienceById(detail.value.id) : null))
 const siblings = computed(() => (experience.value ? projectsOfExperience(experience.value.id) : []))
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -231,6 +243,15 @@ onBeforeUnmount(() => {
           @close="close"
           @switch-education="switchToEducation"
           @open-project="switchTo"
+        />
+        <ExperienceDetail
+          v-else-if="role"
+          :key="role.id"
+          :job="role"
+          @close="close"
+          @switch-experience="switchToExperience"
+          @open-project="switchTo"
+          @open-education="switchToEducation"
         />
       </div>
     </div>

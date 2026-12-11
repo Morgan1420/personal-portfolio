@@ -59,3 +59,7 @@ Things waiting on Jan. Remove an entry once it's decided, and record the outcome
 - [ ] **Tag projects with `educationIds`.** The Projects grid stays hidden until a project lists a degree id (`telecom`, `computer`). Candidates: `cloud-segmentation`, `signal-processing-ui`, `bsproof`, `bitspace` (the theses are shown in their own bar and are left out of the grid anyway).
 - [ ] **Fill the placeholders in `education.json`:** taglines, overview, the per-year `line` / `subjects`, media photo, final grade, credits.
 - [ ] **Hover on a moving skills row (Skills section).** In headless Firefox a real mouse hover on a scrolling row doesn't open the pop-over (it does with the rows paused or with reduced motion, and the committed code behaves the same). Check by eye in a real browser.
+
+## Experience pop-up
+
+- [ ] **Fill the placeholders in `experience.json`:** taglines, `overview`, `tasks`, the photo for each role (`media`), IEEC's `location` (`[City]`), and IEEC's role skills (empty for now).

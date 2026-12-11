@@ -1,6 +1,7 @@
 <script setup>
 // Fixed header of the pop-up: pills + close, title, tagline, and an optional slot (facts strip).
 // The "pills" slot replaces the kind + chip pills (the education pop-up has three).
+// The "lead" slot (a logo tile) puts the title in an identity row, with the "subtitle" slot under it.
 import IconClose from './icons/IconClose.vue'
 
 defineProps({
@@ -25,7 +26,14 @@ defineEmits(['close'])
         <IconClose />
       </button>
     </div>
-    <h2 id="detail-title" class="head__title" data-stagger>{{ title }}</h2>
+    <div v-if="$slots.lead" class="head__identity" data-stagger>
+      <slot name="lead" />
+      <div class="head__identity-text">
+        <h2 id="detail-title" class="head__title head__title--beside">{{ title }}</h2>
+        <slot name="subtitle" />
+      </div>
+    </div>
+    <h2 v-else id="detail-title" class="head__title" data-stagger>{{ title }}</h2>
     <p v-if="tagline" class="head__tagline" data-stagger>{{ tagline }}</p>
     <slot />
   </header>
@@ -110,6 +118,23 @@ defineEmits(['close'])
   font-size: var(--fs-popup-title);
   line-height: 1.02;
   letter-spacing: -0.02em;
+}
+
+.head__identity {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.head__identity-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.head__title--beside {
+  font-size: var(--fs-popup-title-beside);
 }
 
 .head__tagline {

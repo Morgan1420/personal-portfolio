@@ -38,8 +38,9 @@ Never run `wrangler deploy`, `wrangler secret …` or anything that logs into Cl
 | Experience timeline logic (the complex part) | `docs/TIMELINE.md` |
 | Project pop-up (data schema, behaviour) | `docs/PROJECT_POPUP.md` |
 | Education pop-up (data, behaviour) | `docs/EDUCATION_POPUP.md` |
+| Experience pop-up (data schema, behaviour) | `docs/EXPERIENCE_POPUP.md` |
 | Projects section | `docs/PROJECTS_SECTION.md` |
-| Content data | `src/assets/JSONs/experience.json`, `src/assets/JSONs/education.json` (degrees: timeline lanes, About, education pop-ups), `src/assets/JSONs/projects/<id>.json` (one per project), `src/assets/JSONs/achievements.json`, `src/assets/JSONs/skills.json` |
+| Content data | `src/assets/JSONs/experience.json` (work boxes + experience pop-ups), `src/assets/JSONs/education.json` (degrees: timeline lanes, About, education pop-ups), `src/assets/JSONs/projects/<id>.json` (one per project), `src/assets/JSONs/achievements.json`, `src/assets/JSONs/skills.json` |
 | Achievements section | `docs/ACHIEVEMENTS_SECTION.md` |
 | Skills section | `docs/SKILLS_SECTION.md` |
 | Contact section + footer | `docs/CONTACT_SECTION.md`; backend setup and checklist `docs/CONTACT_SETUP.md` |
@@ -82,20 +83,22 @@ src/
                ProjectBox.vue  TimelineAxis.vue  EdgeScrollZone.vue
     project/   ProjectDetail.vue  ProjectMedia.vue  YouTubeLite.vue  ProjectMiniTimeline.vue
                PinnedProjectCard.vue  ProjectCarousel.vue  ProjectCarouselItem.vue  ProjectSkillChips.vue
-    education/ EducationDetail.vue  EducationYears.vue  EducationInternships.vue
-               EducationProjects.vue  EducationSidequests.vue  EducationSkills.vue
+    education/ EducationDetail.vue  EducationYears.vue  EducationInternships.vue  EducationSidequests.vue
+    experience/ ExperienceDetail.vue
     achievements/  AwardCard.vue  EventRow.vue  EventChip.vue  EventPopover.vue
     skills/    SkillMarqueeRow.vue  SkillChip.vue
     contact/   ContactForm.vue  TurnstileWidget.vue
-    ui/        BaseButton.vue  IconButton.vue  SectionHeader.vue  DetailModal.vue  DetailHeader.vue  DetailFacts.vue  icons/
+    ui/        BaseButton.vue  IconButton.vue  SectionHeader.vue  DetailModal.vue  DetailHeader.vue  DetailFacts.vue
+               DetailProjectGrid.vue  DetailSkillsCard.vue  DetailPager.vue  icons/
   composables/
     useTimelineScale.js       # dates → x positions (pure, unit-testable)
     useSlidingLabels.js       # keeps box labels on screen while scrolling
     useEdgeScroll.js          # hover-edge scrolling, step buttons, drag-to-scroll
-    useDetailModal.js         # open/switch/close state and #project/<id>, #education/<id> history
+    useDetailModal.js         # open/switch/close state and #project/<id>, #education/<id>, #experience/<id> history
     useProjects.js            # loads and validates the project JSONs
     useAchievements.js        # loads achievements.json: sorting, years label, won flag
     useEducation.js           # loads education.json: years, internships, sidequests, skills gained
+    useExperience.js          # experience pop-up: logos, role projects, "at the same time", skills gained
     useEventPopover.js        # the pop-over shared by the achievement and skill chips
     useSkills.js              # merges every skills source: aliases, uses, rows
     useMarquee.js             # shared auto-scroll loop: skills rows + projects carousel
@@ -121,6 +124,7 @@ This is a guide, not a contract — keep it simple and don't over-split.
 | 07 | Contact + footer | ✅ Final | Form → `/api/contact` in the site's Worker. See `docs/CONTACT_SECTION.md`, setup `docs/CONTACT_SETUP.md` |
 | — | Project pop-up | ✅ Final | See `docs/PROJECT_POPUP.md` |
 | — | Education pop-up | ✅ Final | See `docs/EDUCATION_POPUP.md` |
+| — | Experience pop-up | ✅ Final | See `docs/EXPERIENCE_POPUP.md` |
 
 Port ✅ sections faithfully. For 🟡/⬜ sections, build a simple version that matches the design reference but expect it to change — don't over-engineer.
 

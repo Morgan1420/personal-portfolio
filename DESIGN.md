@@ -34,6 +34,7 @@ The visual language of jan-moran.com. Tokens live in `src/styles/tokens.css`; th
 | `--color-gold-text` | `#5C4409` | Text on `--color-gold-bg` |
 | `--color-gold-tint` | `rgba(217,174,58,.16)` | Won chip on green |
 | `--color-gold-wash` | `#FBF3DC` | Won chip on cream (education Sidequests) |
+| `--color-live-dot` | `#9BE3B4` | Pulsing dot on the experience pop-up's "Current" chip |
 | `--color-on-accent-border` | `rgba(246,245,240,.4)` | Chip outline on green |
 | `--color-on-accent-rule` | `rgba(246,245,240,.25)` | Hairline on green |
 | `--color-veil` | `rgba(246,245,240,.74)` | Over an award card's blurred photo |
@@ -66,6 +67,7 @@ Rules:
 | Hero name | Bricolage Grotesque | `--fs-hero` | 700 | .95 | -0.03em |
 | Section H2 | Bricolage Grotesque | `--fs-h2` | 700 | 1.05 | -0.02em |
 | About H2 | Bricolage Grotesque | `--fs-h2-about` | 700 | 1.08 | -0.02em |
+| Pop-up title | Bricolage Grotesque | `--fs-popup-title`; next to a logo `--fs-popup-title-beside` (`clamp(32px,4vw,50px)`) | 700 | 1.02 | -0.02em |
 | Card title | Bricolage Grotesque | 24–30px | 700 | 1.1 | -0.01em |
 | Lead | Inter | 20px | 400 | 1.55 | — |
 | Body | Inter | 17px | 400 | 1.6–1.7 | — |
@@ -230,6 +232,15 @@ Full spec, data and behaviour in `docs/EDUCATION_POPUP.md`. Same shell as the pr
 - **Sidequests:** awards, contests and programmes during the degree as chips (won: gold border, `--color-gold-wash`, trophy); same pop-over as Achievements.
 - **Skills gained:** groups From the degree / my thesis / projects / internships, each skill once; tint chips that open the skill pop-over.
 - **Chip pop-over inside the pop-up:** z-index 110 (above the modal's 100); Esc closes only the pop-over first; scrolling the pop-up body or the year scroller closes it; switching content closes it.
+
+### Experience pop-up ✅
+
+Full spec, data and behaviour in `docs/EXPERIENCE_POPUP.md`. Same shell; opens from a timeline work box, from a skill pop-over's role row, from "At the same time" and prev/next, and from `#experience/<id>` links.
+
+- **Work box:** the whole box is a transparent `<button>` (`aria-label="Open experience: {role}, {short}"`); the logo link sits above it and still opens the website. Focus expands the box like hover, with a 2px accent ring on the box (offset 3). "View details →" (14/600, bottom-right 22/20) fades in with the description: accent on white, cream on the current box. A press that drags more than 6px isn't a click. Touch: first tap expands, second opens.
+- **Header:** pills Experience (outline) · type chip · Current (accent, 7px `--color-live-dot` pulsing 1 → .35 over 1.8s). Identity row: the organisation's logo, 96×80 `contain` with no background (72×60 on mobile; no logo → 64px tint tile with the short code), then the role (`--fs-popup-title-beside`), `organization.fullName` and "Website ↗" (44px target). Tagline, then facts Dates · Duration · Organisation · Location.
+- **Body:** media viewer, Overview (box description + `overview[]`), What I did (20px tint check circles), Projects (shared `DetailProjectGrid` with a dates line), prev/next (shared `DetailPager`, "← Previous · CVC" / "EYE · Next →").
+- **Sidebar:** Skills gained (shared `DetailSkillsCard`: From the role / From projects) and At the same time (white, radius 20; rows: mono 10 kind, 14/600 title, 13 muted sub, tint hover). Overlap is strict: sharing only the boundary month doesn't count.
 
 ### Drafts (🟡 — will be redesigned)
 

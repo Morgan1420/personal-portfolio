@@ -1,50 +1,129 @@
 {
-  "$comment": "Work experience shown on the main timeline lane, oldest first. Dates are 'YYYY-MM'; end: null means ongoing. projectIds point to project files in projects/. organization.logo is a file name in src/assets/images/Logos/; organization.url opens when the logo is clicked.",
+  "$comment": "Work experience: timeline work boxes and experience pop-ups (docs/EXPERIENCE_POPUP.md), oldest first. Dates are 'YYYY-MM'; end: null means ongoing. organization.logo is a file name in src/assets/images/Logos/ (no logo = initials tile); organization.url opens from the logo and the pop-up's 'Website' link; organization.fullName is shown under the pop-up title. description is the timeline box text and the first Overview paragraph. projectIds point to project files in projects/; relatedProjectIds are extra projects listed in the pop-up (e.g. BitSpace). Text in [brackets] is a placeholder; [bracketed] skills are skipped.",
   "experience": [
     {
       "id": "cvc",
       "role": "AI Developer Intern",
       "organization": {
         "name": "Computer Vision Center",
+        "fullName": "Computer Vision Center (CVC)",
         "short": "CVC",
         "logo": "CVC-logo-cat.svg",
         "url": "https://www.cvc.uab.es/"
       },
+      "type": "Internship",
+      "location": "Bellaterra, Barcelona",
       "start": "2024-02",
       "end": "2024-06",
       "description": "As part of the CVC Talent Internships Program, I built computer vision models that segment clouds in satellite imagery, using TensorFlow.",
-      "skills": [],
-      "projectIds": ["cloud-segmentation"]
+      "tagline": "[One line about this internship — e.g. my first step into computer vision and AI]",
+      "overview": [
+        "[A few more sentences: the team, what you worked on and what you took away from it.]"
+      ],
+      "tasks": [
+        "[Something you did or built — one line]",
+        "[Something you learned or improved]",
+        "[A result you are proud of]"
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": null,
+          "alt": "Lab, team or project photo",
+          "caption": ""
+        }
+      ],
+      "skills": [
+        "Computer vision",
+        "Machine learning"
+      ],
+      "projectIds": [
+        "cloud-segmentation"
+      ],
+      "relatedProjectIds": []
     },
     {
       "id": "ieec",
       "role": "Junior Engineer",
       "organization": {
         "name": "Institut d’Estudis Espacials de Catalunya",
+        "fullName": "Institut d’Estudis Espacials de Catalunya (IEEC)",
         "short": "IEEC",
         "logo": "IEEC_Logo__Negre-amb-nom.png",
         "url": "https://www.ieec.cat/"
       },
+      "type": "Internship",
+      "location": "[City]",
       "start": "2024-09",
       "end": "2026-07",
       "description": "A two-year internship on space projects, alongside my degrees: from a satellite-tracking antenna to SDR tools and signal processing.",
+      "tagline": "[One line about this internship — e.g. building the tools behind space-research projects]",
+      "overview": [
+        "[A few more sentences: the research group, your role in it and how it fitted around the degrees.]"
+      ],
+      "tasks": [
+        "[Something you did or built — one line]",
+        "[Something you learned or improved]",
+        "[A result you are proud of]"
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": null,
+          "alt": "Lab, team or project photo",
+          "caption": ""
+        }
+      ],
       "skills": [],
-      "projectIds": ["signal-processing-ui", "rotatory-antenna-system", "usrp-x440-tool"]
+      "projectIds": [
+        "signal-processing-ui",
+        "rotatory-antenna-system",
+        "usrp-x440-tool"
+      ],
+      "relatedProjectIds": []
     },
     {
       "id": "eye",
       "role": "Young Entrepreneur",
       "organization": {
         "name": "Erasmus for Young Entrepreneurs",
+        "fullName": "Erasmus for Young Entrepreneurs",
         "short": "EYE",
         "logo": "eraasmusforyoung_logo.png",
         "url": "https://www.erasmus-entrepreneurs.eu/"
       },
+      "type": "Programme",
+      "location": "Kaunas, Lithuania",
       "start": "2026-07",
       "end": "2027-01",
       "description": "I joined Erasmus for Young Entrepreneurs in Kaunas, Lithuania, to push BitSpace forward and sharpen my entrepreneurial skills.",
-      "skills": [],
-      "projectIds": ["bsproof"]
+      "tagline": "[One line about the exchange — e.g. six months learning from an experienced entrepreneur]",
+      "overview": [
+        "[A few more sentences: your host entrepreneur, what you did day to day and how it pushed BitSpace forward.]"
+      ],
+      "tasks": [
+        "[Something you did or built — one line]",
+        "[Something you learned or improved]",
+        "[A result you are proud of]"
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": null,
+          "alt": "Kaunas, the host company or the team",
+          "caption": ""
+        }
+      ],
+      "skills": [
+        "Entrepreneurship",
+        "Public pitching"
+      ],
+      "projectIds": [
+        "bsproof"
+      ],
+      "relatedProjectIds": [
+        "bitspace"
+      ]
     }
   ]
 }

@@ -20,6 +20,7 @@
   --color-accent: #1E4D3A;        /* dark green */
   --color-accent-hover: #123326;  /* link hover */
   --color-status: #2F8F5B;        /* "open to opportunities" dot only */
+  --color-live-dot: #9BE3B4;      /* pulsing dot on the experience pop-up's "Current" chip */
 
   /* Colour — gold: won awards and contests only */
   --color-gold: #D9AE3A;          /* trophy badge, won borders */
@@ -80,6 +81,7 @@
   --fs-h2-about: clamp(32px, 3.8vw, 46px);
   --fs-contact: clamp(40px, 6vw, 76px);
   --fs-popup-title: clamp(34px, 4.2vw, 54px);
+  --fs-popup-title-beside: clamp(32px, 4vw, 50px); /* experience pop-up: title next to the logo tile */
   --fs-card-title: 26px;
   --fs-lead: 20px;
   --fs-body: 17px;

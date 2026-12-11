@@ -1,15 +1,24 @@
 <script setup>
-// "Projects": the degree's projects (educationIds), thesis excluded — docs/EDUCATION_POPUP.md §3.6.
+// "Projects" grid shared by the education and experience pop-ups —
+// docs/EDUCATION_POPUP.md §3.6, docs/EXPERIENCE_POPUP.md §3.4.
 import { projectCover } from '../../composables/useProjects.js'
-import { isPlaceholder } from '../../composables/useEducation.js'
-import { isValidMonth } from '../../utils/dates.js'
+import { formatMonth, isValidMonth, toMonthIndex } from '../../utils/dates.js'
 
-defineProps({
+const props = defineProps({
   projects: { type: Array, required: true },
+  showDates: { type: Boolean, default: false }, // "Feb 2024 – Jun 2024" line instead of the year
 })
 const emit = defineEmits(['open-project'])
 
-const year = (project) => (isValidMonth(project.start) ? project.start.slice(0, 4) : '')
+const isPlaceholder = (value) => /^\[.*\]$/.test(String(value ?? '').trim())
+
+const year = (project) => (!props.showDates && isValidMonth(project.start) ? project.start.slice(0, 4) : '')
+function dates({ start, end, ongoing }) {
+  if (!props.showDates || !isValidMonth(start)) return ''
+  const from = formatMonth(toMonthIndex(start))
+  if (isValidMonth(end)) return `${from} – ${formatMonth(toMonthIndex(end))}`
+  return ongoing ? `${from} – Present` : from
+}
 const firstSkills = (project) =>
   (project.skills ?? []).filter((s) => String(s ?? '').trim() && !isPlaceholder(s)).slice(0, 2)
 </script>
@@ -36,7 +45,8 @@ const firstSkills = (project) =>
         </span>
         <span class="card__text">
           <span class="card__title">{{ project.title }}</span>
-          <span class="card__meta">
+          <span v-if="dates(project)" class="card__dates">{{ dates(project) }}</span>
+          <span v-if="year(project) || firstSkills(project).length" class="card__meta">
             <span v-if="year(project)" class="card__year">{{ year(project) }}</span>
             <span v-for="skill in firstSkills(project)" :key="skill" class="card__skill">{{ skill }}</span>
           </span>
@@ -131,6 +141,7 @@ const firstSkills = (project) =>
   gap: 6px;
 }
 
+.card__dates,
 .card__year {
   font-family: var(--font-mono);
   font-size: var(--fs-micro);

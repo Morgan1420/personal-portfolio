@@ -6,13 +6,14 @@ import { useDetailModal } from '../../composables/useDetailModal.js'
 import { useEventPopover } from '../../composables/useEventPopover.js'
 
 const { open, element, popoverHandlers, close } = useEventPopover()
-const { openProject, openEducation } = useDetailModal()
+const { openProject, openEducation, openExperience } = useDetailModal()
 
 // Inside an open pop-up this switches its content in place (useDetailModal).
 function openUse(use, event) {
   // The row is about to disappear, so focus comes back to the chip when the pop-up closes
   const focus = { trigger: event.currentTarget, fallback: open.value.chip }
   if (use.educationId) openEducation(use.educationId, focus)
+  else if (use.experienceId) openExperience(use.experienceId, focus)
   else openProject(use.projectId, focus)
   close()
 }

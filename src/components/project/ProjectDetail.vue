@@ -4,6 +4,7 @@ import { computed } from 'vue'
 import { currentMonthIndex, formatDuration, formatMonth, isValidMonth, toMonthIndex } from '../../utils/dates.js'
 import { isMediaPlaceholder, isValidMedia } from '../../utils/media.js'
 import DetailFacts from '../ui/DetailFacts.vue'
+import DetailPager from '../ui/DetailPager.vue'
 import DetailHeader from '../ui/DetailHeader.vue'
 import IconPen from '../ui/icons/IconPen.vue'
 import ProjectMedia from './ProjectMedia.vue'
@@ -113,20 +114,13 @@ const hasSidebar = computed(() => skills.value.length > 0 || links.value.length 
           <p class="soon__text">More about this project — images, details and results — is on its way.</p>
         </div>
 
-        <nav v-if="previous || next" class="pager" aria-label="More projects">
-          <div class="pager__side">
-            <button v-if="previous" type="button" class="pager__button" @click="$emit('switch', previous.id)">
-              <span class="pager__label">← Previous project</span>
-              <span class="pager__title">{{ previous.title }}</span>
-            </button>
-          </div>
-          <div class="pager__side">
-            <button v-if="next" type="button" class="pager__button pager__button--next" @click="$emit('switch', next.id)">
-              <span class="pager__label">Next project →</span>
-              <span class="pager__title">{{ next.title }}</span>
-            </button>
-          </div>
-        </nav>
+        <DetailPager
+          aria-label="More projects"
+          :previous="previous && { label: '← Previous project', title: previous.title }"
+          :next="next && { label: 'Next project →', title: next.title }"
+          @previous="$emit('switch', previous.id)"
+          @next="$emit('switch', next.id)"
+        />
       </div>
 
       <aside v-if="hasSidebar" class="sidebar">
@@ -334,60 +328,6 @@ const hasSidebar = computed(() => skills.value.length > 0 || links.value.length 
   line-height: 1.55;
 }
 
-.pager {
-  padding-top: 24px;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  border-top: 1px solid var(--color-line);
-}
-
-.pager__side {
-  min-width: 0;
-}
-
-.pager__button {
-  width: 100%;
-  height: 100%;
-  padding: 16px 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--color-line);
-  background: var(--color-surface);
-  color: var(--color-ink);
-  text-align: left;
-  cursor: pointer;
-  transition:
-    border-color var(--dur) ease,
-    translate var(--dur) ease,
-    box-shadow var(--dur) ease;
-}
-
-.pager__button--next {
-  align-items: flex-end;
-  text-align: right;
-}
-
-.pager__button:hover,
-.pager__button:focus-visible {
-  border-color: var(--color-accent);
-  translate: 0 -2px;
-  box-shadow: var(--shadow-nav-hover);
-}
-
-.pager__label {
-  font-family: var(--font-mono);
-  font-size: var(--fs-label-sm);
-  color: var(--color-muted);
-}
-
-.pager__title {
-  font-weight: 600;
-  font-size: 16px;
-}
 
 .sidebar {
   position: sticky;

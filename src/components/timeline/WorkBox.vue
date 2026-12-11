@@ -1,10 +1,22 @@
 <script setup>
 // One job on the work lane. Hover/focus listeners fall through from ExperienceTimeline.
+// The whole box is a button that opens the experience pop-up; the logo link sits above it.
 defineProps({
-  job: { type: Object, required: true }, // { x, w, org, orgName, logo, url, role, description, current }
+  job: { type: Object, required: true }, // { id, x, w, org, orgShort, orgName, logo, url, role, description, current }
   open: { type: Boolean, default: false },
   slide: { type: Object, required: true },
 })
+const emit = defineEmits(['open-detail'])
+
+// A press that turns into a drag isn't a click: the browser still fires one if it ends on the box
+const DRAG_TOLERANCE = 6
+let pressedAt = null
+const onPress = (event) => (pressedAt = { x: event.clientX, y: event.clientY })
+function onClick(event) {
+  const moved = pressedAt && event.detail > 0 && Math.hypot(event.clientX - pressedAt.x, event.clientY - pressedAt.y) > DRAG_TOLERANCE
+  pressedAt = null
+  if (!moved) emit('open-detail', event)
+}
 </script>
 
 <template>
@@ -17,13 +29,20 @@ defineProps({
       width: `${job.w}px`,
       '--box-w': `${job.w}px`,
     }"
-    tabindex="0"
   >
+    <button
+      type="button"
+      class="work__hit"
+      :aria-label="`Open experience: ${job.role}, ${job.orgShort}`"
+      @pointerdown="onPress"
+      @click="onClick"
+    ></button>
     <div :ref="slide.t" class="work__text">
       <p class="work__org">{{ job.org }}</p>
       <h3 class="work__role">{{ job.role }}</h3>
       <p class="work__desc">{{ job.description }}</p>
     </div>
+    <span class="work__hint" aria-hidden="true">View details →</span>
     <a
       v-if="job.url"
       :ref="slide.l"
@@ -74,8 +93,46 @@ defineProps({
   color: var(--color-on-accent);
 }
 
-.work:focus-visible {
+/* The box clips its content, so the hit button's focus ring is drawn on the box */
+.work:has(.work__hit:focus-visible) {
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
+}
+
+.work__hit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: transparent;
+  cursor: pointer;
+}
+
+.work__hit:focus-visible {
+  outline: none;
+}
+
+.work__hint {
+  position: absolute;
+  right: 22px;
+  bottom: 20px;
+  white-space: nowrap;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: var(--color-accent);
+  opacity: 0;
+  transition: opacity 0.25s ease 0.05s;
+}
+
+.work.is-current .work__hint {
+  color: var(--color-on-accent);
+}
+
+.work.is-open .work__hint {
+  opacity: 1;
 }
 
 .work__text {
@@ -120,8 +177,16 @@ defineProps({
   opacity: 1;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .work__desc,
+  .work__hint {
+    transition: none;
+  }
+}
+
 .work__logo {
   position: absolute;
+  z-index: 2; /* above the hit button: the logo opens the organisation's website */
   right: 22px;
   top: 28px;
   width: 112px;

@@ -1,18 +1,19 @@
 <script setup>
-// "Skills gained" sidebar: grouped, each skill once — docs/EDUCATION_POPUP.md §3.8.
+// "Skills gained" card shared by the education and experience sidebars: grouped, each skill once —
+// docs/EDUCATION_POPUP.md §3.8, docs/EXPERIENCE_POPUP.md §3.
 // Chips are the Skills-section entries, so they open the same pop-over (uses, notes).
 import { useEventPopover } from '../../composables/useEventPopover.js'
 
 defineProps({
-  groups: { type: Array, required: true }, // skillGroupsOf(): [{ label, skills }]
+  groups: { type: Array, required: true }, // [{ label, skills }] — skills are Skills-section entries
+  emptyText: { type: String, default: '' }, // placeholder when there are no groups; '' = render nothing
 })
 
 const { open, chipHandlers } = useEventPopover()
 </script>
 
 <template>
-  <aside class="side">
-    <div class="side__card">
+  <div v-if="groups.length || emptyText" class="side__card">
       <h3 class="side__title">Skills gained</h3>
       <div v-for="group in groups" :key="group.label" class="group">
         <span class="group__label">{{ group.label }}</span>
@@ -31,20 +32,11 @@ const { open, chipHandlers } = useEventPopover()
           </button>
         </div>
       </div>
-      <p v-if="!groups.length" class="side__empty">[Skills from this degree]</p>
-    </div>
-  </aside>
+    <p v-if="!groups.length" class="side__empty">{{ emptyText }}</p>
+  </div>
 </template>
 
 <style scoped>
-.side {
-  position: sticky;
-  top: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
 .side__card {
   padding: 22px;
   display: flex;
@@ -109,11 +101,6 @@ const { open, chipHandlers } = useEventPopover()
   color: var(--color-muted);
 }
 
-@media (max-width: 700px) {
-  .side {
-    position: static;
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .skill {

@@ -12,12 +12,9 @@ import { useDetailModal } from '../../composables/useDetailModal.js'
 import TimelineLane from './TimelineLane.vue'
 import WorkBox from './WorkBox.vue'
 import ProjectBox from './ProjectBox.vue'
+import { logoUrl } from '../../composables/useExperience.js'
 import TimelineAxis from './TimelineAxis.vue'
 import EdgeScrollZone from './EdgeScrollZone.vue'
-
-// Organisation logos: experience.json names a file in src/assets/images/Logos/
-const logoFiles = import.meta.glob('../../assets/images/Logos/*', { eager: true, import: 'default' })
-const logoUrl = (file) => (file ? (logoFiles[`../../assets/images/Logos/${file}`] ?? null) : null)
 
 const CLOSE_DELAY = 160
 const LANE_STEP = 48
@@ -28,6 +25,7 @@ const jobs = experience.map((job) => ({
   role: job.role,
   org: `${job.organization.short} · ${job.organization.name}`,
   orgName: job.organization.name,
+  orgShort: job.organization.short,
   logo: logoUrl(job.organization.logo),
   url: job.organization.url || null,
   description: job.description,
@@ -97,15 +95,26 @@ function onFocusOut(index, event) {
   if (next?.dataset.job !== String(index)) closeSoon()
 }
 
-// Touch has no hover: a tap toggles the box
+// Touch has no hover: the first tap opens the box, a tap on an open box opens its pop-up
+const TAP_CLICK_WINDOW = 350 // ms: the click that follows the tap that opened the box (arrives within ~10ms)
+let tapOpenedAt = -Infinity
 function onBoxPointerDown(index, event) {
   if (event.pointerType === 'mouse') return
   clearTimeout(closeTimer)
-  openJob.value = openJob.value === index ? null : index
+  if (openJob.value === index) return
+  openJob.value = index
+  tapOpenedAt = performance.now()
 }
 
 // ---- Detail pop-up ----
-const { openProject: openProjectDetail, openEducation } = useDetailModal()
+const { openProject: openProjectDetail, openEducation, openExperience } = useDetailModal()
+
+function openJobDetail(job, event) {
+  if (performance.now() - tapOpenedAt < TAP_CLICK_WINDOW) return
+  clearTimeout(closeTimer)
+  openJob.value = null
+  openExperience(job.id, { trigger: event.currentTarget })
+}
 
 function openLane(lane, event) {
   clearTimeout(closeTimer)
@@ -206,6 +215,7 @@ onBeforeUnmount(() => {
           @focusout="onFocusOut(i, $event)"
           @mousedown.prevent
           @pointerdown="onBoxPointerDown(i, $event)"
+          @open-detail="openJobDetail(job, $event)"
         />
         <template v-if="openJob === i">
           <ProjectBox

@@ -1,16 +1,17 @@
-// Shared state for the project / education pop-up: open, switch, close, and the
-// #project/<id> · #education/<id> history. Closing is two-phase: close() flags it,
+// Shared state for the project / education / experience pop-up: open, switch, close, and the
+// #project/<id> · #education/<id> · #experience/<id> history. Closing is two-phase: close() flags it,
 // DetailModal animates, then calls finishClose().
 import { readonly, ref } from 'vue'
 import { educationById } from './useEducation.js'
-import { projectById } from './useProjects.js'
+import { experienceById, projectById } from './useProjects.js'
 
 const KINDS = {
   Project: { prefix: '#project/', exists: projectById },
   Education: { prefix: '#education/', exists: educationById },
+  Experience: { prefix: '#experience/', exists: experienceById },
 }
 
-const detail = ref(null) // { kind: 'Project' | 'Education', id }
+const detail = ref(null) // { kind: 'Project' | 'Education' | 'Experience', id }
 const closing = ref(false)
 
 let origin = null // rect of the clicked element; null = no FLIP (direct link, or switched content)
@@ -73,6 +74,8 @@ const openProject = (id, focus) => open('Project', id, focus)
 const openEducation = (id, focus) => open('Education', id, focus)
 const switchTo = (id) => switchDetail('Project', id)
 const switchToEducation = (id) => switchDetail('Education', id)
+const openExperience = (id, focus) => open('Experience', id, focus)
+const switchToExperience = (id) => switchDetail('Experience', id)
 
 function close() {
   if (!detail.value || closing.value) return
@@ -150,6 +153,8 @@ export function useDetailModal() {
     openEducation,
     switchTo,
     switchToEducation,
+    openExperience,
+    switchToExperience,
     close,
     finishClose,
     startHistorySync,

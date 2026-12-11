@@ -43,8 +43,10 @@ for (const project of projects) {
   }
   for (const skill of project.skills ?? []) add(skill, { use })
 }
+// Roles count as uses too (EXPERIENCE_POPUP.md §4)
 for (const job of experience) {
-  for (const skill of job.skills ?? []) add(skill)
+  const use = { key: `experience:${job.id}`, experienceId: job.id, title: job.role, org: job.organization?.short ?? '' }
+  for (const skill of job.skills ?? []) add(skill, { use })
 }
 for (const degree of educationData.education ?? []) {
   const use = { key: `education:${degree.id}`, educationId: degree.id, title: degree.degree, org: degree.institutionShort ?? '' }
@@ -53,11 +55,16 @@ for (const degree of educationData.education ?? []) {
 
 const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`
 
-/** "Used in 3 projects · 1 degree"; a part that is 0 is left out. */
+/** "Used in 2 projects · 1 role · 1 degree"; a part that is 0 is left out. */
 function usedIn(uses) {
   const projectCount = uses.filter((u) => u.projectId).length
+  const roleCount = uses.filter((u) => u.experienceId).length
   const degreeCount = uses.filter((u) => u.educationId).length
-  const parts = [projectCount && plural(projectCount, 'project', 'projects'), degreeCount && plural(degreeCount, 'degree', 'degrees')]
+  const parts = [
+    projectCount && plural(projectCount, 'project', 'projects'),
+    roleCount && plural(roleCount, 'role', 'roles'),
+    degreeCount && plural(degreeCount, 'degree', 'degrees'),
+  ]
   return `Used in ${parts.filter(Boolean).join(' · ')}`
 }
 

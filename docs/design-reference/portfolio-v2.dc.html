@@ -117,6 +117,11 @@ a{color:#1E4D3A}a:hover{color:#123326}
 .ed-int>button:focus-visible{outline:none}
 @media (max-width: 700px){.ed-int-body{padding-left:18px !important}}
 @media (prefers-reduced-motion: reduce){.ed-yr,.ed-yr-btn,.ed-yr-peek,.ed-yr-arrow,.ed-int-arrow,.ed-int{transition:none}}
+/* Experience: whole work box is clickable; pop-up "Current" dot */
+.xp-hit:focus-visible{outline:2px solid var(--accent,#1E4D3A);outline-offset:3px}
+.xp-live{animation:xpLive 1.8s ease-in-out infinite}
+@keyframes xpLive{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion: reduce){.xp-live{animation:none}}
 .sq-chip,.ed-skill{transition:border-color .2s ease,background-color .2s ease}
 .sq-chip:hover,.sq-chip:focus-visible,.ed-skill:hover,.ed-skill:focus-visible{border-color:var(--accent,#1E4D3A) !important;outline:none}
 @media (max-width: 700px){.ed-bar-dates{display:none}}
@@ -349,6 +354,8 @@ a{color:#1E4D3A}a:hover{color:#123326}
               <p style="margin: 22px 0 0; font-size: 15px; line-height: 1.55; opacity: {{j.descOpacity}}; transition: opacity .25s ease .05s">{{j.desc}}</p>
             </div>
             <div ref="{{j.lRef}}" style="position: absolute; right: 22px; top: 28px; width: 72px; height: 72px; border-radius: 16px; background: {{j.logoBg}}; color: {{j.logoFg}}; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px">[Logo]</div>
+            <span aria-hidden="true" style="position: absolute; right: 22px; bottom: 20px; font-size: 14px; font-weight: 600; color: {{j.hintColor}}; opacity: {{j.descOpacity}}; transition: opacity .25s ease .05s; white-space: nowrap">View details →</span>
+            <button type="button" class="xp-hit" aria-label="{{j.aria}}" onClick="{{j.open}}" onFocus="{{j.enter}}" onBlur="{{j.leave}}" style="position: absolute; inset: 0; z-index: 1; margin: 0; padding: 0; border: 0; border-radius: 22px; background: transparent; cursor: pointer"></button>
           </article>
         </sc-for>
 
@@ -1154,6 +1161,202 @@ a{color:#1E4D3A}a:hover{color:#123326}
             </div>
           </div>
         </sc-if>
+
+        <!-- ===== EXPERIENCE ===== -->
+        <sc-if value="{{px.isXp}}" hint-placeholder-val="{{ false }}">
+          <header class="pp-head" style="flex: 0 0 auto; padding: 32px 48px 26px; border-bottom: 1px solid #DEE2DA; display: flex; flex-direction: column; gap: 14px">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+              <div data-stagger="" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-width: 0">
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: {{accent}}; padding: 6px 12px; border: 1px solid {{accent}}; border-radius: 999px">Experience</span>
+                <span style="display: inline-flex; align-items: center; min-height: 30px; padding: 0 12px; border-radius: 999px; background: #E6EEE8; color: #142019; font-family: 'JetBrains Mono', monospace; font-size: 12px">{{px.type}}</span>
+                <sc-if value="{{px.isCurrent}}" hint-placeholder-val="{{ false }}">
+                  <span style="display: inline-flex; align-items: center; gap: 7px; min-height: 30px; padding: 0 12px; border-radius: 999px; background: {{accent}}; color: #F6F5F0; font-family: 'JetBrains Mono', monospace; font-size: 12px"><span aria-hidden="true" class="xp-live" style="width: 7px; height: 7px; border-radius: 50%; background: #9BE3B4"></span>Current</span>
+                </sc-if>
+              </div>
+              <button type="button" class="pop-close" aria-label="Close" onClick="{{closePop}}" style="flex: 0 0 auto; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid #142019; background: #FFFFFF; color: #142019; cursor: pointer; display: inline-flex; align-items: center; justify-content: center">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12"></path><path d="M18 6 6 18"></path></svg>
+              </button>
+            </div>
+            <div data-stagger="" style="display: flex; align-items: center; gap: 18px; min-width: 0">
+              <span aria-hidden="true" style="flex: 0 0 auto; width: 64px; height: 64px; border-radius: 16px; overflow: hidden; background: #E6EEE8; color: {{accent}}; display: inline-flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700">
+                <sc-if value="{{px.hasLogo}}" hint-placeholder-val="{{ false }}"><img src="{{px.logo}}" alt="" style="display: block; width: 100%; height: 100%; object-fit: contain"></sc-if>
+                <sc-if value="{{px.noLogo}}" hint-placeholder-val="{{ true }}"><span>{{px.logoTxt}}</span></sc-if>
+              </span>
+              <div style="min-width: 0; display: flex; flex-direction: column; gap: 6px">
+                <h2 id="pop-title" class="pp-title" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(32px, 4vw, 50px); line-height: 1.02; letter-spacing: -0.02em">{{px.title}}</h2>
+                <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px">
+                  <span style="font-size: 17px; color: #3E4A42">{{px.org}}</span>
+                  <sc-if value="{{px.hasWebsite}}" hint-placeholder-val="{{ true }}">
+                    <a class="ed-pair" href="{{px.website}}" target="_blank" rel="noopener" style="color: {{accent}}; font-size: 15px; font-weight: 600; text-decoration: none"><span>Website ↗</span></a>
+                  </sc-if>
+                </div>
+              </div>
+            </div>
+            <sc-if value="{{px.hasTagline}}" hint-placeholder-val="{{ true }}">
+              <p data-stagger="" style="margin: 0; max-width: 720px; font-size: 18px; line-height: 1.55; color: #3E4A42">{{px.tagline}}</p>
+            </sc-if>
+            <dl class="pp-facts" data-stagger="" style="margin: 4px 0 0; display: grid; grid-template-columns: {{px.factCols}}; gap: 1px; background: #DEE2DA; border: 1px solid #DEE2DA; border-radius: 16px; overflow: hidden">
+              <sc-for list="{{px.facts}}" as="f" hint-placeholder-count="4">
+                <div style="background: #FFFFFF; padding: 12px 18px; min-width: 0">
+                  <dt style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #4A564E">{{f.label}}</dt>
+                  <dd style="margin: 4px 0 0; font-weight: 600; font-size: 15px">{{f.value}}</dd>
+                </div>
+              </sc-for>
+            </dl>
+          </header>
+
+          <div ref="{{popScrollRef}}" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain">
+            <div class="pp-body" data-stagger="" style="padding: 32px 48px 48px; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: start">
+
+              <!-- Main column -->
+              <div style="display: flex; flex-direction: column; gap: 40px; min-width: 0">
+
+                <!-- Photo / video -->
+                <sc-if value="{{px.hasMedia}}" hint-placeholder-val="{{ true }}">
+                  <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+                    <div class="pp-media" style="position: relative; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; background: #E6EEE8; color: #F6F5F0">
+                      <sc-if value="{{px.m.isImage}}" hint-placeholder-val="{{ false }}">
+                        <img src="{{px.m.src}}" alt="{{px.m.alt}}" style="display: block; width: 100%; height: 100%; object-fit: {{px.m.fit}}; object-position: {{px.m.focus}}">
+                      </sc-if>
+                      <sc-if value="{{px.m.isVideo}}" hint-placeholder-val="{{ false }}">
+                        <video src="{{px.m.src}}" poster="{{px.m.poster}}" controls="" playsinline="" style="display: block; width: 100%; height: 100%; object-fit: cover; background: #142019"></video>
+                      </sc-if>
+                      <sc-if value="{{px.m.isPlaceholder}}" hint-placeholder-val="{{ true }}">
+                        <div style="position: absolute; inset: 0; padding: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; background: {{accent}}; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+                          <sc-if value="{{px.m.isVideoPh}}" hint-placeholder-val="{{ false }}">
+                            <span aria-hidden="true" style="width: 56px; height: 56px; border-radius: 50%; border: 1.5px solid rgba(246,245,240,0.6); display: inline-flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"></path></svg></span>
+                          </sc-if>
+                          <span>{{px.m.phLabel}}</span>
+                        </div>
+                      </sc-if>
+                      <sc-if value="{{px.hasThumbs}}" hint-placeholder-val="{{ false }}">
+                        <span style="position: absolute; right: 14px; bottom: 14px; padding: 4px 10px; border-radius: 999px; background: rgba(20,32,25,0.6); color: #F6F5F0; font-family: 'JetBrains Mono', monospace; font-size: 12px">{{px.counter}}</span>
+                      </sc-if>
+                    </div>
+                    <sc-if value="{{px.hasThumbs}}" hint-placeholder-val="{{ false }}">
+                      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 10px">
+                        <sc-for list="{{px.thumbs}}" as="th" hint-placeholder-count="3">
+                          <button type="button" class="pp-thumb" aria-label="{{th.label}}" aria-pressed="{{th.sel}}" onClick="{{th.pick}}" style="position: relative; aspect-ratio: 4 / 3; margin: 0; padding: 0; border-radius: 12px; border: 2px solid {{th.border}}; background: {{th.bg}}; overflow: hidden; cursor: pointer">
+                            <sc-if value="{{th.hasImg}}" hint-placeholder-val="{{ false }}"><img src="{{th.thumb}}" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover"></sc-if>
+                            <sc-if value="{{th.isVideo}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: {{accent}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"></path></svg></span></sc-if>
+                          </button>
+                        </sc-for>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{px.m.hasCaption}}" hint-placeholder-val="{{ false }}"><figcaption style="font-size: 14px; color: #4A564E">{{px.m.caption}}</figcaption></sc-if>
+                  </figure>
+                </sc-if>
+
+                <!-- Overview -->
+                <sc-if value="{{px.hasOverview}}" hint-placeholder-val="{{ true }}">
+                  <section style="display: flex; flex-direction: column; gap: 12px">
+                    <h3 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-weight: 400; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: {{accent}}">Overview</h3>
+                    <sc-for list="{{px.overview}}" as="o" hint-placeholder-count="2">
+                      <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #3E4A42">{{o.t}}</p>
+                    </sc-for>
+                  </section>
+                </sc-if>
+
+                <!-- What I did -->
+                <sc-if value="{{px.hasTasks}}" hint-placeholder-val="{{ true }}">
+                  <section style="display: flex; flex-direction: column; gap: 12px">
+                    <h3 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-weight: 400; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: {{accent}}">What I did</h3>
+                    <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+                      <sc-for list="{{px.tasks}}" as="tk" hint-placeholder-count="3">
+                        <li style="display: flex; align-items: flex-start; gap: 12px; font-size: 16px; line-height: 1.6; color: #3E4A42">
+                          <span aria-hidden="true" style="flex: 0 0 auto; margin-top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #E6EEE8; color: {{accent}}; display: inline-flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+                          <span>{{tk.t}}</span>
+                        </li>
+                      </sc-for>
+                    </ul>
+                  </section>
+                </sc-if>
+
+                <!-- Projects -->
+                <sc-if value="{{px.hasProjects}}" hint-placeholder-val="{{ true }}">
+                  <section style="display: flex; flex-direction: column; gap: 14px">
+                    <h3 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-weight: 400; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: {{accent}}">Projects</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px">
+                      <sc-for list="{{px.projects}}" as="pj" hint-placeholder-count="2">
+                        <button type="button" class="ed-proj" onClick="{{pj.go}}" style="margin: 0; padding: 10px; display: flex; align-items: center; gap: 14px; border-radius: 16px; border: 1px solid #DEE2DA; background: #FFFFFF; color: #142019; font: inherit; text-align: left; cursor: pointer">
+                          <span style="position: relative; flex: 0 0 auto; width: 64px; height: 64px; border-radius: 12px; overflow: hidden; background: {{pj.phBg}}">
+                            <sc-if value="{{pj.hasImg}}" hint-placeholder-val="{{ false }}"><img src="{{pj.img}}" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover"></sc-if>
+                          </span>
+                          <span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+                            <span style="font-weight: 600; font-size: 15px; line-height: 1.25">{{pj.title}}</span>
+                            <sc-if value="{{pj.hasDates}}" hint-placeholder-val="{{ false }}"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #4A564E">{{pj.dates}}</span></sc-if>
+                            <span style="display: flex; flex-wrap: wrap; gap: 6px">
+                              <sc-for list="{{pj.skills}}" as="sk" hint-placeholder-count="2"><span style="padding: 2px 8px; border-radius: 999px; background: #E6EEE8; color: {{accent}}; font-family: 'JetBrains Mono', monospace; font-size: 11px">{{sk.s}}</span></sc-for>
+                            </span>
+                          </span>
+                          <span aria-hidden="true" style="flex: 0 0 auto; padding-right: 6px; color: {{accent}}; font-weight: 600">→</span>
+                        </button>
+                      </sc-for>
+                    </div>
+                  </section>
+                </sc-if>
+
+                <!-- Previous / next experience -->
+                <sc-if value="{{px.hasNav}}" hint-placeholder-val="{{ true }}">
+                  <nav aria-label="More experience" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding-top: 24px; border-top: 1px solid #DEE2DA">
+                    <div style="min-width: 0">
+                      <sc-if value="{{px.hasPrev}}" hint-placeholder-val="{{ true }}">
+                        <button type="button" class="pp-nav-btn" onClick="{{px.prev.go}}" style="width: 100%; margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 16px 20px; border-radius: 16px; border: 1px solid #DEE2DA; background: #FFFFFF; color: #142019; font: inherit; text-align: left; cursor: pointer">
+                          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A564E">← Previous · {{px.prev.sub}}</span>
+                          <span style="font-weight: 600; font-size: 16px">{{px.prev.title}}</span>
+                        </button>
+                      </sc-if>
+                    </div>
+                    <div style="min-width: 0">
+                      <sc-if value="{{px.hasNext}}" hint-placeholder-val="{{ true }}">
+                        <button type="button" class="pp-nav-btn" onClick="{{px.next.go}}" style="width: 100%; margin: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; padding: 16px 20px; border-radius: 16px; border: 1px solid #DEE2DA; background: #FFFFFF; color: #142019; font: inherit; text-align: right; cursor: pointer">
+                          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A564E">{{px.next.sub}} · Next →</span>
+                          <span style="font-weight: 600; font-size: 16px">{{px.next.title}}</span>
+                        </button>
+                      </sc-if>
+                    </div>
+                  </nav>
+                </sc-if>
+              </div>
+
+              <!-- Sidebar -->
+              <sc-if value="{{px.hasSide}}" hint-placeholder-val="{{ true }}">
+                <aside class="pp-side" style="position: sticky; top: 0; display: flex; flex-direction: column; gap: 16px">
+                  <sc-if value="{{px.hasSkills}}" hint-placeholder-val="{{ true }}">
+                    <div style="background: #FFFFFF; border: 1px solid #DEE2DA; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 18px">
+                      <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px">Skills gained</h3>
+                      <sc-for list="{{px.skillGroups}}" as="g" hint-placeholder-count="2">
+                        <div style="display: flex; flex-direction: column; gap: 8px">
+                          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #4A564E">{{g.label}}</span>
+                          <div style="display: flex; flex-wrap: wrap; gap: 6px">
+                            <sc-for list="{{g.chips}}" as="c" hint-placeholder-count="3">
+                              <button type="button" class="ed-skill" aria-describedby="{{c.descId}}" onMouseEnter="{{c.show}}" onMouseLeave="{{c.hide}}" onFocus="{{c.show}}" onBlur="{{c.hide}}" onClick="{{c.toggle}}" style="margin: 0; padding: 5px 11px; border-radius: 999px; border: 1px solid #E6EEE8; background: #E6EEE8; color: #142019; font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: default">{{c.name}}</button>
+                            </sc-for>
+                          </div>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{px.hasAlong}}" hint-placeholder-val="{{ true }}">
+                    <div style="background: #FFFFFF; border: 1px solid #DEE2DA; border-radius: 20px; padding: 22px 14px 14px; display: flex; flex-direction: column; gap: 8px">
+                      <h3 style="margin: 0 8px 6px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px">At the same time</h3>
+                      <sc-for list="{{px.along}}" as="al" hint-placeholder-count="2">
+                        <button type="button" class="ed-also" onClick="{{al.go}}" style="display: flex; align-items: center; gap: 10px; width: 100%; margin: 0; padding: 8px; border: 0; border-radius: 12px; background: transparent; color: #142019; font: inherit; text-align: left; cursor: pointer">
+                          <span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+                            <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #4A564E">{{al.kind}}</span>
+                            <span style="font-weight: 600; font-size: 14px; line-height: 1.3">{{al.title}}</span>
+                            <span style="font-size: 13px; color: #4A564E">{{al.sub}}</span>
+                          </span>
+                          <span aria-hidden="true" style="flex: 0 0 auto; color: {{accent}}; font-weight: 600">→</span>
+                        </button>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                </aside>
+              </sc-if>
+            </div>
+          </div>
+        </sc-if>
       </div>
     </div>
   </sc-if>
@@ -1380,6 +1583,53 @@ class Component extends DCLogic {
   goEdu(id) {
     this.popOrigin = null;
     this.setState({ pop: { type: 'education', id }, mediaIdx: 0, edYear: null, edIntern: null, achTip: null });
+  }
+  openXp(key, e) {
+    this.rememberOrigin(e);
+    clearTimeout(this.hoverT);
+    this.setState({ pop: { type: 'experience', id: key }, hoverJob: null, mediaIdx: 0, achTip: null });
+  }
+  goXp(key) {
+    this.popOrigin = null;
+    this.setState({ pop: { type: 'experience', id: key }, mediaIdx: 0, achTip: null });
+  }
+  // ---------- Experience details (mirrors experience.json; role/org/dates stay in the timeline list) ----------
+  xpData() {
+    if (this._xd) return this._xd;
+    const tasksPh = () => ['[Something you did or built — one line]', '[Something you learned or improved]', '[A result you are proud of]'];
+    this._xd = {
+      cvc: {
+        type: 'Internship', orgName: 'Computer Vision Center (CVC)', location: 'Bellaterra, Barcelona',
+        website: 'https://www.cvc.uab.es', logo: null,
+        tagline: '[One line about this internship — e.g. my first step into computer vision and AI]',
+        media: [{ type: 'image', src: null, alt: 'Lab, team or project photo', caption: '' }],
+        overview: ['[A few more sentences: the team, what you worked on and what you took away from it.]'],
+        tasks: tasksPh(),
+        skills: ['Computer vision', 'Machine learning'],
+        relatedProjectIds: []
+      },
+      ieec: {
+        type: 'Internship', orgName: 'Institut d’Estudis Espacials de Catalunya (IEEC)', location: '[City]',
+        website: 'https://www.ieec.cat', logo: null,
+        tagline: '[One line about this internship — e.g. building the tools behind space-research projects]',
+        media: [{ type: 'image', src: null, alt: 'Lab, team or project photo', caption: '' }],
+        overview: ['[A few more sentences: the research group, your role in it and how it fitted around the degrees.]'],
+        tasks: tasksPh(),
+        skills: [],
+        relatedProjectIds: []
+      },
+      eye: {
+        type: 'Programme', orgName: 'Erasmus for Young Entrepreneurs', location: 'Kaunas, Lithuania',
+        website: 'https://www.erasmus-entrepreneurs.eu', logo: null,
+        tagline: '[One line about the exchange — e.g. six months learning from an experienced entrepreneur]',
+        media: [{ type: 'image', src: null, alt: 'Kaunas, the host company or the team', caption: '' }],
+        overview: ['[A few more sentences: your host entrepreneur, what you did day to day and how it pushed BitSpace forward.]'],
+        tasks: tasksPh(),
+        skills: ['Entrepreneurship', 'Public pitching'],
+        relatedProjectIds: ['bitspace']
+      }
+    };
+    return this._xd;
   }
   // ---------- Education data (mirrors the education entries in the JSON) ----------
   // Every field except id, degree, start and end is optional: missing parts simply don't render.
@@ -2175,6 +2425,9 @@ class Component extends DCLogic {
         descOpacity: hovered ? 1 : 0,
         enter: () => this.hoverIn(i),
         leave: () => this.hoverOut(),
+        open: (e) => this.openXp(j.key, e),
+        aria: 'Open experience: ' + j.role + ', ' + j.org.split(' · ')[0],
+        hintColor: latest ? '#F6F5F0' : accent,
         bg: latest ? accent : '#FFFFFF',
         fg: latest ? '#F6F5F0' : '#142019',
         border: latest ? accent : '#DEE2DA',
@@ -2514,13 +2767,14 @@ class Component extends DCLogic {
     SKILLS_EXTRA.skills.forEach((s) => addSkill(s.name, s.featured));
     PROJECTS.forEach((p) => (p.skills || []).forEach((s) => addSkill(s, false, { id: p.id, title: p.title, org: (J.find((j) => j.key === p.experienceId) || {}).org })));
     XP_SKILLS.forEach((s) => addSkill(s));
+    J.forEach((j) => ((this.xpData()[j.key] || {}).skills || []).forEach((s) => addSkill(s, false, { id: 'xp-' + j.key, xpKey: j.key, title: j.role, org: j.org })));
     this.eduData().forEach((ed) => (ed.skills || []).forEach((s) => addSkill(s, false, { id: 'edu-' + ed.id, eduId: ed.id, title: ed.degree, org: 'UAB' })));
     const skillBase = Array.from(skillMap.values())
       .sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }))
       .map((s, k) => {
         const n = s.uses.length;
-        const nP = s.uses.filter((u) => !u.eduId).length, nD = n - nP;
-        const usedIn = [nP ? nP + (nP === 1 ? ' project' : ' projects') : '', nD ? nD + (nD === 1 ? ' degree' : ' degrees') : ''].filter(Boolean).join(' · ');
+        const nD = s.uses.filter((u) => u.eduId).length, nX = s.uses.filter((u) => u.xpKey).length, nP = n - nD - nX;
+        const usedIn = [nP ? nP + (nP === 1 ? ' project' : ' projects') : '', nX ? nX + (nX === 1 ? ' role' : ' roles') : '', nD ? nD + (nD === 1 ? ' degree' : ' degrees') : ''].filter(Boolean).join(' · ');
         const note = noteOf[keyOf(s.name)] || '';
         return {
           id: 'skill-' + k, name: s.name, featured: s.featured,
@@ -2534,7 +2788,7 @@ class Component extends DCLogic {
             img: '', hasImg: false, focus: 'center', url: '', hasUrl: false,
             uses: s.uses.map((u) => ({
               title: u.title, ctx: u.org ? u.org.split(' · ')[0] : 'Personal',
-              open: (e) => { clearTimeout(this.tipT); this.setState({ achTip: null }); if (u.eduId) this.openEdu(u.eduId, e); else this.openProject(u.id, e); }
+              open: (e) => { clearTimeout(this.tipT); this.setState({ achTip: null }); if (u.eduId) this.openEdu(u.eduId, e); else if (u.xpKey) this.openXp(u.xpKey, e); else this.openProject(u.id, e); }
             })),
             hasUses: n > 0
           }
@@ -2727,6 +2981,107 @@ class Component extends DCLogic {
       };
     }
 
+    // ---------- Experience pop-up view model ----------
+    let px = { isXp: false, m: {}, facts: [], thumbs: [], overview: [], tasks: [], projects: [], along: [], skillGroups: [], prev: {}, next: {} };
+    if (pop && pop.type === 'experience') {
+      const ji = Math.max(0, J.findIndex((x) => x.key === pop.id));
+      const j = J[ji];
+      const xd = this.xpData()[j.key] || {};
+      const latest = j.s <= nowIdx && j.e >= nowIdx;
+      const facts = [
+        { label: 'Dates', value: fmt(j.s) + ' – ' + (j.ongoing ? 'Present' : fmt(j.e)) },
+        { label: 'Duration', value: durTxt(j.months) },
+        { label: 'Organisation', value: j.org.split(' · ')[0] }
+      ];
+      if (has(xd.location)) facts.push({ label: 'Location', value: xd.location });
+      const datesOf = (p) => (p.start ? fmt(toIdx(p.start)) + (p.end ? ' – ' + fmt(toIdx(p.end)) : (p.ongoing ? ' – Present' : '')) : '');
+
+      const media = (xd.media || []).filter((x) => x && (x.type === 'image' || x.type === 'video' || x.type === 'youtube'));
+      const mi = Math.min(this.state.mediaIdx || 0, Math.max(0, media.length - 1));
+      const cur = media[mi] || {};
+      const m = {
+        isImage: cur.type === 'image' && isUrl(cur.src), isVideo: cur.type === 'video' && isUrl(cur.src),
+        isPlaceholder: !isUrl(cur.src) || cur.type === 'youtube',
+        isVideoPh: (cur.type === 'video' && !isUrl(cur.src)) || cur.type === 'youtube',
+        src: cur.src || '', poster: cur.poster || '', alt: cur.alt || '',
+        phLabel: (cur.type === 'youtube' ? 'YouTube · ' : '') + '[' + (cur.alt || 'Image') + ']',
+        caption: cur.caption || '', hasCaption: has(cur.caption), focus: cur.focus || 'center', fit: cur.fit || 'cover'
+      };
+      const thumbs = media.map((it, k) => ({
+        label: (it.type === 'image' ? 'Image ' : 'Video ') + (k + 1) + (it.alt ? ': ' + it.alt : ''), sel: k === mi,
+        border: k === mi ? accent : 'transparent', bg: k === mi ? '#D6E2D9' : '#E6EEE8',
+        thumb: it.type === 'video' ? (it.poster || '') : (it.src || ''),
+        hasImg: it.type === 'youtube' ? false : isUrl(it.type === 'video' ? it.poster : it.src),
+        isVideo: it.type !== 'image', pick: () => this.setState({ mediaIdx: k })
+      }));
+
+      // Projects done in this role (any lane) + related ones (e.g. BitSpace for the Erasmus programme)
+      const xpProjects = PROJECTS.filter((p) => p.experienceId === j.key || (xd.relatedProjectIds || []).includes(p.id));
+      const projects = xpProjects.map((p, k) => {
+        const firstImg = (p.media || []).find((x) => x && x.type === 'image' && x.src);
+        const img = p.cover || (firstImg ? firstImg.src : '');
+        return {
+          title: p.title, dates: datesOf(p), hasDates: !!p.start,
+          skills: (p.skills || []).filter((s) => !/^\s*\[.*\]\s*$/.test(s)).slice(0, 2).map((s) => ({ s })),
+          img, hasImg: isUrl(img), phBg: k % 2 ? '#D6E2D9' : '#E6EEE8',
+          go: () => this.goProject(p.id)
+        };
+      });
+
+      // At the same time: degrees, other roles and the venture that overlap this role
+      const along = [];
+      S.forEach((d) => {
+        if (d.s >= j.e || d.e <= j.s) return;
+        if (d.venture) {
+          if ((xd.relatedProjectIds || []).includes('bitspace')) return;
+          along.push({ kind: 'Venture', title: 'BitSpace', sub: d.left, go: () => this.goProject('bitspace') });
+        } else {
+          along.push({ kind: 'Studies', title: d.right.split(' · ')[0], sub: 'UAB · dual degree', go: () => this.goEdu(d.id) });
+        }
+      });
+      J.forEach((o) => {
+        if (o.key === j.key || o.s >= j.e || o.e <= j.s) return;
+        along.push({ kind: 'Experience', title: o.role, sub: o.org.split(' · ')[0], go: () => this.goXp(o.key) });
+      });
+
+      // Skills gained (each once): from the role, then from its projects
+      const seen = new Set();
+      const chipOf = (raw, g) => {
+        if (!has(raw) || /^\s*\[.*\]\s*$/.test(raw)) return null;
+        const name = canon[keyOf(raw)] || String(raw).trim();
+        const k = keyOf(name);
+        if (seen.has(k)) return null;
+        seen.add(k);
+        const s = skillByKey.get(k);
+        return tipHandlers({ id: 'xps-' + g + '-' + k, name, tip: s ? s.tip : { type: 'Skill', name, years: '', meta: '', description: '', editions: [], hasEditions: false, won: false, result: '', img: '', hasImg: false, url: '', hasUrl: false } });
+      };
+      const skillGroups = [['From the role', xd.skills || []], ['From projects', xpProjects.flatMap((p) => p.skills || [])]]
+        .map(([label, list], g) => ({ label, chips: list.map((s) => chipOf(s, g)).filter(Boolean) }))
+        .filter((g) => g.chips.length);
+
+      const prevJ = J[ji - 1], nextJ = J[ji + 1];
+      const overview = [XP_DESC[j.key] || ''].concat(xd.overview || []).filter(has).map((t) => ({ t }));
+      const tasks = (xd.tasks || []).filter(has).map((t) => ({ t }));
+      px = {
+        isXp: true,
+        title: j.role, org: xd.orgName || j.org, type: xd.type || 'Experience', isCurrent: latest,
+        logo: xd.logo || '', hasLogo: isUrl(xd.logo), noLogo: !isUrl(xd.logo), logoTxt: j.org.split(' · ')[0].slice(0, 4),
+        website: xd.website || '', hasWebsite: isUrl(xd.website),
+        tagline: xd.tagline || '', hasTagline: has(xd.tagline),
+        facts, factCols: 'repeat(' + facts.length + ', minmax(0, 1fr))',
+        hasMedia: media.length > 0, m, thumbs, hasThumbs: media.length > 1, counter: (mi + 1) + ' / ' + media.length,
+        overview, hasOverview: overview.length > 0,
+        tasks, hasTasks: tasks.length > 0,
+        projects, hasProjects: projects.length > 0,
+        along, hasAlong: along.length > 0,
+        skillGroups, hasSkills: skillGroups.length > 0,
+        hasSide: skillGroups.length > 0 || along.length > 0,
+        hasPrev: !!prevJ, hasNext: !!nextJ, hasNav: !!(prevJ || nextJ),
+        prev: prevJ ? { title: prevJ.role, sub: prevJ.org.split(' · ')[0], go: () => this.goXp(prevJ.key) } : {},
+        next: nextJ ? { title: nextJ.role, sub: nextJ.org.split(' · ')[0], go: () => this.goXp(nextJ.key) } : {}
+      };
+    }
+
     // ---------- Projects section: pinned cards + carousel ----------
     const PH = [
       { bg: '#E6EEE8', fg: '#4A564E' },
@@ -2794,7 +3149,7 @@ class Component extends DCLogic {
       hoverFwd: () => this.startScroll(1),
       stopHover: () => this.stopScroll(),
       popOpen: !!pop,
-      pp, pe,
+      pp, pe, px,
       pinned, carItems, carCount: carBase.length,
       awards, achRows,
       cf: this.contactView(accent),

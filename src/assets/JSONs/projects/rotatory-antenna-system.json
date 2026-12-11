@@ -1,8 +1,8 @@
 {
   "id": "rotatory-antenna-system",
-  "title": "Rotatory Antenna System",
-  "tagline": "A rotating antenna station that tracks LEO satellites across the sky in real time and captures their signals — built end to end, from hardware to web interface.",
-  "summary": "End to end: 3D-modelled hardware, part selection, motor firmware, C code that reads TLE data and propagates orbits with SGP4, and a PHP web interface to control it all.",
+  "title": "Rotating Antenna System",
+  "tagline": "An antenna station that tracks LEO satellites across the sky in real time and receives their signals — built end to end, from hardware to software.",
+  "summary": "End to end: 3D-modelled hardware, part selection, motor firmware, C code that reads TLE data and propagates orbits with SGP4, and a PHP interface to control it all.",
 
   "pinned": 1,
 
@@ -14,14 +14,14 @@
   "end": "2026-02",
   "ongoing": false,
 
-  "role": "Engineer Intern",
-  "context": "IEEC · SPCOMNAV research team",
+  "role": "Junior Engineer",
+  "context": "IEEC · Bachelor's thesis",
 
   "overview": [
-    "I designed and built a modular rotating structure that points highly directive antennas at satellites in low Earth orbit (LEO) and follows them across the sky in real time.",
-    "Until then, the team captured signals with directive antennas pointed straight up at the zenith, which limited how much of each satellite pass they could record. A tracking antenna stays on target for the whole pass, expanding the team's signal-capture capabilities.",
-    "The work covered every layer of the system: the mechanical design and parts, the firmware that drives the motors, the C code that predicts where each satellite will be, and the web interface researchers use to control it.",
-    "The project was also my bachelor's thesis for the Telecommunications Electronics Engineering degree at UAB."
+    "I designed and built a modular rotating structure that points different types of directive antennas at satellites in Low Earth orbit (LEO) and follows them across the sky in real time.",
+    "Until then, the team captured signals with antennas pointed straight up at the zenith, which limited how much of each pass they could record. A tracking antenna stays on target for the whole pass, so the team can record more of every signal.",
+    "The work covered every layer of the system: the mechanical design and parts, the motor firmware, the C software that predicts where each satellite will be, and the interface researchers use to control it.",
+    "The system tracked satellites in real time and received ORBCOMM signals. It was also my bachelor's thesis in Electronic Telecommunications Engineering at UAB."
   ],
 
   "media": [
@@ -29,7 +29,9 @@
     { "type": "image", "src": "/projects/rotatory-antenna-system/AntennaWorkStation.jpg", "alt": "The antenna's control workstation", "caption": "The workstation" },
     { "type": "image", "src": "/projects/rotatory-antenna-system/AntennaCaptureStation2.jpg", "alt": "The capture station, north side", "caption": "Capture station — north" },
     { "type": "youtube", "url": "https://www.youtube.com/watch?v=BQt4AMmJ8hA", "start": 0, "alt": "The antenna successfully tracking a satellite pass", "caption": "A successful tracking test during a satellite pass" },
-    { "type": "image", "src": "/projects/rotatory-antenna-system/palurdo.jpg", "alt": "Running a live outdoor demo of the antenna", "caption": "Live demoing is hard (and cold)" }
+    { "type": "image", "src": "/projects/rotatory-antenna-system/palurdo.jpg", "alt": "Running a live outdoor demo of the antenna", "caption": "Live demoing is hard (and cold)" },
+    { "type": "image", "src": "/projects/rotatory-antenna-system/Orbcom_capture.png", "alt": "ORBCOMM signal received during a pass", "caption": "ORBCOMM signal received during a pass" }
+
   ],
 
   "highlights": [

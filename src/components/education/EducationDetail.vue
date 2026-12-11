@@ -14,11 +14,11 @@ import { currentMonthIndex, formatDuration, formatMonth, toMonthIndex } from '..
 import { isMediaPlaceholder, isValidMedia } from '../../utils/media.js'
 import ProjectMedia from '../project/ProjectMedia.vue'
 import EducationInternships from './EducationInternships.vue'
-import EducationProjects from './EducationProjects.vue'
 import EducationSidequests from './EducationSidequests.vue'
-import EducationSkills from './EducationSkills.vue'
 import EducationYears from './EducationYears.vue'
 import DetailFacts from '../ui/DetailFacts.vue'
+import DetailProjectGrid from '../ui/DetailProjectGrid.vue'
+import DetailSkillsCard from '../ui/DetailSkillsCard.vue'
 import DetailHeader from '../ui/DetailHeader.vue'
 import IconDualDegree from '../ui/icons/IconDualDegree.vue'
 import IconGraduation from '../ui/icons/IconGraduation.vue'
@@ -106,11 +106,13 @@ const openProject = (id, event) => emit('open-project', id, event)
 
         <EducationYears v-if="years.length" :years="years" @open-project="openProject" />
         <EducationInternships v-if="internships.length" :internships="internships" @open-project="openProject" />
-        <EducationProjects v-if="projects.length" :projects="projects" @open-project="openProject" />
+        <DetailProjectGrid v-if="projects.length" :projects="projects" @open-project="openProject" />
         <EducationSidequests v-if="sidequests.length" :items="sidequests" />
       </div>
 
-      <EducationSkills :groups="skillGroups" />
+      <aside class="side">
+        <DetailSkillsCard :groups="skillGroups" empty-text="[Skills from this degree]" />
+      </aside>
     </div>
   </div>
 </template>
@@ -302,7 +304,20 @@ const openProject = (id, event) => emit('open-project', id, event)
   color: var(--color-accent);
 }
 
+/* ---- Sidebar ---- */
+.side {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
 @media (max-width: 700px) {
+  .side {
+    position: static;
+  }
+
   .body,
   .body--with-sidebar {
     grid-template-columns: minmax(0, 1fr);
