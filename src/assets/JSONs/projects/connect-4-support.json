@@ -1,0 +1,65 @@
+{
+  "id": "connect-4-support",
+  "title": "Connect 4 Support",
+  "tagline": "[One sentence under the title: what it is and why it matters]",
+  "summary": "[One or two sentences for the project cards]",
+  "experienceId": null,
+  "educationIds": [],
+  "lane": "portfolio",
+  "relatedProjectIds": [],
+  "start": "[YYYY-MM]",
+  "end": "[YYYY-MM]",
+  "ongoing": false,
+  "role": "[Your role]",
+  "context": "[Where it was made: course, team, contest…]",
+  "overview": [
+    "[What the project is and the problem it solves]",
+    "[How you built it and what you learned]"
+  ],
+  "media": [
+    {
+      "type": "image",
+      "src": null,
+      "alt": "[Project photo]"
+    }
+  ],
+  "highlights": [
+    {
+      "label": "[Label]",
+      "title": "[Step title]",
+      "text": "[What this step does]"
+    },
+    {
+      "label": "[Label]",
+      "title": "[Step title]",
+      "text": "[What this step does]"
+    },
+    {
+      "label": "[Label]",
+      "title": "[Step title]",
+      "text": "[What this step does]"
+    }
+  ],
+  "outcomes": [
+    {
+      "value": "[Value]",
+      "label": "[What it measures]"
+    },
+    {
+      "value": "[Value]",
+      "label": "[What it measures]"
+    }
+  ],
+  "skills": [
+    "[Skill]",
+    "[Skill]",
+    "[Skill]"
+  ],
+  "links": [
+    {
+      "label": "[Link label]",
+      "url": "[https://…]",
+      "type": "code"
+    }
+  ]
+}

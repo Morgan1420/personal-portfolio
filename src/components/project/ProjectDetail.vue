@@ -1,8 +1,8 @@
 <script setup>
 // Header + body for one project. Every block renders only when its data exists — PROJECT_POPUP.md §2.
 import { computed } from 'vue'
-import { currentMonthIndex, formatDuration, formatMonth, toMonthIndex } from '../../utils/dates.js'
-import { isValidMedia } from '../../utils/media.js'
+import { currentMonthIndex, formatDuration, formatMonth, isValidMonth, toMonthIndex } from '../../utils/dates.js'
+import { isMediaPlaceholder, isValidMedia } from '../../utils/media.js'
 import DetailFacts from '../ui/DetailFacts.vue'
 import DetailHeader from '../ui/DetailHeader.vue'
 import IconPen from '../ui/icons/IconPen.vue'
@@ -17,13 +17,17 @@ const props = defineProps({
 defineEmits(['close', 'switch'])
 
 const filled = (value) => typeof value === 'string' && value.trim() !== ''
+const isPlaceholderUrl = (url) => /^\[.*\]$/.test(url.trim())
 
 const chip = computed(() => (props.experience ? `${props.experience.organization.short} · ${props.experience.role}` : ''))
 
 const facts = computed(() => {
   const { start, end, ongoing, role, context } = props.project
   const result = []
-  if (start) {
+  if (start && !isValidMonth(start)) {
+    // Not filled in yet, e.g. "[YYYY-MM]": show the placeholders as they are
+    result.push({ label: 'Dates', value: end ? `${start} – ${end}` : start })
+  } else if (start) {
     const from = toMonthIndex(start)
     let dates = formatMonth(from)
     if (end) dates += ` – ${formatMonth(toMonthIndex(end))}`
@@ -39,7 +43,7 @@ const facts = computed(() => {
   return result
 })
 
-const media = computed(() => (props.project.media ?? []).filter(isValidMedia))
+const media = computed(() => (props.project.media ?? []).filter((m) => isValidMedia(m) || isMediaPlaceholder(m)))
 const overview = computed(() => (props.project.overview ?? []).filter(filled))
 const highlights = computed(() =>
   (props.project.highlights ?? [])
@@ -135,17 +139,13 @@ const hasSidebar = computed(() => skills.value.length > 0 || links.value.length 
 
         <div v-if="links.length" class="side-card side-card--tight">
           <h3 class="side-heading side-heading--links">Links</h3>
-          <a
-            v-for="link in links"
-            :key="link.url"
-            class="link"
-            :href="link.url"
-            target="_blank"
-            rel="noopener"
-          >
-            {{ link.label }}
-            <span aria-hidden="true">↗</span>
-          </a>
+          <template v-for="(link, i) in links" :key="i">
+            <span v-if="isPlaceholderUrl(link.url)" class="link link--placeholder">{{ link.label }} {{ link.url }}</span>
+            <a v-else class="link" :href="link.url" target="_blank" rel="noopener">
+              {{ link.label }}
+              <span aria-hidden="true">↗</span>
+            </a>
+          </template>
         </div>
 
         <div v-if="showSiblings" class="side-card">
@@ -453,8 +453,14 @@ const hasSidebar = computed(() => skills.value.length > 0 || links.value.length 
   border-color: var(--color-ink);
 }
 
-.link:hover,
-.link:focus-visible {
+.link--placeholder {
+  border-style: dashed;
+  color: var(--color-muted);
+  font-weight: 500;
+}
+
+a.link:hover,
+a.link:focus-visible {
   background: var(--color-accent);
   border-color: var(--color-accent);
   color: var(--color-on-accent);

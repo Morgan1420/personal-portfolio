@@ -30,7 +30,7 @@ Things waiting on Jan. Remove an entry once it's decided, and record the outcome
 - [ ] `achievements.json`: every description in `[brackets]`, the `[City]` values, AESSBot's `[Competition type]`, and the `[Acceleration program]` and `[Bootcamp]` entries.
 
 - [ ] `[finish this sentence…]` in `src/assets/JSONs/projects/usrp-x440-tool.json`.
-- [ ] Projects 1–6 are templates (`projects/template-*.json`), and the BitSpace and BSProof cards have no images yet.
+- [ ] Sumo Robot, Connect 4 Support, Musical Model, Mobile Connection FGC and Saved by the Bell are all `[placeholders]` (dates, text, photo, skills, link, lane `portfolio`, no `experienceId` / `educationIds` yet). Their assets go in `public/projects/<id>/`. The BitSpace and BSProof cards have no images yet.
 
 ## Video
 

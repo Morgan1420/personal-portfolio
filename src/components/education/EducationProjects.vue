@@ -2,13 +2,14 @@
 // "Projects": the degree's projects (educationIds), thesis excluded — docs/EDUCATION_POPUP.md §3.6.
 import { projectCover } from '../../composables/useProjects.js'
 import { isPlaceholder } from '../../composables/useEducation.js'
+import { isValidMonth } from '../../utils/dates.js'
 
 defineProps({
   projects: { type: Array, required: true },
 })
 const emit = defineEmits(['open-project'])
 
-const year = (project) => (project.start ? project.start.slice(0, 4) : '')
+const year = (project) => (isValidMonth(project.start) ? project.start.slice(0, 4) : '')
 const firstSkills = (project) =>
   (project.skills ?? []).filter((s) => String(s ?? '').trim() && !isPlaceholder(s)).slice(0, 2)
 </script>

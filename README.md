@@ -11,3 +11,5 @@ Possibles millores
 - Abour me: Idiomes, fer que quedi clar el nivell i tal
 - Fotos: fer grans i poder moure amb fletxes
 - Pop up experiència
+- fer apte per telèfons
+- Fer que al lituà i a l'alemany apareguin textos dient el que se i el que no se

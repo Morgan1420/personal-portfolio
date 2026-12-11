@@ -2,7 +2,7 @@
 // "Internships": one accordion row per internship — docs/EDUCATION_POPUP.md §3.5.
 import { ref } from 'vue'
 import { projectCover } from '../../composables/useProjects.js'
-import { formatMonth, toMonthIndex } from '../../utils/dates.js'
+import { formatMonth, isValidMonth, toMonthIndex } from '../../utils/dates.js'
 
 defineProps({
   internships: { type: Array, required: true }, // internshipsOf(): [{ job, projects }]
@@ -14,7 +14,7 @@ const toggle = (id) => (openId.value = openId.value === id ? null : id)
 
 const dates = ({ start, end }) =>
   start ? `${formatMonth(toMonthIndex(start))} – ${end ? formatMonth(toMonthIndex(end)) : 'Present'}` : ''
-const year = (project) => (project.start ? project.start.slice(0, 4) : '')
+const year = (project) => (isValidMonth(project.start) ? project.start.slice(0, 4) : '')
 </script>
 
 <template>

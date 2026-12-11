@@ -16,6 +16,8 @@ const index = ref(0)
 const measuredFit = ref({}) // src → 'cover' | 'contain'
 
 const current = computed(() => props.items[index.value])
+// An image without a file yet: its alt in brackets (once, even if the alt already has them)
+const placeholderText = (alt) => (/^\[.*\]$/.test(alt?.trim() ?? '') ? alt.trim() : `[${alt?.trim() || 'Photo'}]`)
 const youTubeId = computed(() => (current.value.type === 'youtube' ? parseYouTubeId(current.value.url) : null))
 
 const imageStyle = computed(() => ({
@@ -48,7 +50,7 @@ function thumbnailLabel(item, i) {
   <figure class="media">
     <div class="media__frame">
       <div v-if="current.type === 'image' && !current.src" class="media__placeholder">
-        <span>[{{ current.alt || 'Photo' }}]</span>
+        <span>{{ placeholderText(current.alt) }}</span>
       </div>
       <img
         v-else-if="current.type === 'image'"

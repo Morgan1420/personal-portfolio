@@ -1,6 +1,6 @@
 // Seamless auto-scrolling for the projects carousel and the skills rows.
 // All of them share one requestAnimationFrame loop; each pauses on its own.
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, toValue, watch } from 'vue'
 import { useDetailModal } from './useDetailModal.js'
 
 const TOUCH_RESUME_DELAY = 1500
@@ -30,7 +30,7 @@ function stop(step) {
  * @param {object}   opts
  * @param {Ref}      opts.scroller  the element that scrolls
  * @param {Ref}      opts.list      the element whose children are the items, rendered `copies` times
- * @param {number}   opts.copies    how many times the set is rendered
+ * @param {number|Ref|Function} opts.copies  how many times the set is rendered (may change)
  * @param {number}   opts.speed     px per frame
  * @param {boolean}  opts.reverse   true: content moves left → right
  * @param {Function} opts.pausedBy  extra reactive pause condition
@@ -60,7 +60,7 @@ export function useMarquee({ scroller, list, copies = 2, speed, reverse = false,
   function step() {
     const el = scroller.value
     const items = list.value?.children
-    const perSet = items ? items.length / copies : 0
+    const perSet = items ? items.length / toValue(copies) : 0
     if (!el || !perSet) return
     const setWidth = items[perSet].offsetLeft - items[0].offsetLeft
     // Too few items to overflow by a whole set: a loop can't be seamless, so stay still

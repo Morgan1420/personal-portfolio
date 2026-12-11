@@ -39,7 +39,7 @@ Education lives in its own `education.json` (see `docs/EDUCATION_POPUP.md`); `pr
 | `cover` | string | card image; falls back to the first image in `media` |
 | `laneLabel` | `{left,right}` | venture lanes only |
 | `relatedProjectIds` | string[] | not displayed yet |
-| `start`, `end` | `"YYYY-MM"` \| null | |
+| `start`, `end` | `"YYYY-MM"` \| null | a `[placeholder]` is shown as text in Dates (no duration) |
 | `ongoing` | boolean | `end: null` + `ongoing: true` = still running; `end: null` alone = unknown end |
 | `role`, `context` | string | |
 | `overview` | string[] | paragraphs |

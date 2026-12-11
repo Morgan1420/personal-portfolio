@@ -43,7 +43,7 @@ function alsoThatYear(Y, entry) {
     }
   }
   for (const project of projects) {
-    if (!project.start || project.lane === 'venture') continue
+    if (!isValidMonth(project.start) || project.lane === 'venture') continue
     const start = toMonthIndex(project.start)
     const end = project.end ? toMonthIndex(project.end) : project.ongoing ? now : start
     if (overlaps(start, end)) {
