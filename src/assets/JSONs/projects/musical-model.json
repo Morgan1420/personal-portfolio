@@ -1,0 +1,93 @@
+{
+  "id": "musical-model",
+  "title": "Musical Model",
+  "tagline": "A convolutional neural network, built in Matlab, that identifies 13 piano notes from spectrograms of short audio clips, trained on a dataset I recorded myself.",
+  "summary": "A convolutional neural network, built in Matlab, that identifies 13 piano notes from spectrograms of short audio clips, trained on a dataset I recorded myself.",
+  "experienceId": null,
+  "educationIds": ["telecom", "computer"],
+  "lane": "portfolio",
+  "relatedProjectIds": [],
+  "start": "2026-03",
+  "end": "2026-06",
+  "ongoing": false,
+  "role": "Developer",
+  "context": "UAB · Intelligent Instrumentation Systems",
+  "overview": [
+    "I built a convolutional neural network (CNN) in Matlab that listens to half a second of piano and identifies which note it is, among 13 notes from Do3 (middle C) to Do4.",
+    "CNNs are best known for recognising images, so the key step was turning sound into images: I converted every recording into a spectrogram and fed those to the network.",
+    "It was the final project of my Intelligent Instrumentation Systems course, and I made the whole dataset myself, with 30 recordings of every note.",
+    "I also learned the hard way that Do3 and C3 are not the same note: Do3 is middle C, which English-language notation calls C4."
+  ],
+  "media": [
+    {
+      "type": "youtube",
+      "url": "https://youtu.be/5m3q8nBwmb8",
+      "alt": "Demo video of the model in action",
+      "caption": "The model identifying notes in a live demo"
+    },
+    {
+      "type": "image",
+      "src": "/projects/musical-model/hands.png",
+      "alt": "Setup used to record the dataset and test the model",
+      "caption": "Setup for recording the dataset and testing the model"
+    },
+    {
+      "type": "image",
+      "src": "/projects/musical-model/output.png",
+      "alt": "The model's prediction during a test run",
+      "caption": "Model output for a test run"
+    }
+  ],
+  "highlights": [
+    {
+      "label": "Data",
+      "title": "Record the dataset",
+      "text": "With a Matlab script, I recorded 30 half-second clips of every note, played on a phone piano app."
+    },
+    {
+      "label": "Spectrogram",
+      "title": "Turn sound into images",
+      "text": "Each clip becomes a spectrogram, so the network sees every note as a distinct visual pattern."
+    },
+    {
+      "label": "Model",
+      "title": "Design the network",
+      "text": "Two convolution blocks (16 and 32 filters) with batch normalisation, ReLU and max pooling, ending in 13 outputs."
+    },
+    {
+      "label": "Train & test",
+      "title": "Train, fix, test",
+      "text": "The first attempts failed, so I iterated with deeper networks. It was trained on an 80/20 train–validation split and tested live on a piano app."
+    }
+  ],
+  "outcomes": [
+    {
+      "value": "10/10",
+      "label": "Project grade"
+    },
+    {
+      "value": "13",
+      "label": "Notes identified"
+    }
+  ],
+  "skills": [
+    "Deep learning",
+    "CNN",
+    "Audio classification",
+    "Spectrograms",
+    "Dataset creation",
+    "Matlab"
+  ],
+  "links": [
+    {
+      "label": "Project report (in Catalan)",
+      "url": "/projects/musical-model/SII_Treball_JanMoran_1633686.pdf",
+      "type": "report"
+    },
+    {
+      "label": "GitHub repo",
+      "url": "https://github.com/Morgan1420/CNN_notes_piano",
+      "type": "code"
+    }
+  ]
+}

@@ -18,6 +18,9 @@ export function parseYouTubeId(url) {
 
 export const youTubeThumbnail = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
 
+/** An image whose file isn't there yet (src null): the viewer shows a placeholder tile. */
+export const isMediaPlaceholder = (item) => item?.type === 'image' && !item.src
+
 /** Items the viewer can actually show: unknown types and missing sources are skipped. */
 export function isValidMedia(item) {
   if (item?.type === 'image' || item?.type === 'video') return !!item.src

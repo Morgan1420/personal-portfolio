@@ -1,0 +1,127 @@
+{
+  "_comment": "Education entries: the timeline studies lanes, the About card and the two education pop-ups (one source of truth). fullName = the About card title; laneLabel = the text on the timeline bar. Text in [brackets] is a placeholder Jan will fill in. grade/credits: null = hidden. media: same rules as projects (image | video | youtube; src null = placeholder). years: one entry per academic year, oldest first.",
+  "education": [
+    {
+      "id": "telecom",
+      "degree": "Telecommunications Engineering",
+      "fullName": "BSc in Electronic Telecommunications Engineering",
+      "type": "Bachelor’s degree",
+      "institution": "Universitat Autònoma de Barcelona",
+      "institutionShort": "UAB",
+      "laneLabel": { "left": "Engineering Student", "right": "Telecommunications Engineering · UAB" },
+      "start": "2021-09",
+      "end": "2026-07",
+      "grade": "7.5/10",
+      "credits": "327",
+      "pairId": "computer",
+      "tagline": "I always wondered what a telecom engineer did. Now I wonder what it doesn't.",
+      "media": [
+        { "type": "image", "src": "/education/orla.jpg", "alt": "The 2026 graduation panel of the engineering school", "caption": "Our class's graduation panel" },
+        { "type": "image", "src": "/education/aa.jpg", "alt": "Graduation photo", "caption": "Graduation photo" },
+        { "type": "image", "src": "/education/Lab.png", "alt": "Working in the university lab", "caption": "Working in the lab" }
+      ],
+      "overview": [
+        "Studying telecommunications has been a hard but rewarding process.",
+        "I remember thinking I understood everything at the beginning: yes, sure, Maxwell's equations made sense, complex numbers were not that complex, and adding impedances was just adding.",
+        "But come second and third year and the basics really start to pile up. You struggle to fit Maxwell's equations into transmission-line theory, to see where the complex numbers hide inside a QSFP transceiver, and to make sense of the capacitor in an integrator.",
+        "Luckily, if you draw enough lines, all the dots end up connecting, and the beauty behind the Fourier transform starts showing.",
+        "What I enjoyed the most was circuit design: making filters and modulators, and burning op-amps in the lab.",
+        "I closed the degree with a bachelor's thesis on a satellite-tracking antenna, which put most of what I had learned to work.",
+        "Studying telecommunications has been one of the best decisions of my life."
+      ],
+      "years": [
+        { "line": "Learning the basics: Fourier, Maxwell and circuit design.", "subjects": [] },
+        { "line": "Trying to understand transmission-line theory and what makes a signal.", "subjects": [] },
+        { "line": "Working with signal processing and the first circuits with real applications.", "subjects": [] },
+        { "line": "Designed the full radio electronic pipeline: signal generators, mixers, filters, everything you can find in a radio.", "subjects": [] },
+        { "line": "Worked on my bachelor's thesis, and learned about microelectronics and AI.", "subjects": [] }
+      ],
+      "thesisProjectId": "rotatory-antenna-system",
+      "internshipIds": ["cvc", "ieec"],
+      "skills": [
+        "Signal processing",
+        "Fourier analysis",
+        "Electromagnetism",
+        "Transmission-line theory",
+        "Electronics",
+        "Analog electronics",
+        "Circuit design",
+        "Filter design",
+        "Op-amp circuits",
+        "Modulation",
+        "RF electronics",
+        "Microelectronics",
+        "MATLAB",
+        "PCB fabrication & soldering",
+        "Digital signal processing",
+        "Digital electronics",
+        "Digital communications",
+        "Microwave engineering",
+        "Laboratory instrumentation"
+      ],
+      "links": []
+    },
+    {
+      "id": "computer",
+      "degree": "Computer Engineering",
+      "fullName": "BSc in Computer Engineering",
+      "type": "Bachelor’s degree",
+      "institution": "Universitat Autònoma de Barcelona",
+      "institutionShort": "UAB",
+      "laneLabel": { "left": "Engineering Student", "right": "Computer Engineering · UAB" },
+      "start": "2021-09",
+      "end": "2026-07",
+      "grade": "7.5/10",
+      "credits": "327",
+      "pairId": "telecom",
+      "tagline": "AI has shaken up the field, but I was always meant to be a computer engineer.",
+      "media": [
+        { "type": "image", "src": "/education/orla.jpg", "alt": "The 2026 graduation panel of the engineering school", "caption": "Our class's graduation panel" },
+        { "type": "image", "src": "/education/aa.jpg", "alt": "Graduation photo", "caption": "Graduation photo" },
+        { "type": "image", "src": "/education/Lab.png", "alt": "Working in the university lab", "caption": "Working in the lab" }
+      ],
+      "overview": [
+        "Computer engineering has always been my strong suit and, since I already knew how to code before reaching university, the first year was just a warm-up.",
+        "After that everything got a bit more complicated, though not less fun. I enjoyed thinking about the logic behind search algorithms and understanding how an AI is trained.",
+        "I also took great joy in code optimisation and parallelisation with OpenMP, MPI and CUDA. I even liked web development, though it has never been my passion.",
+        "Where I think I want to go, though, is towards embedded systems design, which makes a lot of sense once you see my projects and the other degree I studied.",
+        "I will always enjoy computer engineering, especially coding, even if AI has taken some of the fun out of it."
+      ],
+      "years": [
+        { "line": "Learned the core concepts of what computer engineering is all about.", "subjects": [] },
+        { "line": "Consolidated my programming skills and learned what makes a computer.", "subjects": [] },
+        { "line": "Worked on frontends, backends and databases.", "subjects": [] },
+        { "line": "Learned about code optimisation, parallelisation and embedded systems.", "subjects": [] },
+        { "line": "Made my bachelor's thesis and several AI models.", "subjects": [] }
+      ],
+      "thesisProjectId": "usrp-x440-tool",
+      "internshipIds": ["cvc", "ieec"],
+      "skills": [
+        "C / C++",
+        "Python",
+        "GNU/Linux",
+        "Git & GitHub",
+        "Algorithms",
+        "Computer architecture",
+        "Code optimisation",
+        "Parallel programming",
+        "OpenMP",
+        "MPI",
+        "CUDA (basic)",
+        "Embedded systems",
+        "Artificial intelligence",
+        "Machine learning",
+        "Neural networks",
+        "Databases",
+        "Frontend & backend development",
+        "Web development",
+        "Object-oriented programming",
+        "Operating systems",
+        "Computer networks",
+        "Software engineering",
+        "SQL"
+      ],
+      "links": []
+    }
+  ]
+}

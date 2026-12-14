@@ -1,4 +1,6 @@
-// Skills: skills.json + every project's skills + experience.json — docs/SKILLS_SECTION.md §1.
+// Skills: skills.json + every project's skills + experience.json + education.json — docs/SKILLS_SECTION.md §1.
+// Degrees count as uses (EDUCATION_POPUP.md §4). education.json is read directly: useEducation imports this file.
+import educationData from '../assets/JSONs/education.json'
 import { experience } from '../assets/JSONs/experience.json'
 import data from '../assets/JSONs/skills.json'
 import { experienceById, projects } from './useProjects.js'
@@ -28,20 +30,42 @@ function add(raw, { featured = false, note, use } = {}) {
   const skill = merged.get(key)
   skill.featured ||= featured
   skill.note ||= note ?? ''
-  if (use && !skill.uses.some((u) => u.projectId === use.projectId)) skill.uses.push(use)
+  if (use && !skill.uses.some((u) => u.key === use.key)) skill.uses.push(use)
 }
 
 for (const skill of listed) add(skill.name, skill)
 for (const project of projects) {
   const use = {
+    key: `project:${project.id}`,
     projectId: project.id,
     title: project.title,
     org: experienceById(project.experienceId)?.organization?.short ?? 'Personal',
   }
   for (const skill of project.skills ?? []) add(skill, { use })
 }
+// Roles count as uses too (EXPERIENCE_POPUP.md §4)
 for (const job of experience) {
-  for (const skill of job.skills ?? []) add(skill)
+  const use = { key: `experience:${job.id}`, experienceId: job.id, title: job.role, org: job.organization?.short ?? '' }
+  for (const skill of job.skills ?? []) add(skill, { use })
+}
+for (const degree of educationData.education ?? []) {
+  const use = { key: `education:${degree.id}`, educationId: degree.id, title: degree.degree, org: degree.institutionShort ?? '' }
+  for (const skill of degree.skills ?? []) add(skill, { use })
+}
+
+const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`
+
+/** "Used in 2 projects · 1 role · 1 degree"; a part that is 0 is left out. */
+function usedIn(uses) {
+  const projectCount = uses.filter((u) => u.projectId).length
+  const roleCount = uses.filter((u) => u.experienceId).length
+  const degreeCount = uses.filter((u) => u.educationId).length
+  const parts = [
+    projectCount && plural(projectCount, 'project', 'projects'),
+    roleCount && plural(roleCount, 'role', 'roles'),
+    degreeCount && plural(degreeCount, 'degree', 'degrees'),
+  ]
+  return `Used in ${parts.filter(Boolean).join(' · ')}`
 }
 
 /** Same shape as an achievements entry, so they share a pop-over. */
@@ -53,7 +77,7 @@ const toItem = ({ name, featured, note, uses }) => {
     featured,
     uses,
     type: featured ? 'Core skill' : 'Skill',
-    meta: count ? `Used in ${count} ${count === 1 ? 'project' : 'projects'}` : note ? '' : 'Not linked to a project yet',
+    meta: count ? usedIn(uses) : note ? '' : 'Not linked to a project yet',
     description: note,
     won: false,
     editions: [],
@@ -64,12 +88,23 @@ export const skills = [...merged.values()]
   .sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }))
   .map(toItem)
 
+const byKey = new Map(skills.map((skill) => [skill.id, skill]))
+
+/** The Skills-section entry for any spelling of a skill (aliases included), or null if hidden / a placeholder. */
+export function skillByName(raw) {
+  if (!String(raw ?? '').trim() || isPlaceholder(raw)) return null
+  return byKey.get(keyOf(canonical.get(keyOf(raw)) ?? String(raw).trim())) ?? null
+}
+
 /** Dealt round-robin, so every row mixes letters and featured chips. */
 export const skillRows = Array.from({ length: ROWS }, (_, row) => skills.filter((_, k) => k % ROWS === row))
 
 function validate() {
   const sources = new Set(
-    [...projects, ...experience].flatMap((source) => source.skills ?? []).filter((s) => !isPlaceholder(s)).map(keyOf),
+    [...projects, ...experience, ...(educationData.education ?? [])]
+      .flatMap((source) => source.skills ?? [])
+      .filter((s) => !isPlaceholder(s))
+      .map(keyOf),
   )
   const owners = new Map()
   const unused = []

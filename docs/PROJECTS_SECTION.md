@@ -22,7 +22,7 @@ All cards come from the project files (`src/assets/JSONs/projects/*.json`, `_`-p
 
 Carousel order: all non-pinned projects, newest `start` first; projects without `start` go last (in file order).
 
-Set now: `rotatory-antenna-system` → `"pinned": 1`, `usrp-x440-tool` → `2`, `signal-processing-ui` → `3`. Add the six `template-N.json` files (placeholders Jan will fill later). Remove `bitspace` from `bsproof.relatedProjectIds` and vice versa — they are unrelated.
+Set now: `rotatory-antenna-system` → `"pinned": 1`, `usrp-x440-tool` → `2`, `signal-processing-ui` → `3`. The six `template-N.json` placeholders were later replaced by `sumo-robot`, `connect-4-support` and `musical-model`; `mobile-connection-fgc` and `saved-by-the-bell` were added the same way (all fields `[placeholders]`). Remove `bitspace` from `bsproof.relatedProjectIds` and vice versa — they are unrelated.
 
 **Placeholder images** (no cover/image): card image area filled with a rotating colour — `--color-tint`, `--color-accent`, `--color-tint-2` (text `--color-muted` / `--color-on-accent` / `--color-ink-2`) — with a centred mono 13px label `[Project image]` (carousel: `[Image]` + the title, 12px).
 

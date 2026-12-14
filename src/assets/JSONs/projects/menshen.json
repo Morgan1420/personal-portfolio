@@ -1,0 +1,80 @@
+{
+  "id": "menshen-machine",
+  "title": "Menshen Machine",
+  "tagline": "A plan to join provider-shared and factory-owned machine sensors in a single network.",
+  "summary": "A plan to bring together the sensors that machine providers share with a factory and the ones the factory adds itself. Built for Menshen Iber at Innovation Day, where it won first prize.",
+  "experienceId": null,
+  "educationIds": [],
+  "lane": "portfolio",
+  "relatedProjectIds": [],
+  "start": "2024-10",
+  "end": "2024-12",
+  "ongoing": false,
+  "role": "Co-designer",
+  "context": "Innovation Day",
+  "overview": [
+    "Factory machines usually come with sensors that both the factory and the machine provider can access. Although it is known for factories to add their own sensors too.",
+    "We were asked to bring both sets of sensors together, keeping in mind privacy, data storage and the future integration of a model that predicts machine failures over time.",
+    "We developed it for Innovation Day in Molins de Rei, for the company Menshen Iber. We pitched it as best we could and won first prize."
+  ],
+  "media": [
+    {
+      "type": "image",
+      "src": "/projects/menshen/winners.jpg",
+      "alt": "The team with the Innovation Day award",
+      "caption": "Our team at the Innovation Day award ceremony"
+    },
+    {
+      "type": "image",
+      "src": "/projects/menshen/diagram.png",
+      "alt": "First sketches of the network diagram",
+      "caption": "First sketches of the network diagram"
+    },
+    {
+      "type": "image",
+      "src": "/projects/menshen/working.jpg",
+      "alt": "Brainstorming",
+      "caption": "Brainstorming"
+    }
+  ],
+  "highlights": [
+    {
+      "label": "Visit",
+      "title": "Visit the plant",
+      "text": "We visited Menshen Iber's plant in Molins de Rei to see its machines and needs."
+    },
+    {
+      "label": "Interview",
+      "title": "Ask the experts",
+      "text": "We asked experienced professors how they would tackle the problem."
+    },
+    {
+      "label": "Connect",
+      "title": "Connect the machines",
+      "text": "A network design linking every machine to one server, built around the company's requirements."
+    },
+    {
+      "label": "Predict",
+      "title": "Prepare for prediction",
+      "text": "We planned the data collection for a model that predicts when components need replacing."
+    }
+  ],
+  "outcomes": [
+    {
+      "value": "1st place",
+      "label": "Best innovation project of the university community, Innovation Day 2024"
+    }
+  ],
+  "skills": [
+    "Pitching",
+    "System design",
+    "Industrial networking"
+  ],
+  "links": [
+    {
+      "label": "LinkedIn post",
+      "url": "https://lnkd.in/p/dtQetz-i",
+      "type": "post"
+    }
+  ]
+}

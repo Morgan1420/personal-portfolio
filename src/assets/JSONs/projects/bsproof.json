@@ -1,6 +1,7 @@
 {
   "id": "bsproof",
   "title": "BSProof",
+  "tagline": "An app that grades how well a supplement works, based on scientific evidence.",
   "summary": "An app that grades supplements on scientific evidence, cutting through the noise and confusion of buying them.",
 
   "experienceId": "eye",
@@ -9,5 +10,87 @@
 
   "start": "2026-07",
   "end": "2027-01",
-  "ongoing": false
+  "ongoing": false,
+
+  "role": "Co-developer",
+  "context": "Erasmus for Young Entrepreneurs",
+
+  "overview": [
+    "Supplements are everywhere, and so is the confusion about which ones actually work. BSProof is an app that grades supplements, such as vitamin D or magnesium, on the scientific evidence behind them.",
+    "You take a photo of a supplement's label, and an algorithm reviews the research on it, grades how well it works and presents the result in a clear, structured way.",
+    "I helped build it with three entrepreneurship students from Lithuania and Azerbaijan, as part of the Erasmus for Young Entrepreneurs programme.",
+    "It showed me what developing and launching an app looks like from an entrepreneur's point of view, which is exactly what I'm now doing with BitSpace."
+  ],
+
+  "media": [
+    {
+      "type": "image",
+      "src": "/projects/bs-proof/computermenu.png",
+      "alt": "Landing page for the BSProof website",
+      "caption": "Landing page for the BSProof website"
+    },
+    {
+      "type": "image",
+      "src": "/projects/bs-proof/screenshots.png",
+      "alt": "Some screens of the app",
+      "caption": "Some screens of the BSProof app"
+    },
+    {
+      "type": "image",
+      "src": "/projects/bs-proof/josegon.jpg",
+      "alt": "Me at the Hackathon",
+      "caption": "Me at the Hackathon"
+    }
+  ],
+
+  "highlights": [
+    {
+      "label": "Scan",
+      "title": "Scan the supplement",
+      "text": "The user takes a photo of the supplement's label and the app extracts its ingredients."
+    },
+    {
+      "label": "Read",
+      "title": "Read the literature",
+      "text": "The algorithm searches papers and studies on the supplement and extracts their results."
+    },
+    {
+      "label": "Grade",
+      "title": "Grade the evidence",
+      "text": "Each result is graded on its outcome, its certainty and the credibility of the study behind it."
+    },
+    {
+      "label": "Present",
+      "title": "Present the verdict",
+      "text": "The data is filtered into a clear answer, so the user knows whether the supplement is likely to work."
+    }
+  ],
+
+  "skills": [
+    "Entrepreneurship",
+    "Prototyping",
+    "AI-assisted development",
+    "Claude Code",
+    "Claude Design"
+  ],
+
+  "outcomes": [
+    {
+      "value": "2nd place",
+      "label": "BioRed Hackathon, Lithuania"
+    }
+  ],
+
+  "links": [
+    {
+      "label": "BSProof web app",
+      "url": "https://bs-proof-dashboard.vercel.app/",
+      "type": "website"
+    },
+    {
+      "label": "GitHub repo",
+      "url": "https://github.com/IceFrosst/BS-PROOF",
+      "type": "code"
+    }
+  ]
 }

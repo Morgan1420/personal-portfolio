@@ -21,8 +21,9 @@ The visual language of jan-moran.com. Tokens live in `src/styles/tokens.css`; th
 | `--color-muted` | `#4A564E` | Labels, captions, dates |
 | `--color-accent` | `#1E4D3A` | Dark green — CTAs, highlights, green sections |
 | `--color-on-accent` | `#F6F5F0` | Text on green |
-| `--color-on-accent-soft` | `rgba(246,245,240,.16)` | Logo tile on the current (green) work box |
+| `--color-on-accent-soft` | `rgba(246,245,240,.16)` | Translucent tile on green — unused since the work boxes got real logos |
 | `--color-overlay` | `rgba(20,32,25,.45)` | Pop-up backdrop |
+| `--color-overlay-light` | `rgba(20,32,25,.40)` | Language notice backdrop (+ `blur(3px)`) |
 | `--color-media-chip` | `rgba(20,32,25,.6)` | "1 / N" counter on pop-up media |
 | `--color-line` | `#DEE2DA` | Borders, dividers |
 | `--color-line-dashed` | `#A9B3AA` | Dashed timeline gaps |
@@ -33,6 +34,8 @@ The visual language of jan-moran.com. Tokens live in `src/styles/tokens.css`; th
 | `--color-gold-bg` | `#F6E7B8` | Result and winning-year pills |
 | `--color-gold-text` | `#5C4409` | Text on `--color-gold-bg` |
 | `--color-gold-tint` | `rgba(217,174,58,.16)` | Won chip on green |
+| `--color-gold-wash` | `#FBF3DC` | Won chip on cream (education Sidequests) |
+| `--color-live-dot` | `#9BE3B4` | Pulsing dot on the experience pop-up's "Current" chip |
 | `--color-on-accent-border` | `rgba(246,245,240,.4)` | Chip outline on green |
 | `--color-on-accent-rule` | `rgba(246,245,240,.25)` | Hairline on green |
 | `--color-veil` | `rgba(246,245,240,.74)` | Over an award card's blurred photo |
@@ -65,6 +68,7 @@ Rules:
 | Hero name | Bricolage Grotesque | `--fs-hero` | 700 | .95 | -0.03em |
 | Section H2 | Bricolage Grotesque | `--fs-h2` | 700 | 1.05 | -0.02em |
 | About H2 | Bricolage Grotesque | `--fs-h2-about` | 700 | 1.08 | -0.02em |
+| Pop-up title | Bricolage Grotesque | `--fs-popup-title`; next to a logo `--fs-popup-title-beside` (`clamp(32px,4vw,50px)`) | 700 | 1.02 | -0.02em |
 | Card title | Bricolage Grotesque | 24–30px | 700 | 1.1 | -0.01em |
 | Lead | Inter | 20px | 400 | 1.55 | — |
 | Body | Inter | 17px | 400 | 1.6–1.7 | — |
@@ -93,6 +97,8 @@ pill `999px` · xl `28px` (hero photo, modal) · card `22px` · md `20px` · til
 - Default transition `.2–.25s ease`; box geometry `.3s ease`; entrances use `cubic-bezier(.2,.7,.2,1)`.
 - Press feedback: `transform: scale(.96)` on `:active`.
 - Hover styles also apply on `:focus-visible`.
+- `--shadow-lift` `0 8px 20px rgba(30,77,58,.12)`: education pop-up bars and cards on hover / focus, with an accent border and `translate: 0 -2px`.
+- `--shadow-lang-pop` `0 16px 36px rgba(20,32,25,.16)`: About language pop-over. `--shadow-ok-hover` `0 8px 18px rgba(30,77,58,.25)`: the language notice's primary button on hover / focus.
 - `prefers-reduced-motion: reduce` → no transitions/animations; end states only.
 
 ---
@@ -126,9 +132,10 @@ A 2px accent bar drawn with `background-image` that grows left→right: `backgro
 ### Language picker ✅
 
 - Trigger: mono 14px/500 code (`EN`), small chevron (down when closed, up when open), no border, ≥44×44 target. Underline shows on hover/focus **and while open**.
-- Menu: 168px wide, white, 1px line border, radius 14, `--shadow-menu`, 6px padding, opens below-right (`top: calc(100% + 10px); right: 0`).
-- Rows: h 44, radius 10, gap 12: code (mono 13, accent, 24px wide) + native name (Inter 15/500). Selected row bg `--color-tint`; others hover `--color-tint-hover`. No checkmark.
-- Languages: EN English · CA Català · ES Español · LT Lietuvių · DE Deutsch.
+- Menu: 210px wide, white, 1px line border, radius 14, `--shadow-menu`, 6px padding, opens below-right (`top: calc(100% + 10px); right: 0`); when the button is too close to the left edge (wrapped mobile nav) it opens below-left instead.
+- Rows: h 44, radius 10, gap 12: code (mono 13, accent, 24px wide) + native name (Inter 15/500, flex 1) + level on the right (mono 11, muted: "Native", "C1", "A2", "A1"). Selected row bg `--color-tint`; others hover `--color-tint-hover`. No checkmark.
+- Languages and levels come from `src/assets/JSONs/languages.json` (`docs/LANGUAGES.md`), in this order: EN English · CA Català · ES Español · DE Deutsch · LT Lietuvių.
+- The choice is remembered in `localStorage`; copy is still English-only.
 - Behaviour: click toggles; choosing closes; **Esc and outside click close** (the prototype lacked outside-click — implement it). Use `aria-haspopup`, `aria-expanded`.
 
 ### Hero ✅
@@ -149,7 +156,7 @@ A 2px accent bar drawn with `background-image` that grows left→right: `backgro
   - Left (`flex: 1.5 1 480px`): H2 "Dual engineer **& entrepreneur**" (the "& entrepreneur" in accent), then two 17px/1.7 paragraphs, ink-2, max 600px.
   - Right (`flex: 1 1 360px`), stacked 12px:
     - **Education card**: cream on white, radius 20. Header row: "EDUCATION" (mono 12 uppercase muted) + "Dual degree" outline pill (accent). Two rows split by a line: 40×40 accent icon tile (radius 12; antenna icon for Telecom, monitor for Computer) + degree (17/600) + "Universitat Autònoma de Barcelona · 2021 – 2026" (14, muted).
-    - **Languages card**: cream, radius 16. "LANGUAGES" label (96px column) + codes in mono 15: **CA ES EN** at weight 700 ink, LT DE at 400 muted, each an `<abbr title="Catalan — native">`. Below a 1px line: pen icon + note (12px muted) "This site is available in every language I speak".
+    - **Languages card**: cream, radius 16. "LANGUAGES" label (96px column) + codes in mono 15, from `languages.json`: **CA ES EN** (Native / C1+: 700 ink) · DE LT (400 muted), separated by a `--color-line-dashed` "·". Each code is a focusable chip (`aria-label="German, A2"`, padding 3px 7px, radius 8; hover/focus tint, keyboard focus adds a 2px accent ring) with a CSS pop-over above it: 224px white card, radius 14, `--shadow-lang-pop`, English name (Bricolage 19) + native name, level badge (Native: accent fill; CEFR: tint), a 6-segment A1–C2 bar and the CEFR note. It shifts to stay 12px inside the viewport, with the arrow still on the chip; a tap shows it, a tap elsewhere hides it. Below a 1px line: pen icon + note (12px muted) "This site is available in every language I speak".
 
 ### 02 Experience ✅
 
@@ -216,9 +223,36 @@ Full spec, data schema and behaviour in `docs/PROJECT_POPUP.md`. Opens from a pr
 - **Mobile (≤700px):** full-screen sheet that slides up (`.34s`) and down (`.26s`), title 34px, one column, sidebar below and not sticky, facts 2×2, media 4:3.
 - **Access:** `role="dialog"`, `aria-modal`, `aria-labelledby`; focus moves in on open and back to the trigger (or the timeline) on close; Tab trapped; Esc and browser Back close; page scroll locked; `#project/<id>` links open it directly.
 
-### Education pop-up ⬜
+### Education pop-up ✅
 
-Placeholder in the same shell: kind pill, title, subtitle, dashed "Under construction" panel.
+Full spec, data and behaviour in `docs/EDUCATION_POPUP.md`. Same shell as the project pop-up; opens from a studies bar on the timeline, from a skill pop-over, and from `#education/<id>` links.
+
+- **Header (fixed):** pills Education (outline) · type chip · "Dual degree" chip; title, tagline; "Studied together with … →" link (44px tall, switches in place); facts Dates · Duration · Institution, + Final grade / Credits when set (shared `DetailFacts`).
+- **Body:** `minmax(0,1fr) 300px`. Main: thesis bar (graduation tile, "Bachelor's thesis", title, dates hidden ≤700px, "View →"), media (empty image = green `[alt]` tile), Overview, Year by year, Internships, Projects, Sidequests. Sidebar (sticky; below the main column on mobile): "Skills gained".
+- **Year by year:** horizontal scroller, 300px cards, right-edge fade, starts on the newest year. Hover / focus lifts the card and reveals the "Also that year ↓" peek without moving anything below (padding and margin swap, outer height constant). One card open at a time: jobs (accent dot), projects (green dot, open in place), contests (gold dot if won, grey otherwise). Empty: "Just the degree this year."
+- **Internships:** accordion rows (40px short-name tile, role, organisation, dates, ↓). Open: description + compact project cards (48px thumb) that open in place.
+- **Projects:** projects tagged with the degree in `educationIds`, thesis excluded; cards with a 64px thumb, year and the first two skills. Hidden when none are tagged.
+- **Sidequests:** awards, contests and programmes during the degree as chips (won: gold border, `--color-gold-wash`, trophy); same pop-over as Achievements.
+- **Skills gained:** groups From the degree / my thesis / projects / internships, each skill once; tint chips that open the skill pop-over.
+- **Chip pop-over inside the pop-up:** z-index 110 (above the modal's 100); Esc closes only the pop-over first; scrolling the pop-up body or the year scroller closes it; switching content closes it.
+
+### Language notice ✅
+
+Spec in `docs/LANGUAGES.md` §4. Shown when switching to German or Lithuanian (the languages with a `notice` in `languages.json`), once per visit per language, also when a visit starts in one of them.
+
+- Overlay above everything (z 140): `--color-overlay-light` + `blur(3px)`, fades in .2s, click to close.
+- Card `min(460px, 100%)`, cream, radius 24, padding `28px 28px 24px`, `--shadow-modal`, gap 16; enters from `translateY(14px) scale(.96)` (.32s). 48px accent tile with the code · title (Bricolage 24) + "Deutsch · A2" (mono 12, level in a tint pill) · the body in that language (17/1.6) · the English version (14/1.6 muted, top line) · buttons right-aligned, h 46: outline "read in English" (hover ink fill) and accent OK (hover lifts 1px, `--shadow-ok-hover`).
+- Texts come from `languages.json` exactly as written — never translated or edited.
+- Focus starts on OK, Tab is trapped, Esc closes, focus returns to the language button. Reduced motion: no animations.
+
+### Experience pop-up ✅
+
+Full spec, data and behaviour in `docs/EXPERIENCE_POPUP.md`. Same shell; opens from a timeline work box, from a skill pop-over's role row, from "At the same time" and prev/next, and from `#experience/<id>` links.
+
+- **Work box:** the whole box is a transparent `<button>` (`aria-label="Open experience: {role}, {short}"`); the logo link sits above it and still opens the website. Focus expands the box like hover, with a 2px accent ring on the box (offset 3). "View details →" (14/600, bottom-right 22/20) fades in with the description: accent on white, cream on the current box. A press that drags more than 6px isn't a click. Touch: first tap expands, second opens.
+- **Header:** pills Experience (outline) · type chip · Current (accent, 7px `--color-live-dot` pulsing 1 → .35 over 1.8s). Identity row: the organisation's logo, 96×80 `contain` with no background (72×60 on mobile; no logo → 64px tint tile with the short code), then the role (`--fs-popup-title-beside`), `organization.fullName` and "Website ↗" (44px target). Tagline, then facts Dates · Duration · Organisation · Location.
+- **Body:** media viewer, Overview (box description + `overview[]`), What I did (20px tint check circles), Projects (shared `DetailProjectGrid` with a dates line), prev/next (shared `DetailPager`, "← Previous · CVC" / "EYE · Next →").
+- **Sidebar:** Skills gained (shared `DetailSkillsCard`: From the role / From projects) and At the same time (white, radius 20; rows: mono 10 kind, 14/600 title, 13 muted sub, tint hover). Overlap is strict: sharing only the boundary month doesn't count.
 
 ### Drafts (🟡 — will be redesigned)
 

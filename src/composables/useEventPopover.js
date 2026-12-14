@@ -79,6 +79,15 @@ function onScroll(event) {
   const target = event.target
   const chip = open.value?.chip
   const isPage = target === document || target === document.documentElement
+  // Inside the project / education pop-up: its body or the year scroller scrolling closes it
+  // (unless it is the browser revealing a chip that just got keyboard focus)
+  if (target.matches?.('[data-modal-scroll], [data-year-scroller]')) {
+    if (performance.now() < settleUntil) {
+      settleUntil = performance.now() + SETTLE
+      place()
+    } else close()
+    return
+  }
   if (!isPage && !target.contains?.(chip)) return // the carousel and the other marquees scroll constantly
   // Dragging a marquee by hand moves the chip: the pop-over goes with it
   if (!isPage && target !== chip.closest('[data-event-strip]')) {

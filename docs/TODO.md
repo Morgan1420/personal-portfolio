@@ -30,7 +30,7 @@ Things waiting on Jan. Remove an entry once it's decided, and record the outcome
 - [ ] `achievements.json`: every description in `[brackets]`, the `[City]` values, AESSBot's `[Competition type]`, and the `[Acceleration program]` and `[Bootcamp]` entries.
 
 - [ ] `[finish this sentence…]` in `src/assets/JSONs/projects/usrp-x440-tool.json`.
-- [ ] Projects 1–6 are templates (`projects/template-*.json`), and the BitSpace and BSProof cards have no images yet.
+- [ ] Sumo Robot, Connect 4 Support, Musical Model, Mobile Connection FGC and Saved by the Bell are all `[placeholders]` (dates, text, photo, skills, link, lane `portfolio`, no `experienceId` / `educationIds` yet). Their assets go in `public/projects/<id>/`. The BitSpace and BSProof cards have no images yet.
 
 ## Video
 
@@ -53,3 +53,18 @@ Things waiting on Jan. Remove an entry once it's decided, and record the outcome
 
 - [ ] **Gallery link hidden.** The section isn't on the page yet, so the link is commented out in `NavBar.vue`. Restore it together with `GallerySection`.
 - [ ] **No mobile layout — visible on launch.** At 390px the nav links wrap onto three lines and cover the top of the page (the nav has no breakpoint or menu). Not part of the contact work — needs its own design decision (e.g. a menu button under ~900px).
+
+## Education pop-up
+
+- [ ] **Tag projects with `educationIds`.** The Projects grid stays hidden until a project lists a degree id (`telecom`, `computer`). Candidates: `cloud-segmentation`, `signal-processing-ui`, `bsproof`, `bitspace` (the theses are shown in their own bar and are left out of the grid anyway).
+- [ ] **Fill the placeholders in `education.json`:** taglines, overview, the per-year `line` / `subjects`, media photo, final grade, credits.
+- [ ] **Hover on a moving skills row (Skills section).** In headless Firefox a real mouse hover on a scrolling row doesn't open the pop-over (it does with the rows paused or with reduced motion, and the committed code behaves the same). Check by eye in a real browser.
+
+## Experience pop-up
+
+- [ ] **Fill the placeholders in `experience.json`:** taglines, `overview`, `tasks`, the photo for each role (`media`), IEEC's `location` (`[City]`), and IEEC's role skills (empty for now).
+
+## Languages
+
+- [ ] **Translations.** The language picker remembers the choice (and shows the DE/LT notice), but every text is still English. Real translations (and `<html lang>`) come with i18n later — ask before adding `vue-i18n`.
+- [ ] **Mobile navbar.** At 390px the nav wraps and the language button sits on the left; its menu now opens to the right there so it stays on screen. The wrapping itself is the open mobile-nav item.

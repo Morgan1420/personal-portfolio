@@ -1,4 +1,6 @@
 <script setup>
+import { onMounted } from 'vue'
+import { useLanguage } from './composables/useLanguage.js'
 import NavBar from './components/layout/NavBar.vue'
 import HeroSection from './components/sections/HeroSection.vue'
 import AboutSection from './components/sections/AboutSection.vue'
@@ -10,6 +12,11 @@ import ContactSection from './components/sections/ContactSection.vue'
 import SiteFooter from './components/layout/SiteFooter.vue'
 import EventPopover from './components/achievements/EventPopover.vue'
 import DetailModal from './components/ui/DetailModal.vue'
+import LanguageNotice from './components/layout/LanguageNotice.vue'
+
+// A saved German / Lithuanian shows its notice on load too (once per visit)
+const { startLanguage } = useLanguage()
+onMounted(startLanguage)
 </script>
 
 <template>
@@ -26,4 +33,5 @@ import DetailModal from './components/ui/DetailModal.vue'
   <SiteFooter />
   <EventPopover />
   <DetailModal />
+  <LanguageNotice />
 </template>

@@ -37,11 +37,14 @@ Never run `wrangler deploy`, `wrangler secret …` or anything that logs into Cl
 | Visual design, tokens, component specs | `DESIGN.md` |
 | Experience timeline logic (the complex part) | `docs/TIMELINE.md` |
 | Project pop-up (data schema, behaviour) | `docs/PROJECT_POPUP.md` |
+| Education pop-up (data, behaviour) | `docs/EDUCATION_POPUP.md` |
+| Experience pop-up (data schema, behaviour) | `docs/EXPERIENCE_POPUP.md` |
 | Projects section | `docs/PROJECTS_SECTION.md` |
-| Content data | `src/assets/JSONs/experience.json`, `src/assets/JSONs/projects_education.json` (education), `src/assets/JSONs/projects/<id>.json` (one per project), `src/assets/JSONs/achievements.json`, `src/assets/JSONs/skills.json` |
+| Content data | `src/assets/JSONs/experience.json` (work boxes + experience pop-ups), `src/assets/JSONs/education.json` (degrees: timeline lanes, About, education pop-ups), `src/assets/JSONs/projects/<id>.json` (one per project), `src/assets/JSONs/achievements.json`, `src/assets/JSONs/skills.json`, `src/assets/JSONs/languages.json` |
 | Achievements section | `docs/ACHIEVEMENTS_SECTION.md` |
 | Skills section | `docs/SKILLS_SECTION.md` |
 | Contact section + footer | `docs/CONTACT_SECTION.md`; backend setup and checklist `docs/CONTACT_SETUP.md` |
+| Languages (menu levels, About pop-overs, DE/LT notice) | `docs/LANGUAGES.md`; data `src/assets/JSONs/languages.json` (notice texts are Jan's — never translate or edit them) |
 | Project assets | `public/projects/<id>/` — no heavy videos: they go on YouTube |
 | Achievement photos | `public/achievements/` |
 | Open questions | `docs/TODO.md` |
@@ -73,7 +76,8 @@ src/
   assets/
     images/  JSONs/  CV_Jan-Moran.pdf  hero.png
   components/
-    layout/    NavBar.vue  LanguagePicker.vue  SiteFooter.vue
+    layout/    NavBar.vue  LanguagePicker.vue  LanguageNotice.vue  SiteFooter.vue
+    about/     LanguageChips.vue
     sections/  HeroSection.vue  AboutSection.vue  ExperienceSection.vue
                ProjectsSection.vue  AchievementsSection.vue  SkillsSection.vue
                GallerySection.vue  ContactSection.vue
@@ -81,20 +85,26 @@ src/
                ProjectBox.vue  TimelineAxis.vue  EdgeScrollZone.vue
     project/   ProjectDetail.vue  ProjectMedia.vue  YouTubeLite.vue  ProjectMiniTimeline.vue
                PinnedProjectCard.vue  ProjectCarousel.vue  ProjectCarouselItem.vue  ProjectSkillChips.vue
+    education/ EducationDetail.vue  EducationYears.vue  EducationInternships.vue  EducationSidequests.vue
+    experience/ ExperienceDetail.vue
     achievements/  AwardCard.vue  EventRow.vue  EventChip.vue  EventPopover.vue
     skills/    SkillMarqueeRow.vue  SkillChip.vue
     contact/   ContactForm.vue  TurnstileWidget.vue
-    ui/        BaseButton.vue  IconButton.vue  SectionHeader.vue  DetailModal.vue  DetailHeader.vue  icons/
+    ui/        BaseButton.vue  IconButton.vue  SectionHeader.vue  DetailModal.vue  DetailHeader.vue  DetailFacts.vue
+               DetailProjectGrid.vue  DetailSkillsCard.vue  DetailPager.vue  icons/
   composables/
     useTimelineScale.js       # dates → x positions (pure, unit-testable)
     useSlidingLabels.js       # keeps box labels on screen while scrolling
     useEdgeScroll.js          # hover-edge scrolling, step buttons, drag-to-scroll
-    useDetailModal.js         # open/switch/close state and #project/<id> history
+    useDetailModal.js         # open/switch/close state and #project/<id>, #education/<id>, #experience/<id> history
     useProjects.js            # loads and validates the project JSONs
     useAchievements.js        # loads achievements.json: sorting, years label, won flag
+    useEducation.js           # loads education.json: years, internships, sidequests, skills gained
+    useExperience.js          # experience pop-up: logos, role projects, "at the same time", skills gained
     useEventPopover.js        # the pop-over shared by the achievement and skill chips
     useSkills.js              # merges every skills source: aliases, uses, rows
     useMarquee.js             # shared auto-scroll loop: skills rows + projects carousel
+    useLanguage.js            # languages.json, chosen language (localStorage), DE/LT notice (once per visit)
   utils/                      # dates.js (shared with the timeline), media.js, sendContact.js
 worker/                       # Cloudflare Worker: index.js (routes /api/*, else static assets), contact.js
 wrangler.jsonc                # Worker config: assets, run_worker_first, SEND_EMAIL binding
@@ -106,7 +116,8 @@ This is a guide, not a contract — keep it simple and don't over-split.
 
 | # | Section | Status | Notes |
 |---|---|---|---|
-| — | NavBar | ✅ Final | Includes language picker (UI only, English copy for now) |
+| — | NavBar | ✅ Final | Language picker with levels; choice remembered, English copy for now |
+| — | Languages | ✅ Final | Menu levels, About language pop-overs, DE/LT notice. See `docs/LANGUAGES.md` |
 | — | Hero | ✅ Final | Full-screen, stable hover animations |
 | 01 | About | ✅ Final | |
 | 02 | Experience timeline | ✅ Final | See `docs/TIMELINE.md` |
@@ -116,7 +127,8 @@ This is a guide, not a contract — keep it simple and don't over-split.
 | 06 | Gallery | 🟡 Draft | |
 | 07 | Contact + footer | ✅ Final | Form → `/api/contact` in the site's Worker. See `docs/CONTACT_SECTION.md`, setup `docs/CONTACT_SETUP.md` |
 | — | Project pop-up | ✅ Final | See `docs/PROJECT_POPUP.md` |
-| — | Education pop-up | ⬜ Placeholder | Only kind label + title + "Under construction" for now |
+| — | Education pop-up | ✅ Final | See `docs/EDUCATION_POPUP.md` |
+| — | Experience pop-up | ✅ Final | See `docs/EXPERIENCE_POPUP.md` |
 
 Port ✅ sections faithfully. For 🟡/⬜ sections, build a simple version that matches the design reference but expect it to change — don't over-engineer.
 

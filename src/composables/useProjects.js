@@ -55,7 +55,7 @@ function validate() {
     if (isPinned(p) && seenPinned.has(p.pinned)) console.warn(`[projects] ${name}: pinned ${p.pinned} is already used`)
     if (isPinned(p)) seenPinned.add(p.pinned)
     for (const key of ['start', 'end']) {
-      if (p[key] && !isValidMonth(p[key])) console.warn(`[projects] ${name}: bad ${key} date "${p[key]}"`)
+      if (p[key] && !isValidMonth(p[key]) && !/^\[.*\]$/.test(p[key])) console.warn(`[projects] ${name}: bad ${key} date "${p[key]}"`)
     }
   }
 }

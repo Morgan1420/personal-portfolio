@@ -1,7 +1,8 @@
 <script setup>
 // Auto-scrolling, seamless carousel — PROJECTS_SECTION.md §4.
-// The list is rendered twice: when the first set has scrolled away, one set's width is subtracted.
-import { computed, ref } from 'vue'
+// The list is rendered at least twice: when the first set has scrolled away, one set's width is subtracted.
+// Wide windows (or a zoomed-out page) get more sets, so there is always a whole set's width to scroll.
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useDetailModal } from '../../composables/useDetailModal.js'
 import { useMarquee } from '../../composables/useMarquee.js'
 import ProjectCarouselItem from './ProjectCarouselItem.vue'
@@ -17,12 +18,33 @@ const { openProject } = useDetailModal()
 const scroller = ref(null)
 const row = ref(null)
 
-const { focused, reducedMotion } = useMarquee({ scroller, list: row, speed: SPEED })
+const copyCount = ref(2)
 
-const copies = computed(() => [
-  ...props.projects.map((project, i) => ({ project, placeholder: i + 1, key: `${project.id}-a`, copy: false })),
-  ...props.projects.map((project, i) => ({ project, placeholder: i + 1, key: `${project.id}-b`, copy: true })),
-])
+const { focused, reducedMotion } = useMarquee({ scroller, list: row, copies: copyCount, speed: SPEED })
+
+const copies = computed(() =>
+  Array.from({ length: copyCount.value }, (_, copy) =>
+    props.projects.map((project, i) => ({ project, placeholder: i + 1, key: `${project.id}-${copy}`, copy: copy > 0 })),
+  ).flat(),
+)
+
+// The loop needs scrollWidth − clientWidth ≥ one set's width
+function fitCopies() {
+  const el = scroller.value
+  const items = row.value?.children
+  if (!el || !items?.length || !props.projects.length) return
+  const setWidth = items[props.projects.length]?.offsetLeft - items[0].offsetLeft
+  if (!setWidth) return
+  const padding = row.value.scrollWidth - copyCount.value * setWidth
+  copyCount.value = Math.max(2, Math.ceil(1 + (el.clientWidth - padding) / setWidth))
+}
+
+let resizeObserver
+onMounted(() => {
+  resizeObserver = new ResizeObserver(fitCopies)
+  resizeObserver.observe(scroller.value)
+})
+onBeforeUnmount(() => resizeObserver?.disconnect())
 
 // The browser scrolls to the item before it expands, which can leave its info panel cut off
 function revealFocused() {

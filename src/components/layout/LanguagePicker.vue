@@ -1,31 +1,37 @@
 <script setup>
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { languageById, languages, useLanguage } from '../../composables/useLanguage.js'
 import IconChevron from '../ui/icons/IconChevron.vue'
 
-// UI only for now — copy stays English until translations exist.
-const languages = [
-  { code: 'en', name: 'English' },
-  { code: 'ca', name: 'Català' },
-  { code: 'es', name: 'Español' },
-  { code: 'lt', name: 'Lietuvių' },
-  { code: 'de', name: 'Deutsch' },
-]
+// Languages and levels come from languages.json (docs/LANGUAGES.md §2).
+// The choice is remembered, but copy stays English until translations exist.
+const { current: selected, setLanguage } = useLanguage()
 
-const selected = ref('en')
+const MENU_WIDTH = 210
+const EDGE = 12
+
 const open = ref(false)
 const root = ref(null)
 const trigger = ref(null)
+// Opens below-right of the button; when the button sits near the left edge (wrapped mobile nav), below-left
+const alignLeft = ref(false)
 
-const current = computed(() => languages.find((l) => l.code === selected.value))
+function toggle() {
+  if (!open.value) alignLeft.value = trigger.value.getBoundingClientRect().right - MENU_WIDTH < EDGE
+  open.value = !open.value
+}
+
+const current = computed(() => languageById(selected.value))
 
 function close({ restoreFocus = false } = {}) {
   open.value = false
   if (restoreFocus) trigger.value?.focus()
 }
 
-function pick(code) {
-  selected.value = code
+function pick(id) {
   close({ restoreFocus: true })
+  // A notice (DE, LT) takes focus next and hands it back to the trigger when it closes
+  setLanguage(id, { returnFocus: trigger.value })
 }
 
 function onKeydown(event) {
@@ -58,30 +64,39 @@ onBeforeUnmount(() => {
       ref="trigger"
       type="button"
       class="picker__trigger"
+      data-language-trigger
       aria-haspopup="true"
       :aria-expanded="open"
       aria-controls="language-menu"
       :aria-label="`Language: ${current.name}`"
-      @click="open = !open"
+      @click="toggle"
     >
       <span class="picker__code hover-underline" :class="{ 'is-active': open }">
-        {{ current.code.toUpperCase() }}
+        {{ current.id.toUpperCase() }}
       </span>
       <IconChevron :direction="open ? 'up' : 'down'" />
     </button>
 
-    <ul v-if="open" id="language-menu" class="picker__menu" aria-label="Choose language">
-      <li v-for="lang in languages" :key="lang.code">
+    <ul
+      v-if="open"
+      id="language-menu"
+      class="picker__menu"
+      :class="{ 'picker__menu--left': alignLeft }"
+      aria-label="Choose language"
+    >
+      <li v-for="lang in languages" :key="lang.id">
         <button
           type="button"
           class="picker__option"
-          :class="{ 'is-selected': lang.code === selected }"
-          :aria-pressed="lang.code === selected"
-          :lang="lang.code"
-          @click="pick(lang.code)"
+          :class="{ 'is-selected': lang.id === selected }"
+          :aria-pressed="lang.id === selected"
+          :aria-label="`${lang.name} (${lang.en}), ${lang.level === 'Native' ? 'native' : lang.level}`"
+          :lang="lang.id"
+          @click="pick(lang.id)"
         >
-          <span class="picker__option-code">{{ lang.code.toUpperCase() }}</span>
+          <span class="picker__option-code" aria-hidden="true">{{ lang.id.toUpperCase() }}</span>
           <span class="picker__option-name">{{ lang.name }}</span>
+          <span class="picker__option-level" aria-hidden="true">{{ lang.level }}</span>
         </button>
       </li>
     </ul>
@@ -127,11 +142,16 @@ onBeforeUnmount(() => {
   margin: 0;
   padding: 6px;
   list-style: none;
-  width: 168px;
+  width: 210px; /* MENU_WIDTH */
   background: var(--color-surface);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-xs);
   box-shadow: var(--shadow-menu);
+}
+
+.picker__menu--left {
+  right: auto;
+  left: 0;
 }
 
 .picker__option {
@@ -175,5 +195,11 @@ onBeforeUnmount(() => {
 
 .picker__option-name {
   flex: 1;
+}
+
+.picker__option-level {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  color: var(--color-muted);
 }
 </style>

@@ -1,30 +1,24 @@
 <script setup>
-import { education } from '../../assets/JSONs/projects_education.json'
+import { education } from '../../composables/useEducation.js'
 import IconAntenna from '../ui/icons/IconAntenna.vue'
 import IconMonitor from '../ui/icons/IconMonitor.vue'
 import IconPen from '../ui/icons/IconPen.vue'
+import LanguageChips from '../about/LanguageChips.vue'
 
 const degreeIcons = {
-  'telecom-eng': IconAntenna,
-  'computer-eng': IconMonitor,
+  telecom: IconAntenna,
+  computer: IconMonitor,
 }
 
 const year = (date) => (date ? date.slice(0, 4) : 'Present')
 
 const degrees = education.map((entry) => ({
   id: entry.id,
-  title: entry.degree,
-  meta: `${entry.institution.name} · ${year(entry.start)} – ${year(entry.end)}`,
+  title: entry.fullName,
+  meta: `${entry.institution} · ${year(entry.start)} – ${year(entry.end)}`,
   icon: degreeIcons[entry.id] ?? IconMonitor,
 }))
 
-const spokenLanguages = [
-  { code: 'CA', title: 'Catalan — native', strong: true },
-  { code: 'ES', title: 'Spanish — native', strong: true },
-  { code: 'EN', title: 'English — C1', strong: true },
-  { code: 'LT', title: 'Lithuanian — A1', strong: false },
-  { code: 'DE', title: 'German — A1', strong: false },
-]
 </script>
 
 <template>
@@ -38,14 +32,13 @@ const spokenLanguages = [
             Dual engineer <span class="about__accent">&amp; entrepreneur</span>
           </h2>
           <p class="about__paragraph">
-            I'm a Telecommunications and Computer Engineer driven by empirical learning and proactive
-            problem-solving. My work spans the whole stack of a telecom system — rotating antennas, embedded systems,
-            software-defined radios and signal processing — up to the web apps that show the data.
+            I worked for two years on space-related projects at IEEC, from a rotating antenna that tracks LEO satellites to a tool that makes a new direct-sampling SDR easy to use. 
           </p>
           <p class="about__paragraph">
-            Alongside engineering, I'm co-founding BitSpace, a digital-health startup that has taught me to think
-            like a founder, not just a builder. And you'll usually find me at a hackathon, pitching an idea to anyone
-            who will listen.
+            Alongside engineering, I'm co-founding BitSpace, an app that helps young people improve their digital habits. This project has taught me how to think think like an entrepreneur as well as an engineer.
+          </p>
+          <p class="about__paragraph">
+            I want to take part in engineering projects that make the world just a tiny bit better.
           </p>
         </div>
 
@@ -70,17 +63,7 @@ const spokenLanguages = [
 
           <div class="card card--languages">
             <h3 class="card__label card__label--fixed">Languages</h3>
-            <div class="languages">
-              <abbr
-                v-for="lang in spokenLanguages"
-                :key="lang.code"
-                :title="lang.title"
-                class="languages__code"
-                :class="{ 'is-strong': lang.strong }"
-              >
-                {{ lang.code }}
-              </abbr>
-            </div>
+            <LanguageChips />
             <p class="languages__note">
               <IconPen :size="14" class="languages__note-icon" />
               <span>This site is available in every language I speak</span>
@@ -137,9 +120,14 @@ const spokenLanguages = [
 .about__paragraph {
   max-width: 600px;
   font-size: var(--fs-body);
-  line-height: 1.7;
+  line-height: 1.6;
   color: var(--color-ink-2);
+  margin-bottom: 12px;
 }
+
+.about__paragraph b{
+    color: var(--color-accent);
+};
 
 .about__paragraph + .about__paragraph {
   margin-top: 14px;
@@ -248,25 +236,8 @@ const spokenLanguages = [
   flex: 0 0 96px;
 }
 
-.languages {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 16px;
-  font-family: var(--font-mono);
-  font-size: var(--fs-small);
-}
 
-.languages__code {
-  text-decoration: none;
-  font-weight: 400;
-  color: var(--color-muted);
-  cursor: help;
-}
 
-.languages__code.is-strong {
-  font-weight: 700;
-  color: var(--color-ink);
-}
 
 .languages__note {
   flex: 1 1 100%;
