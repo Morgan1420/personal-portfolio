@@ -3,7 +3,7 @@
   "title": "Cloud Segmentation",
   "tagline": "A computer-vision model that maps thin, medium and thick clouds in satellite imagery, pixel by pixel.",
   "summary": "A U-Net computer-vision model that segments cloud types in Sentinel-1 and Sentinel-2 satellite imagery.",
-  "pinned": 3,
+
   "experienceId": "cvc",
   "lane": "projects",
   "relatedProjectIds": [],

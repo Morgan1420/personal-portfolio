@@ -1,64 +1,82 @@
 {
   "id": "connect-4-support",
   "title": "Connect 4 Support",
-  "tagline": "[One sentence under the title: what it is and why it matters]",
-  "summary": "[One or two sentences for the project cards]",
+  "tagline": "An automated structure that drops the Connect 4 pieces into the board for you, so you don't have to.",
+  "summary": "A university project where four of us built an automated structure that drops Connect 4 pieces for you, running on an NXP FRDM-MCXA153 microcontroller board.",
   "experienceId": null,
-  "educationIds": [],
+  "educationIds": ["computer", "telecom"],
   "lane": "portfolio",
   "relatedProjectIds": [],
-  "start": "[YYYY-MM]",
-  "end": "[YYYY-MM]",
+  "start": "2025-02",
+  "end": "2025-05",
   "ongoing": false,
-  "role": "[Your role]",
-  "context": "[Where it was made: course, team, contest…]",
+  "role": "Co-Maker",
+  "context": "University project",
   "overview": [
-    "[What the project is and the problem it solves]",
-    "[How you built it and what you learned]"
+    "A university project got a little out of hand: along with three classmates, I prototyped a 3D structure that selects Connect 4 pieces and drops them into the board.",
+    "The goal of the course was to learn how microcontrollers talk to the world, using communication protocols and peripherals (UART, I2C, SPI, GPIO) on an NXP FRDM-MCXA153 board.",
+    "My main takeaway is how much there is to learn in embedded systems, and that I want to continue doing projects like this."
   ],
   "media": [
     {
+      "type": "youtube",
+      "url": "https://youtu.be/3RhGnsiJbT8",
+      "alt": "The Connect 4 structure dropping pieces",
+      "caption": "A trial run of the structure"
+    },
+    {
       "type": "image",
-      "src": null,
-      "alt": "[Project photo]"
+      "src": "/projects/connect4/connecta.webp",
+      "alt": "Photo of the Connect 4 Structure",
+      "caption": "Photo of the Connect 4 Structure"
+    },
+    {
+      "type": "image",
+      "src": "/projects/connect4/diagram.png",
+      "alt": "Work diagram of the Connect 4 structure",
+      "caption": "Work diagram of the structure"
     }
   ],
   "highlights": [
     {
-      "label": "[Label]",
-      "title": "[Step title]",
-      "text": "[What this step does]"
+      "label": "Read",
+      "title": "Read the user's input",
+      "text": "From a button panel, players can move the column, drop a piece or restart the game."
     },
     {
-      "label": "[Label]",
-      "title": "[Step title]",
-      "text": "[What this step does]"
+      "label": "Move",
+      "title": "Move the arm",
+      "text": "A stepper motor moves the arm along the board, and a microswitch stops it from going past its limits."
     },
     {
-      "label": "[Label]",
-      "title": "[Step title]",
-      "text": "[What this step does]"
+      "label": "Drop",
+      "title": "Select and drop the piece",
+      "text": "A small servo picks the disc of the right player and drops it into the arm."
+    },
+    {
+      "label": "Control",
+      "title": "Run the game logic",
+      "text": "It keeps track of whose turn it is and the state of the game, so the players don't have to."
     }
   ],
   "outcomes": [
     {
-      "value": "[Value]",
-      "label": "[What it measures]"
-    },
-    {
-      "value": "[Value]",
-      "label": "[What it measures]"
+      "value": "10/10",
+      "label": "Project grade"
     }
   ],
   "skills": [
-    "[Skill]",
-    "[Skill]",
-    "[Skill]"
+    "Embedded systems",
+    "C/C++",
+    "3D design",
+    "Communication protocols",
+    "UART · I2C · SPI",
+    "NXP FRDM-MCXA153"
   ],
   "links": [
     {
-      "label": "[Link label]",
-      "url": "[https://…]",
+      "label": "GitHub repo",
+      "url": "https://github.com/aleixJ/Connect_4_frdmmcxa153",
       "type": "code"
     }
   ]

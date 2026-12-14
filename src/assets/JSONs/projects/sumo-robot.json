@@ -1,64 +1,106 @@
 {
   "id": "sumo-robot",
   "title": "Sumo Robot",
-  "tagline": "[One sentence under the title: what it is and why it matters]",
-  "summary": "[One or two sentences for the project cards]",
+  "tagline": "An autonomous robot built to fight sumo battles at the AESSBOT26 competition, designed end to end from hardware to software.",
+  "summary": "A sumo-fighting robot my brother and I designed and built from scratch for the AESSBOT26 competition.",
   "experienceId": null,
   "educationIds": [],
   "lane": "portfolio",
   "relatedProjectIds": [],
-  "start": "[YYYY-MM]",
-  "end": "[YYYY-MM]",
+  "start": "2026-01",
+  "end": "2026-05",
   "ongoing": false,
-  "role": "[Your role]",
-  "context": "[Where it was made: course, team, contest…]",
+  "role": "Maker",
+  "context": "AESSBOT26",
   "overview": [
-    "[What the project is and the problem it solves]",
-    "[How you built it and what you learned]"
+    "My brother and I joined the AESSBOT26 robot-sumo competition to test our skills in autonomous embedded-system design.",
+    "We built the robot from the ground up, from the 3D design to the fighting algorithm. The main challenge was following all the competition rules while staying competitive.",
+    "We went in expecting to do badly, so winning 3 of our 4 battles was a surprise. In the final battle royale, however, we lost quite spectacularly.",
+    "What I enjoyed most was not the fighting, but building the robot with my brother. It was our first project together, and I loved every second of it."
   ],
   "media": [
     {
       "type": "image",
-      "src": null,
-      "alt": "[Project photo]"
+      "src": "/projects/sumo-robot/robbie.jpg",
+      "alt": "La Cucaracha, our sumo robot",
+      "caption": "La Cucaracha, our sumo robot"
+    },
+    {
+      "type": "youtube",
+      "url": "https://youtube.com/shorts/15IZqgunTEk?feature=share",
+      "alt": "La Cucaracha vs PipInstallIA",
+      "caption": "La Cucaracha vs PipInstallIA"
+    },
+    {
+      "type": "youtube",
+      "url": "https://youtube.com/shorts/lEoz69q3Gwo?feature=share",
+      "alt": "La Cucaracha vs ASHFU",
+      "caption": "La Cucaracha vs ASHFU"
+    },
+    {
+      "type": "youtube",
+      "url": "https://youtube.com/shorts/URLZ7TAVjys?feature=share",
+      "alt": "La Cucaracha vs Payo Industries",
+      "caption": "La Cucaracha vs Payo Industries"
+    },
+    {
+      "type": "youtube",
+      "url": "https://youtube.com/shorts/P-AKG43XgLk?feature=share",
+      "alt": "La Cucaracha vs Bobobot",
+      "caption": "La Cucaracha vs Bobobot"
+    },
+    {
+      "type": "image",
+      "src": "/projects/sumo-robot/robbie_manssoldant.jpg",
+      "alt": "Assembling the robot's components",
+      "caption": "Assembling the robot"
+    },
+    {
+      "type": "image",
+      "src": "/projects/sumo-robot/robie_push.jpg",
+      "alt": "La Cucaracha pushing PipInstallIA",
+      "caption": "La Cucaracha pushing PipInstallIA"
     }
   ],
   "highlights": [
     {
-      "label": "[Label]",
-      "title": "[Step title]",
-      "text": "[What this step does]"
+      "label": "Scan",
+      "title": "Search for the opponent",
+      "text": "As soon as the fight starts, the robot spins as fast as it can to look for its opponent."
     },
     {
-      "label": "[Label]",
-      "title": "[Step title]",
-      "text": "[What this step does]"
+      "label": "Lock on",
+      "title": "Lock on to the target",
+      "text": "Detect and lock on to the opponent using ultrasonic sensors."
     },
     {
-      "label": "[Label]",
-      "title": "[Step title]",
-      "text": "[What this step does]"
+      "label": "Ram",
+      "title": "Push it out of the ring",
+      "text": "Once locked on, the robot rams the opponent at full speed until it is out of the ring."
     }
   ],
   "outcomes": [
     {
-      "value": "[Value]",
-      "label": "[What it measures]"
-    },
-    {
-      "value": "[Value]",
-      "label": "[What it measures]"
+      "value": "3/4",
+      "label": "Battles won"
     }
   ],
   "skills": [
-    "[Skill]",
-    "[Skill]",
-    "[Skill]"
+    "Prototyping",
+    "Arduino",
+    "C/C++",
+    "Embedded systems",
+    "3D design"
   ],
   "links": [
     {
-      "label": "[Link label]",
-      "url": "[https://…]",
+      "label": "LinkedIn post",
+      "url": "https://lnkd.in/p/dTBa8iR2",
+      "type": "post"
+    },
+    {
+      "label": "GitHub repo",
+      "url": "https://github.com/Morgan1420/Robbie",
       "type": "code"
     }
   ]
