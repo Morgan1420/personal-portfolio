@@ -18,3 +18,4 @@ Possibles millores
 - Afegir apadrina tic
 - Contact me button del hero hauria d'apuntar a la conntact me section
 - L'andreu troba raros els bottons del hereo
+- Afegir enllaços als projected de cada "achievement" (primer cal fer els projectes)

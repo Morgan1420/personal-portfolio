@@ -55,6 +55,12 @@
     },
     {
       "type": "image",
+      "src": "/projects/bitspace/aiaccelerate.jpg",
+      "alt": "Building BitSpace from Kaunas, Lithuania",
+      "caption": "Building BitSpace from Kaunas, Lithuania"
+    },
+    {
+      "type": "image",
       "src": "/projects/bitspace/kaunas.png",
       "alt": "Building BitSpace from Kaunas, Lithuania",
       "caption": "Building BitSpace from Kaunas, Lithuania"

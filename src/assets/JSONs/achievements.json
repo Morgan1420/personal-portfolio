@@ -1,41 +1,40 @@
 {
-  "$comment": "Achievements section. Dates are \"YYYY\" or \"YYYY-MM\". Order inside each list doesn't matter: the page sorts newest first. Optional fields can be left out or set to null. awards = the pinned cards at the top (keep 3). contests[].results maps an edition year to a result (e.g. {\"2019\": \"Winner\"}): any result makes the chip gold. image on a contest/program shows at the top of its hover pop-over (16:9, cropped).",
   "awards": [
     {
       "id": "ifest-2025",
       "event": "iFest",
       "date": "2025",
       "result": "Winner",
-      "description": "[What you built and what you won — one line]",
-      "image": "/achievements/ifest-2025.jpg",
+      "description": "Where BitSpace began: the Tamagotchi for your digital wellbeing.",
+      "image": "/projects/bitspace/ifest.jpg",
       "focus": "center",
-      "projectId": null,
-      "url": null,
-      "imageAlt": "[What the photo shows]"
+      "projectId": "bitspace",
+      "url": "https://bitspace.es",
+      "imageAlt": "The BitSpace team at the iFest challenge competition"
     },
     {
       "id": "hackeps-2025",
       "event": "HackEPS Lleida",
       "date": "2025",
       "result": "Winner",
-      "description": "[What you built and what you won — one line]",
-      "image": null,
+      "description": "A tool that, given a persona, finds the best place to live in Los Angeles.",
+      "image": "/achievements/hackeps.jpg",
       "focus": "center",
       "projectId": null,
-      "url": null,
-      "imageAlt": "[What the photo shows]"
+      "url": "https://lnkd.in/p/dhYNHg-J",
+      "imageAlt": "[What does the HackEPS photo show?]"
     },
     {
       "id": "innovation-day-2024",
       "event": "Innovation Day",
       "date": "2024",
       "result": "Winner",
-      "description": "[What you built and what you won — one line]",
-      "image": null,
+      "description": "A plan to join provider-shared and factory-owned machine sensors in a single network.",
+      "image": "/projects/menshen/winners.jpg",
       "focus": "center",
-      "projectId": null,
-      "url": null,
-      "imageAlt": "[What the photo shows]"
+      "projectId": "menshen-machine",
+      "url": "https://lnkd.in/p/dtQetz-i",
+      "imageAlt": "The team with the Innovation Day award"
     }
   ],
   "contests": [
@@ -44,107 +43,117 @@
       "name": "HackUPC",
       "type": "Hackathon",
       "location": "Barcelona",
-      "editions": [
-        "2022",
-        "2023",
-        "2024",
-        "2025",
-        "2026"
-      ],
+      "editions": ["2022", "2023", "2024", "2025", "2026"],
       "results": {},
-      "description": "[One line: what the event is and what you built there]",
-      "url": "https://hackupc.com",
-      "image": null,
+      "description": "The most competitive hackathon I've been to, and where I learned the most!",
+      "image": "/achievements/esa.jpg",
       "imageAlt": null,
       "focus": "center"
     },
     {
       "id": "uab-the-hack",
-      "name": "UAB the Hack",
+      "name": "UAB The Hack",
       "type": "Hackathon",
       "location": "UAB, Bellaterra",
-      "editions": [
-        "2024",
-        "2025"
-      ],
+      "editions": ["2024", "2025"],
       "results": {},
-      "description": "[One line: what the event is and what you built there]",
+      "description": "Two editions on my home campus. In 2024 we built Mobile Connection FGC, a connectivity map of the FGC train lines.",
       "url": null,
-      "image": null,
+      "image": "/achievements/uab.jpg",
       "imageAlt": null,
       "focus": "center"
     },
     {
       "id": "aessbot-upc",
       "name": "AESSBot UPC",
-      "type": "[Competition type]",
-      "location": "[City]",
-      "editions": [
-        "2026"
-      ],
+      "type": "Sumo robot competition",
+      "location": "UPC, Barcelona",
+      "editions": ["2026"],
       "results": {},
-      "description": "[One line: what the event is and what you built there]",
+      "description": "My brother and I built a sumo robot from scratch and won 3 of our 4 battles.",
       "url": null,
-      "image": null,
+      "image": "/projects/sumo-robot/robie_push.jpg",
+      "imageAlt": "La Cucaracha pushing PipInstallIA",
+      "focus": "center"
+    },
+    {
+      "id": "hackeps-all",
+      "name": "HackEPS",
+      "type": "Hackathon",
+      "location": "EPS, Lleida",
+      "editions": ["2024", "2025"],
+      "results": { "2025": "Winner" },
+      "description": "The coziest hackathon of all, and I even won one!",
+      "url": null,
+      "image": "/achievements/hackeps.jpg",
       "imageAlt": null,
+      "focus": "center"
+    },
+    {
+      "id": "biored-hackathon",
+      "name": "BioRed Hackathon",
+      "type": "Hackathon",
+      "location": "[City], Lithuania",
+      "editions": ["2026"],
+      "results": { "2026": "2nd place" },
+      "description": "Second place with BSProof, the supplement-grading app we built during my Erasmus.",
+      "url": null,
+      "image": "/projects/bs-proof/josegon.jpg",
+      "imageAlt": "Me at the hackathon",
       "focus": "center"
     },
     {
       "id": "hp-codewars",
       "name": "HP CodeWars",
       "type": "Programming contest",
-      "location": "[City]",
-      "editions": [
-        "2019"
-      ],
-      "results": {
-        "2019": "Winner"
-      },
-      "description": "[One line: what the event is and how you did]",
+      "location": "Sant Cugat del Vallès",
+      "editions": ["2019"],
+      "results": {},
+      "description": "My first programming contest, at just 16.",
       "url": null,
-      "image": null,
+      "image": "/achievements/hp.jpg",
       "imageAlt": null,
       "focus": "center"
     }
   ],
   "programs": [
     {
-      "id": "eye",
-      "name": "Erasmus for Young Entrepreneurs",
-      "type": "Entrepreneurship programme",
-      "location": "Kaunas, Lithuania",
-      "start": "2026-07",
-      "end": "2027-01",
-      "description": "A six-month exchange with an experienced entrepreneur abroad, to push BitSpace forward.",
-      "url": "https://www.erasmus-entrepreneurs.eu",
-      "image": null,
-      "imageAlt": null,
-      "focus": "center"
-    },
-    {
-      "id": "program-1",
-      "name": "[Acceleration program]",
+      "id": "ai-accelerate",
+      "name": "AI Accelerate",
       "type": "Accelerator",
-      "location": "[City]",
+      "location": "ESADE, Sant Cugat del Vallès",
       "start": null,
       "end": null,
-      "description": "[One line about the programme]",
+      "description": "Where we learned how to turn BitSpace into a proper business.",
       "url": null,
-      "image": null,
+      "image": "/projects/bitspace/aiaccelerate.jpg",
       "imageAlt": null,
       "focus": "center"
     },
     {
-      "id": "program-2",
-      "name": "[Bootcamp]",
-      "type": "Bootcamp",
-      "location": "[City]",
+      "id": "ifest-accelerator",
+      "name": "iFest Accelerator",
+      "type": "Accelerator",
+      "location": "Lisbon",
       "start": null,
       "end": null,
-      "description": "[One line about the course]",
+      "description": "Where we decided BitSpace was worth a shot.",
       "url": null,
-      "image": null,
+      "image": "/projects/bitspace/lisbon.jpg",
       "imageAlt": null,
+      "focus": "center"
+    },
+    {
+      "id": "4yfn-mwc-2026",
+      "name": "4YFN at MWC",
+      "type": "Startup event",
+      "location": "Barcelona",
+      "start": "2026-03",
+      "end": "2026-03",
+      "description": "We got a stand and the chance to pitch BitSpace to investors.",
+      "url": null,
+      "image": "/projects/bitspace/mwc.jpg",
+      "imageAlt": "The BitSpace team at 4YFN, MWC",
       "focus": "center"
     }
   ]
