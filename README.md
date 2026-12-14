@@ -13,6 +13,8 @@ Possibles millores
 - fer apte per telèfons
 - Fer que al lituà i a l'alemany apareguin textos dient el que se i el que no se
 - fer que al pop up de canvi d'idioma es vegi el nivell de l'idioma i que en canviar d'idioma al about me canvii (també puc millorar el on hover d'aquests).
-- Afegir projectes: Conecta 4, AESSBOT, musical AI, Salvat per la campana, mini projectes de soldadura, projected hackathons (mirar github), menchen machine, FGC connect, el del 
+- Afegir projectes: Salvat per la campana, mini projectes de soldadura, projectes de hackathons (mirar github)
 - Actualitzar curriculum i fer-lo apte per idioma
 - Afegir apadrina tic
+- Contact me button del hero hauria d'apuntar a la conntact me section
+- L'andreu troba raros els bottons del hereo
