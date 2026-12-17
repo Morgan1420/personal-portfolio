@@ -22,7 +22,7 @@
       "focus": "center",
       "projectId": null,
       "url": "https://lnkd.in/p/dhYNHg-J",
-      "imageAlt": "[What does the HackEPS photo show?]"
+      "imageAlt": ""
     },
     {
       "id": "innovation-day-2024",
@@ -93,7 +93,7 @@
       "id": "biored-hackathon",
       "name": "BioRed Hackathon",
       "type": "Hackathon",
-      "location": "[City], Lithuania",
+      "location": "Kaunas, Lithuania",
       "editions": ["2026"],
       "results": { "2026": "2nd place" },
       "description": "Second place with BSProof, the supplement-grading app we built during my Erasmus.",
