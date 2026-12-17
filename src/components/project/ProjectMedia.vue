@@ -1,6 +1,7 @@
 <script setup>
 // Media viewer: one frame + thumbnails. Only the selected item is mounted, so switching
 // stops any playing video and other images aren't loaded until selected.
+import { t } from '../../i18n/index.js'
 import { computed, ref } from 'vue'
 import { parseYouTubeId, youTubeThumbnail } from '../../utils/media.js'
 import IconPlay from '../ui/icons/IconPlay.vue'
@@ -17,7 +18,7 @@ const measuredFit = ref({}) // src → 'cover' | 'contain'
 
 const current = computed(() => props.items[index.value])
 // An image without a file yet: its alt in brackets (once, even if the alt already has them)
-const placeholderText = (alt) => (/^\[.*\]$/.test(alt?.trim() ?? '') ? alt.trim() : `[${alt?.trim() || 'Photo'}]`)
+const placeholderText = (alt) => (/^\[.*\]$/.test(alt?.trim() ?? '') ? alt.trim() : `[${alt?.trim() || t('detail.photo')}]`)
 const youTubeId = computed(() => (current.value.type === 'youtube' ? parseYouTubeId(current.value.url) : null))
 
 const imageStyle = computed(() => ({
@@ -41,7 +42,7 @@ function thumbnailOf(item) {
 }
 
 function thumbnailLabel(item, i) {
-  const name = `${item.type === 'image' ? 'Image' : 'Video'} ${i + 1}`
+  const name = t(item.type === 'image' ? 'detail.image' : 'detail.video', { n: i + 1 })
   return item.alt ? `${name}: ${item.alt}` : name
 }
 </script>

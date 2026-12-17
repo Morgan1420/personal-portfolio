@@ -1,6 +1,7 @@
 <script setup>
 // Hover zone on a section edge: scrolls continuously on hover, steps on click.
 // Positioned against the nearest positioned ancestor (the section).
+import { t } from '../../i18n/index.js'
 import IconChevron from '../ui/icons/IconChevron.vue'
 
 defineProps({
@@ -14,7 +15,7 @@ defineEmits(['start', 'stop', 'step'])
     <button
       type="button"
       class="edge__button"
-      :aria-label="side === 'back' ? 'Scroll timeline back' : 'Scroll timeline forward'"
+      :aria-label="side === 'back' ? t('timeline.back') : t('timeline.forward')"
       @click="$emit('step')"
     >
       <IconChevron :direction="side === 'back' ? 'left' : 'right'" :size="20" :stroke-width="2" />

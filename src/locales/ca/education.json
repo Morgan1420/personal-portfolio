@@ -1,0 +1,121 @@
+{
+  "_comment": "Texts of src/assets/JSONs/education.json in \"ca\". Translate the values only: ids, src and url are there to match items. Empty or missing = English. Lists of paragraphs can have any length and order. Run \"npm run i18n\" after changing the English file.",
+  "education": [
+    {
+      "id": "telecom",
+      "degree": "Enginyeria de Telecomunicacions",
+      "fullName": "Grau en Enginyeria Electrònica de Telecomunicacions",
+      "type": "Grau universitari",
+      "laneLabel": {
+        "left": "Estudiant d'enginyeria",
+        "right": "Enginyeria de Telecomunicacions · UAB"
+      },
+      "tagline": "Sempre em vaig preguntar què feia un enginyer de telecomunicacions. Ara em pregunto què no fa.",
+      "media": [
+        {
+          "src": "/education/orla.jpg",
+          "alt": "L'orla de la promoció 2026 de l'escola d'enginyeria",
+          "caption": "L'orla de la nostra promoció"
+        },
+        {
+          "src": "/education/aa.jpg",
+          "alt": "Foto de la graduació",
+          "caption": "Foto de la graduació"
+        },
+        {
+          "src": "/education/Lab.png",
+          "alt": "Treballant al laboratori de la universitat",
+          "caption": "Treballant al laboratori"
+        }
+      ],
+      "overview": [
+        "Estudiar telecomunicacions ha estat un procés dur però gratificant.",
+        "Recordo pensar al principi que ho entenia tot: sí, clar, les equacions de Maxwell tenien sentit, els nombres complexos no eren tan complexos i sumar impedàncies era només sumar.",
+        "Però arribats a segon i tercer... les bases comencen a acumular-se de debò: Costa encaixar les equacions de Maxwell dins la teoria de línies de transmissió, veure on s'amaguen els nombres complexos dins del QSFP, i entendre que coi fa el condensador dins d'un integrador.",
+        "Per sort, si dibuixes prou línies, tots els punts acaben connectant-se i la bellesa de la transformada de Fourier comença a aparèixer.",
+        "El que més vaig gaudir va ser el disseny de circuits: fer filtres i modul·ladors, i cremar amplificadors operacionals al laboratori.",
+        "Vaig tancar la carrera amb un treball de fi de grau sobre una antena que segueix satèl·lits, que va posar en pràctica gairebé tot el que havia après.",
+        "Estudiar telecomunicacions ha estat una de les millors decisions de la meva vida."
+      ],
+      "years": [
+        {
+          "line": "Aprenent les bases: Fourier, Maxwell i disseny de circuits.",
+          "subjects": []
+        },
+        {
+          "line": "Intentant entendre la teoria de línies de transmissió i què fa que un senyal sigui un senyal.",
+          "subjects": []
+        },
+        {
+          "line": "Treballant amb processament de senyal i els primers circuits amb aplicacions reals.",
+          "subjects": []
+        },
+        {
+          "line": "Vaig dissenyar tota la cadena electrònica d'una ràdio: generadors de senyal, mescladors, filtres, tot el que es pot trobar en una ràdio.",
+          "subjects": []
+        },
+        {
+          "line": "Vaig fer el meu treball de fi de grau i vaig aprendre sobre microelectrònica i IA.",
+          "subjects": []
+        }
+      ]
+    },
+    {
+      "id": "computer",
+      "degree": "Enginyeria Informàtica",
+      "fullName": "Grau en Enginyeria Informàtica",
+      "type": "Grau universitari",
+      "laneLabel": {
+        "left": "Estudiant d'enginyeria",
+        "right": "Enginyeria Informàtica · UAB"
+      },
+      "tagline": "La IA ha sacsejat el sector, però sempre vaig estar destinat a ser enginyer informàtic.",
+      "media": [
+        {
+          "src": "/education/orla.jpg",
+          "alt": "L'orla de la promoció 2026 de l'escola d'enginyeria",
+          "caption": "L'orla de la nostra promoció"
+        },
+        {
+          "src": "/education/aa.jpg",
+          "alt": "Foto de la graduació",
+          "caption": "Foto de la graduació"
+        },
+        {
+          "src": "/education/Lab.png",
+          "alt": "Treballant al laboratori de la universitat",
+          "caption": "Treballant al laboratori"
+        }
+      ],
+      "overview": [
+        "L'enginyeria informàtica sempre ha estat el meu fort i, com que ja sabia programar abans d'arribar a la universitat, el primer curs va ser bufar i fer ampolles (faig broma, no ho va ser).",
+        "Després tot es va complicar una mica, tot i que no va ser menys divertit. Vaig gaudir pensant en la lògica dels algorismes de cerca i entenent com s'entrena una IA.",
+        "També vaig gaudir molt amb l'optimització i la paral·lelització de codi amb OpenMP, MPI i CUDA. Fins i tot em va agradar el desenvolupament web, tot i que mai ha estat la meva passió.",
+        "On crec que vull anar, però, és cap al disseny de sistemes encastats, cosa que té molt de sentit quan veus els meus projectes i l'altra carrera que he estudiat.",
+        "Sempre gaudiré de l'enginyeria informàtica, sobretot de programar, tot i que la IA li hagi tret una mica de gràcia."
+      ],
+      "years": [
+        {
+          "line": "Vaig aprendre els conceptes bàsics de què va l'enginyeria informàtica.",
+          "subjects": []
+        },
+        {
+          "line": "Vaig consolidar les meves habilitats de programació i vaig aprendre com està fet un ordinador.",
+          "subjects": []
+        },
+        {
+          "line": "Vaig treballar en frontends, backends i bases de dades.",
+          "subjects": []
+        },
+        {
+          "line": "Vaig aprendre sobre optimització i paral·lelització de codi i sobre sistemes encastats.",
+          "subjects": []
+        },
+        {
+          "line": "Vaig fer el meu treball de fi de grau i diversos models d'IA.",
+          "subjects": []
+        }
+      ]
+    }
+  ]
+}

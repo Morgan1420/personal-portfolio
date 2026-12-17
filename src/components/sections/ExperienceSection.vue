@@ -1,4 +1,5 @@
 <script setup>
+import { t } from '../../i18n/index.js'
 import ExperienceTimeline from '../timeline/ExperienceTimeline.vue'
 </script>
 
@@ -6,8 +7,8 @@ import ExperienceTimeline from '../timeline/ExperienceTimeline.vue'
   <!-- position: relative anchors the timeline's edge-scroll zones (full section height) -->
   <section id="experience" class="experience" aria-labelledby="experience-title">
     <div class="container experience__header">
-      <p class="section-label experience__label">02 — Experience</p>
-      <h2 id="experience-title" class="experience__title">Where I've worked</h2>
+      <p class="section-label experience__label">{{ t('experience.label') }}</p>
+      <h2 id="experience-title" class="experience__title">{{ t('experience.title') }}</h2>
     </div>
     <ExperienceTimeline />
   </section>

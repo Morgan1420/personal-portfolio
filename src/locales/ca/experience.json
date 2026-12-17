@@ -1,0 +1,126 @@
+{
+  "_comment": "Texts of src/assets/JSONs/experience.json in \"ca\". Translate the values only: ids, src and url are there to match items. Empty or missing = English. Lists of paragraphs can have any length and order. Run \"npm run i18n\" after changing the English file.",
+  "experience": [
+    {
+      "id": "cvc",
+      "role": "Dev. d'IA en pràctiques",
+      "type": "Pràctiques",
+      "description": "Dins del CVC Talent Internships Program, vaig crear models de visió per computador que segmenten núvols en imatges de satèl·lit, amb TensorFlow.",
+      "tagline": "La meva primera experiència construint un model d'IA de principi a fi, amb imatges de satèl·lit.",
+      "overview": [
+        "Vaig portar un model des de les dades en brut fins a un prototip funcional: preparar les imatges de satèl·lit, dissenyar la xarxa, entrenar-la i mesurar on fallava.",
+        "El resultat va ser un model i un informe que documentava tot el procés, perquè altres persones el poguessin executar i continuar-hi treballant."
+      ],
+      "tasks": [
+        "Vaig preparar imatges de Sentinel-1 i Sentinel-2, aparellades amb màscares de núvols de referència, per entrenar un model de segmentació.",
+        "Vaig dissenyar, entrenar i millorar iterativament una U-Net amb TensorFlow, i vaig aprendre on i per què falla: rius, llacs i ombres de muntanya.",
+        "Vaig documentar tot el procés en un informe perquè l'equip pogués executar el model i continuar-hi treballant."
+      ],
+      "media": [
+        {
+          "url": "https://youtu.be/RNXrKuMV064",
+          "alt": "Entrevista al final de les pràctiques.",
+          "caption": "Entrevista al final de les pràctiques."
+        },
+        {
+          "src": "/projects/cloud-segmentation/fotoOutput1.png",
+          "alt": "Captura de la sortida del projecte",
+          "caption": "Captura de la sortida del projecte"
+        }
+      ]
+    },
+    {
+      "id": "ieec",
+      "role": "Enginyer júnior",
+      "type": "Pràctiques",
+      "description": "Unes pràctiques de dos anys treballant en projectes espacials com ara una antena que segueix satèl·lits o eines per a SDRs i processament de senyal.",
+      "tagline": "Construint les eines que hi ha darrere de projectes de recerca espacial, des d'antenes fins a ràdios definides per programari.",
+      "overview": [
+        "Em vaig unir a l'equip de recerca SPCOMNAV quan encara estudiava, i hi vaig estar dos anys, treballant-hi alhora que les carreres.",
+        "Vaig començar fent interfícies de programari per a l'equip i després vaig passar a dos projectes amb maquinari: un sistema d'antena giratòria i una eina per a una nova ràdio definida per programari (USRP X440). Aquests dos últims es van convertir en els meus treballs de fi de grau.",
+        "Tot el que vaig construir buscava reforçar les capacitats del grup de recerca. Em reunia cada setmana amb doctorands i investigadors sèniors, gent d'una altra lliga.",
+        "Vull agrair especialment al meu tutor i mentor, José A. López-Salcedo, la seva confiança i el seu suport des del primer moment."
+      ],
+      "tasks": [
+        "Vaig crear una eina web que permet a tot l'equip executar els scripts de processament de senyal dels altres, i la vaig presentar al Fòrum de l'IEEC.",
+        "Vaig dissenyar i construir un sistema d'antena giratòria que segueix satèl·lits LEO i va rebre senyals d'ORBCOMM.",
+        "Vaig crear una eina que fa que la nova SDR USRP X440 sigui fàcil d'utilitzar per als investigadors.",
+        "Vaig aprendre a portar un projecte de la idea fins a la documentació, i en vaig convertir dos en els meus treballs de fi de grau."
+      ],
+      "media": [
+        {
+          "src": "/projects/rotatory-antenna-system/antena_project_foto.png",
+          "alt": "El rotor de l'antena sobre una taula a l'aire lliure, al costat d'un portàtil amb la seva interfície de control",
+          "caption": "El rotor de l'antena durant una prova"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=BQt4AMmJ8hA",
+          "alt": "L'antena seguint amb èxit el pas d'un satèl·lit",
+          "caption": "Una prova de seguiment reeixida durant el pas d'un satèl·lit"
+        },
+        {
+          "src": "/projects/rotatory-antenna-system/AntennaWorkStation.jpg",
+          "alt": "L'estació de control de l'antena",
+          "caption": "L'estació de treball"
+        },
+        {
+          "src": "/projects/rotatory-antenna-system/Orbcom_capture.png",
+          "alt": "Senyal d'ORBCOMM rebut durant un pas",
+          "caption": "Senyal d'ORBCOMM rebut durant un pas"
+        },
+        {
+          "src": "/projects/usrp-x440-tool/RealCapture.png",
+          "alt": "Muntatge per capturar un senyal real",
+          "caption": "Muntatge de captura — senyal real"
+        },
+        {
+          "src": "/projects/usrp-x440-tool/Signal.png",
+          "alt": "Un senyal del satèl·lit Iridium capturat amb l'eina",
+          "caption": "Un senyal d'Iridium, capturat amb l'eina"
+        },
+        {
+          "src": "/projects/signal-processing-ui/GNSSResults.png",
+          "alt": "La pàgina de resultats GNSS de l'aplicació web",
+          "caption": "Pàgina de resultats GNSS"
+        }
+      ]
+    },
+    {
+      "id": "eye",
+      "role": "Jove emprenedor",
+      "type": "Programa",
+      "description": "Em vaig unir al programa Erasmus per a Joves Emprenedors a Kaunas, Lituània, per fer avançar BitSpace i afinar les meves habilitats emprenedores.",
+      "tagline": "Sis mesos a Kaunas treballant amb LithuaniaBIO en BSProof, i construint BitSpace en paral·lel.",
+      "overview": [
+        "L'Erasmus per a Joves Emprenedors és un programa europeu que envia emprenedors novells a l'estranger per aprendre d'un emprenedor amb experiència.",
+        "En el meu cas, vaig treballar amb LithuaniaBIO i em vaig unir al projecte BSProof, una app que qualifica els suplements segons l'evidència científica, creada amb tres estudiants d'emprenedoria de Lituània i l'Azerbaidjan.",
+        "En paral·lel, vaig continuar desenvolupant BitSpace: fora de les meves hores de feina vaig dedicar molt de temps a construir l'app i la nostra sèrie Building BitSpace.",
+        "Vaig acabar el programa amb molts coneixements nous i un bon carro d'experiència, però la lliçó més gran es pot resumir en una cita d'Alex Hormozi:",
+        "«L'emprenedoria és el millor vehicle de desenvolupament personal, perquè t'obliga a afrontar totes les debilitats que has estat evitant.»"
+      ],
+      "tasks": [
+        "Vaig ajudar a construir BSProof, una app que qualifica els suplements segons l'evidència científica, treballant amb LithuaniaBIO.",
+        "Vam quedar en segona posició al BioRed Hackathon de Lituània amb BSProof.",
+        "Vaig continuar desenvolupant l'app BitSpace i la nostra sèrie Building BitSpace durant l'intercanvi, fent avançar l'MVP cap al llançament.",
+        "Vaig aprendre que, per créixer, cal afrontar les pròpies debilitats."
+      ],
+      "media": [
+        {
+          "src": "/projects/bs-proof/josegon.jpg",
+          "alt": "Jo al hackathon",
+          "caption": "Jo al hackathon"
+        },
+        {
+          "src": "/projects/bitspace/kaunas.png",
+          "alt": "Construint BitSpace des de Kaunas, Lituània",
+          "caption": "Construint BitSpace des de Kaunas, Lituània"
+        },
+        {
+          "src": "/projects/bs-proof/computermenu.png",
+          "alt": "Pàgina d'inici del web de BSProof",
+          "caption": "Pàgina d'inici del web de BSProof"
+        }
+      ]
+    }
+  ]
+}

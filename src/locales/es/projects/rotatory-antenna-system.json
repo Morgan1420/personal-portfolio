@@ -1,0 +1,89 @@
+{
+  "_comment": "Texts of src/assets/JSONs/projects/rotatory-antenna-system.json in \"es\". Translate the values only: ids, src and url are there to match items. Empty or missing = English. Lists of paragraphs can have any length and order. Run \"npm run i18n\" after changing the English file.",
+  "title": "Rotating Antenna System",
+  "tagline": "An antenna station that tracks LEO satellites across the sky in real time and receives their signals — built end to end, from hardware to software.",
+  "summary": "End to end: 3D-modelled hardware, part selection, motor firmware, C code that reads TLE data and propagates orbits with SGP4, and a PHP interface to control it all.",
+  "role": "Junior Engineer",
+  "context": "IEEC · Bachelor's thesis",
+  "overview": [
+    "I designed and built a modular rotating structure that points different types of directive antennas at satellites in Low Earth orbit (LEO) and follows them across the sky in real time.",
+    "Until then, the team captured signals with antennas pointed straight up at the zenith, which limited how much of each pass they could record. A tracking antenna stays on target for the whole pass, so the team can record more of every signal.",
+    "The work covered every layer of the system: the mechanical design and parts, the motor firmware, the C software that predicts where each satellite will be, and the interface researchers use to control it.",
+    "The system tracked satellites in real time and received ORBCOMM signals. It was also my bachelor's thesis in Electronic Telecommunications Engineering at UAB."
+  ],
+  "media": [
+    {
+      "src": "/projects/rotatory-antenna-system/antena_project_foto.png",
+      "alt": "The antenna rotator on an outdoor table, next to a laptop running its control interface"
+    },
+    {
+      "src": "/projects/rotatory-antenna-system/AntennaWorkStation.jpg",
+      "alt": "The antenna's control workstation",
+      "caption": "The workstation"
+    },
+    {
+      "src": "/projects/rotatory-antenna-system/AntennaCaptureStation2.jpg",
+      "alt": "The capture station, north side",
+      "caption": "Capture station — north"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=BQt4AMmJ8hA",
+      "alt": "The antenna successfully tracking a satellite pass",
+      "caption": "A successful tracking test during a satellite pass"
+    },
+    {
+      "src": "/projects/rotatory-antenna-system/palurdo.jpg",
+      "alt": "Running a live outdoor demo of the antenna",
+      "caption": "Live demoing is hard (and cold)"
+    },
+    {
+      "src": "/projects/rotatory-antenna-system/Orbcom_capture.png",
+      "alt": "ORBCOMM signal received during a pass",
+      "caption": "ORBCOMM signal received during a pass"
+    }
+  ],
+  "highlights": [
+    {
+      "label": "Hardware",
+      "title": "Mechanics & parts",
+      "text": "3D-modelled the rotating structure and chose the motors, drivers and components."
+    },
+    {
+      "label": "Firmware",
+      "title": "Motor control",
+      "text": "Firmware that turns pointing commands into precise motor movement."
+    },
+    {
+      "label": "Orbits",
+      "title": "Satellite tracking",
+      "text": "C code that reads TLE data and propagates each orbit with SGP4 to know exactly where to point."
+    },
+    {
+      "label": "Interface",
+      "title": "Web control panel",
+      "text": "A PHP web panel to pick a satellite, start tracking and monitor the system."
+    }
+  ],
+  "links": [
+    {
+      "url": "https://github.com/Morgan1420/Self-Adjusting-Antenna-for-LEO-Satellites",
+      "label": "GitHub repo"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=BQt4AMmJ8hA",
+      "label": "Video on YouTube"
+    },
+    {
+      "url": "https://lnkd.in/p/dQEwnQMa",
+      "label": "LinkedIn post"
+    },
+    {
+      "url": "/projects/rotatory-antenna-system/TFG_GEET_JanMoranRicardo_Informe_Final.pdf",
+      "label": "Bachelor's thesis — report"
+    },
+    {
+      "url": "/projects/rotatory-antenna-system/TFG_GEET_Presentació.pdf",
+      "label": "Bachelor's thesis — slides"
+    }
+  ]
+}

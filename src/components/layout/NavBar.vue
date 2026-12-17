@@ -1,22 +1,24 @@
 <script setup>
+import { t } from '../../i18n/index.js'
+import logo from '../../assets/jm-logo.svg'
 import LanguagePicker from './LanguagePicker.vue'
 
 // Order matches the sections on the page.
 const links = [
-  { href: '#about', label: 'About' },
-  { href: '#experience', label: 'Experience' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#achievements', label: 'Achievements' },
-  { href: '#skills', label: 'Skills' },
+  { href: '#about', label: t('nav.about') },
+  { href: '#experience', label: t('nav.experience') },
+  { href: '#projects', label: t('nav.projects') },
+  { href: '#achievements', label: t('nav.achievements') },
+  { href: '#skills', label: t('nav.skills') },
   // { href: '#gallery', label: 'Gallery' }, — restore when GallerySection is on the page
 ]
 </script>
 
 <template>
   <header class="nav-header">
-    <nav class="nav" aria-label="Main">
+    <nav class="nav" :aria-label="t('nav.label')">
       <a href="#top" class="nav__brand">
-        <span class="nav__badge" aria-hidden="true">JM</span>
+        <img :src="logo" alt="" class="nav__logo" width="36" height="36" />
         Jan Moran Ricardo
       </a>
 
@@ -24,7 +26,7 @@ const links = [
         <a v-for="link in links" :key="link.href" :href="link.href" class="nav__link hover-underline">
           {{ link.label }}
         </a>
-        <a href="#contact" class="nav__contact">Contact</a>
+        <a href="#contact" class="nav__contact">{{ t('nav.contact') }}</a>
         <LanguagePicker />
       </div>
     </nav>
@@ -69,16 +71,11 @@ const links = [
   color: var(--color-ink);
 }
 
-.nav__badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+/* Jan's logo (src/assets/jm-logo.svg), also the favicon */
+.nav__logo {
+  flex: 0 0 auto;
   width: 36px;
   height: 36px;
-  border-radius: var(--radius-logo);
-  background: var(--color-accent);
-  color: var(--color-on-accent);
-  font-size: 16px;
 }
 
 .nav__links {

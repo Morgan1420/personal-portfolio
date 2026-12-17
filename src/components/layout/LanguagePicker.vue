@@ -1,6 +1,7 @@
 <script setup>
+import { t } from '../../i18n/index.js'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
-import { languageById, languages, useLanguage } from '../../composables/useLanguage.js'
+import { languageById, languages, levelLabel, useLanguage } from '../../composables/useLanguage.js'
 import IconChevron from '../ui/icons/IconChevron.vue'
 
 // Languages and levels come from languages.json (docs/LANGUAGES.md §2).
@@ -68,7 +69,7 @@ onBeforeUnmount(() => {
       aria-haspopup="true"
       :aria-expanded="open"
       aria-controls="language-menu"
-      :aria-label="`Language: ${current.name}`"
+      :aria-label="t('language.button', { name: current.name })"
       @click="toggle"
     >
       <span class="picker__code hover-underline" :class="{ 'is-active': open }">
@@ -82,7 +83,7 @@ onBeforeUnmount(() => {
       id="language-menu"
       class="picker__menu"
       :class="{ 'picker__menu--left': alignLeft }"
-      aria-label="Choose language"
+      :aria-label="t('language.menu')"
     >
       <li v-for="lang in languages" :key="lang.id">
         <button
@@ -90,13 +91,13 @@ onBeforeUnmount(() => {
           class="picker__option"
           :class="{ 'is-selected': lang.id === selected }"
           :aria-pressed="lang.id === selected"
-          :aria-label="`${lang.name} (${lang.en}), ${lang.level === 'Native' ? 'native' : lang.level}`"
+          :aria-label="t('language.option', { name: lang.name, english: lang.en, level: lang.level === 'Native' ? t('language.native') : lang.level })"
           :lang="lang.id"
           @click="pick(lang.id)"
         >
           <span class="picker__option-code" aria-hidden="true">{{ lang.id.toUpperCase() }}</span>
           <span class="picker__option-name">{{ lang.name }}</span>
-          <span class="picker__option-level" aria-hidden="true">{{ lang.level }}</span>
+          <span class="picker__option-level" aria-hidden="true">{{ levelLabel(lang.level) }}</span>
         </button>
       </li>
     </ul>

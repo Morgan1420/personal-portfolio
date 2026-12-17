@@ -1,9 +1,12 @@
 // Experience entries for the timeline and the experience pop-up — docs/EXPERIENCE_POPUP.md.
-import { experience } from '../assets/JSONs/experience.json'
+import { experienceData } from '../i18n/content.js'
+import { t } from '../i18n/index.js'
 import { currentMonthIndex, isValidMonth, toMonthIndex } from '../utils/dates.js'
 import { education } from './useEducation.js'
 import { experienceById, projectById, projects } from './useProjects.js'
 import { skillByName } from './useSkills.js'
+
+const { experience } = experienceData
 
 export { experience, experienceById }
 
@@ -36,25 +39,25 @@ export function projectsOfRole(job) {
 
 /**
  * "At the same time": degrees, other roles and ventures that overlap this role.
- * Items: { kind: 'Studies' | 'Experience' | 'Venture', title, sub, educationId? | experienceId? | projectId? }
+ * Items: { kind (translated: Studies / Experience / Venture), title, sub, educationId? | experienceId? | projectId? }
  */
 export function alongside(job) {
   const range = rangeOf(job)
   const items = []
   for (const degree of education) {
     if (!isValidMonth(degree.start) || !overlaps(range, rangeOf(degree))) continue
-    const sub = [degree.institutionShort, degree.pairId ? 'dual degree' : degree.type].filter(Boolean).join(' · ')
-    items.push({ kind: 'Studies', title: degree.degree, sub, educationId: degree.id })
+    const sub = [degree.institutionShort, degree.pairId ? t('experienceDetail.dualDegree') : degree.type].filter(Boolean).join(' · ')
+    items.push({ kind: t('experienceDetail.studies'), title: degree.degree, sub, educationId: degree.id })
   }
   for (const other of experience) {
     if (other.id === job.id || !overlaps(range, rangeOf(other))) continue
-    items.push({ kind: 'Experience', title: other.role, sub: other.organization.short, experienceId: other.id })
+    items.push({ kind: t('experienceDetail.kind'), title: other.role, sub: other.organization.short, experienceId: other.id })
   }
   const own = new Set(projectsOfRole(job).map((p) => p.id))
   for (const venture of projects) {
     if (venture.lane !== 'venture' || own.has(venture.id) || !isValidMonth(venture.start)) continue
     if (!overlaps(range, rangeOf(venture))) continue
-    items.push({ kind: 'Venture', title: venture.title, sub: venture.laneLabel?.left ?? '', projectId: venture.id })
+    items.push({ kind: t('experienceDetail.venture'), title: venture.title, sub: venture.laneLabel?.left ?? '', projectId: venture.id })
   }
   return items
 }
@@ -63,8 +66,8 @@ export function alongside(job) {
 export function skillGroupsOfRole(job) {
   const seen = new Set()
   return [
-    { label: 'From the role', names: job.skills ?? [] },
-    { label: 'From projects', names: projectsOfRole(job).flatMap((p) => p.skills ?? []) },
+    { label: t('experienceDetail.fromRole'), names: job.skills ?? [] },
+    { label: t('experienceDetail.fromProjects'), names: projectsOfRole(job).flatMap((p) => p.skills ?? []) },
   ]
     .map(({ label, names }) => {
       const skills = []

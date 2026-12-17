@@ -8,14 +8,29 @@ Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://
 
 # NOTES
 Possibles millores
-- Abour me: Idiomes, fer que quedi clar el nivell i tal
+
+# For V2
+- Laungage changes: 
+  - [~] Translate to Catalan and Spanish — system done (see docs/TRANSLATING.md); texts to write in src/locales/ca and src/locales/es (`npm run i18n` shows what's left)
+  - [x] Make me understand the pop ups from the deutch and lithuanian. Default to english. — one button "I understand, back to English"; closing the notice always goes back to English
+  - [x] About language pop-overs: no "read the site in…" line (clicking still switches)
+  - [x] Make languake skills section also change the language
+  - [x] Open the site in the browser's language; `?lang=ca` links to share a language
+- Make the app for phones (claude designs help)
+- Small tweaks:
+  - [x] New JM logo in the navbar and as the favicon
+  - Contact section from the hero (and all others) should move to contact section at the end
+  - [~] Change CV file per language — Catalan and English wired; Spanish uses the English one until CV_JanMoran_Es.pdf is in src/assets
+  - [x] On the project pop ups and others, make the month say "month" or "months" instead of "mos". (the timeline keeps "mos": no room there)
+  - [x] Education from the "about me" section should also point to the education pop up, let's add a small arrow on the right og them and a very slight on hover animation (the arrow moves a bit to the right and that's it).
+
+
+# For future V3
 - Fotos: fer grans i poder moure amb fletxes
-- fer apte per telèfons
-- Fer que al lituà i a l'alemany apareguin textos dient el que se i el que no se
-- fer que al pop up de canvi d'idioma es vegi el nivell de l'idioma i que en canviar d'idioma al about me canvii (també puc millorar el on hover d'aquests).
 - Afegir projectes: Salvat per la campana, mini projectes de soldadura, projectes de hackathons (mirar github)
-- Actualitzar curriculum i fer-lo apte per idioma
 - Afegir apadrina tic
 - Contact me button del hero hauria d'apuntar a la conntact me section
-- L'andreu troba raros els bottons del hereo
+- External feedback: L'andreu troba raros els bottons del hereo
 - Afegir enllaços als projected de cada "achievement" (primer cal fer els projectes)
+- propperly translate to deutch and lithuanian
+- Dark mode

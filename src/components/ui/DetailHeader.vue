@@ -2,6 +2,7 @@
 // Fixed header of the pop-up: pills + close, title, tagline, and an optional slot (facts strip).
 // The "pills" slot replaces the kind + chip pills (the education pop-up has three).
 // The "lead" slot (a logo tile) puts the title in an identity row, with the "subtitle" slot under it.
+import { t } from '../../i18n/index.js'
 import IconClose from './icons/IconClose.vue'
 
 defineProps({
@@ -22,7 +23,7 @@ defineEmits(['close'])
           <span v-if="chip" class="head__chip">{{ chip }}</span>
         </slot>
       </div>
-      <button type="button" class="head__close" aria-label="Close" @click="$emit('close')">
+      <button type="button" class="head__close" :aria-label="t('detail.close')" @click="$emit('close')">
         <IconClose />
       </button>
     </div>

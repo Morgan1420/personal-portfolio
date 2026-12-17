@@ -1,6 +1,7 @@
 <script setup>
+import { t } from '../../i18n/index.js'
 import portrait from '../../assets/images/Persona/iFest_parlant_de_cara.jpeg'
-import cvFile from '../../assets/CV_Jan-Moran.pdf'
+import { cvFile, cvName } from '../../i18n/cv.js'
 import IconMail from '../ui/icons/IconMail.vue'
 import IconDownload from '../ui/icons/IconDownload.vue'
 import IconArrowDown from '../ui/icons/IconArrowDown.vue'
@@ -20,23 +21,23 @@ const socials = [
     <div class="hero__text">
       <p class="hero__eyebrow">
         <span class="hero__rule" aria-hidden="true"></span>
-        Telecom &amp; Computer Engineer · Entrepreneur
+        {{ t('hero.eyebrow') }}
       </p>
       <h1 id="hero-title" class="hero__title">
         Jan Moran<br /><span class="hero__accent">Ricardo</span>
       </h1>
       <p class="hero__lead">
-        Two years working on space projects, from satellite-tracking antennas to SDR tools and computer vision models. Co-founder of BitSpace.
+        {{ t('hero.lead') }}
       </p>
 
       <div class="hero__actions">
         <a href="mailto:jan.moran.r@gmail.com" class="hero-btn hero-btn--filled">
           <IconMail :size="18" />
-          Contact me
+          {{ t('hero.contact') }}
         </a>
-        <a :href="cvFile" download="CV_Jan-Moran.pdf" class="hero-btn hero-btn--outline">
+        <a :href="cvFile" :download="cvName" class="hero-btn hero-btn--outline">
           <IconDownload :size="18" />
-          Download CV
+          {{ t('hero.cv') }}
         </a>
         <span class="hero__divider" aria-hidden="true"></span>
         <a
@@ -55,15 +56,15 @@ const socials = [
 
     <div class="hero__media">
       <div class="hero__backdrop" aria-hidden="true"></div>
-      <img :src="portrait" alt="Portrait of Jan Moran" class="hero__photo" width="773" height="962" />
+      <img :src="portrait" :alt="t('hero.portraitAlt')" class="hero__photo" width="773" height="962" />
       <p class="hero__badge">
         <span class="hero__status" aria-hidden="true"></span>
-        Pitching at iFest 2025
+        {{ t('hero.badge') }}
       </p>
     </div>
 
     <a href="#about" class="hero__scroll">
-      Scroll
+      {{ t('hero.scroll') }}
       <IconArrowDown :size="16" />
     </a>
   </section>

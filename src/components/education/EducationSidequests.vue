@@ -1,6 +1,7 @@
 <script setup>
 // "Sidequests": awards, contests and programmes during the degree — docs/EDUCATION_POPUP.md §3.7.
 // Same items and pop-over as the Achievements section.
+import { t } from '../../i18n/index.js'
 import { useEventPopover } from '../../composables/useEventPopover.js'
 import IconTrophy from '../ui/icons/IconTrophy.vue'
 
@@ -13,7 +14,7 @@ const { open, chipHandlers } = useEventPopover()
 
 <template>
   <section class="block">
-    <h3 class="heading">Sidequests</h3>
+    <h3 class="heading">{{ t('education.sidequests') }}</h3>
     <ul class="list">
       <li v-for="item in items" :key="item.id">
         <button
@@ -24,7 +25,7 @@ const { open, chipHandlers } = useEventPopover()
           data-event-chip
           v-on="chipHandlers(item)"
         >
-          <span v-if="item.won" class="chip__trophy" role="img" aria-label="Winner">
+          <span v-if="item.won" class="chip__trophy" role="img" :aria-label="t('achievements.winner')">
             <IconTrophy :size="13" :stroke-width="2.2" />
           </span>
           {{ item.name }}

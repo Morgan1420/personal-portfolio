@@ -1,6 +1,7 @@
 <script setup>
 // Contact form, success and failure states — CONTACT_SECTION.md §2–§3, §6.
 import { nextTick, reactive, ref } from 'vue'
+import { t } from '../../i18n/index.js'
 import { sendContact } from '../../utils/sendContact.js'
 import IconSend from '../ui/icons/IconSend.vue'
 import TurnstileWidget from './TurnstileWidget.vue'
@@ -23,11 +24,14 @@ const checkMissing = ref(false) // submitted before the Turnstile check finished
 const checkUnavailable = ref(false) // the Turnstile script couldn't load
 
 function validate({ concept, email, message }) {
-  errors.concept = concept ? '' : 'Give it a short title.'
-  errors.email = !email || EMAIL_PATTERN.test(email) ? '' : 'That email doesn’t look right — or leave it empty.'
-  errors.message = message.length >= 10 ? '' : 'A little more detail, please (10+ characters).'
+  errors.concept = concept ? '' : t('form.errorConcept')
+  errors.email = !email || EMAIL_PATTERN.test(email) ? '' : t('form.errorEmail')
+  errors.message = message.length >= 10 ? '' : t('form.errorMessage')
   return FIELDS.find((field) => errors[field])
 }
+
+// "… at {email} as soon as I can.": the address is shown in bold wherever the sentence puts it
+const [replyBefore, replyAfter = ''] = t('form.sentReply', { email: '\u0000' }).split('\u0000')
 
 function onToken(value) {
   token.value = value
@@ -109,13 +113,13 @@ async function reset() {
   >
     <div v-if="!sent" class="card__form">
       <div class="card__top">
-        <h3 id="contact-form-title" class="card__title">Or write to me right here</h3>
-        <p class="card__note">Goes straight to my inbox · I usually reply within a few days</p>
+        <h3 id="contact-form-title" class="card__title">{{ t('form.title') }}</h3>
+        <p class="card__note">{{ t('form.note') }}</p>
       </div>
 
       <div class="card__grid">
         <div class="field">
-          <label for="contact-concept" class="field__label">Concept</label>
+          <label for="contact-concept" class="field__label">{{ t('form.concept') }}</label>
           <input
             id="contact-concept"
             v-model="values.concept"
@@ -124,7 +128,7 @@ async function reset() {
             class="field__input"
             maxlength="120"
             required
-            placeholder="Job offer, project idea, collab…"
+            :placeholder="t('form.conceptPlaceholder')"
             :aria-invalid="errors.concept ? 'true' : undefined"
             :aria-describedby="errors.concept ? 'contact-concept-error' : undefined"
             @input="clearError('concept')"
@@ -134,7 +138,7 @@ async function reset() {
 
         <div class="field">
           <label for="contact-email" class="field__label">
-            Email <span class="field__hint">(optional — if you'd like a reply)</span>
+            {{ t('form.email') }} <span class="field__hint">{{ t('form.emailHint') }}</span>
           </label>
           <input
             id="contact-email"
@@ -143,7 +147,7 @@ async function reset() {
             type="email"
             class="field__input"
             autocomplete="email"
-            placeholder="you@example.com"
+            :placeholder="t('form.emailPlaceholder')"
             :aria-invalid="errors.email ? 'true' : undefined"
             :aria-describedby="errors.email ? 'contact-email-error' : undefined"
             @input="clearError('email')"
@@ -153,7 +157,7 @@ async function reset() {
       </div>
 
       <div class="field">
-        <label for="contact-message" class="field__label">Message</label>
+        <label for="contact-message" class="field__label">{{ t('form.message') }}</label>
         <textarea
           id="contact-message"
           v-model="values.message"
@@ -162,7 +166,7 @@ async function reset() {
           rows="6"
           maxlength="5000"
           required
-          placeholder="Tell me what you have in mind…"
+          :placeholder="t('form.messagePlaceholder')"
           :aria-invalid="errors.message ? 'true' : undefined"
           :aria-describedby="errors.message ? 'contact-message-error' : undefined"
           @input="clearError('message')"
@@ -184,24 +188,24 @@ async function reset() {
             @update:token="onToken"
             @unavailable="checkUnavailable = true"
           />
-          <span class="card__privacy">Your email is optional and only used to reply to you.</span>
+          <span class="card__privacy">{{ t('form.privacy') }}</span>
         </div>
         <div class="send">
           <button type="submit" class="send__btn" :disabled="sending">
-            {{ sending ? 'Sending…' : 'Send message' }}
+            {{ sending ? t('form.sending') : t('form.send') }}
             <IconSend />
           </button>
         </div>
       </div>
 
       <p v-if="checkUnavailable" role="alert" class="card__failure">
-        The security check couldn't load, so the form can't be sent right now. Please email me at
+        {{ t('form.checkFailed') }}
         <a href="mailto:jan.moran.r@gmail.com">jan.moran.r@gmail.com</a>.
       </p>
-      <p v-else-if="checkMissing" role="alert" class="card__failure">Please complete the security check first.</p>
+      <p v-else-if="checkMissing" role="alert" class="card__failure">{{ t('form.checkMissing') }}</p>
 
       <p v-if="failed" role="alert" class="card__failure">
-        Something went wrong — your message wasn't sent. Please try again or email me at
+        {{ t('form.failed') }}
         <a href="mailto:jan.moran.r@gmail.com">jan.moran.r@gmail.com</a>.
       </p>
     </div>
@@ -213,20 +217,19 @@ async function reset() {
           <path class="sent__tick" d="m5 12 5 5 9-10" pathLength="1" />
         </svg>
       </span>
-      <h3 id="contact-form-title" ref="sentHeading" class="sent__title" tabindex="-1">Message sent!</h3>
+      <h3 id="contact-form-title" ref="sentHeading" class="sent__title" tabindex="-1">{{ t('form.sent') }}</h3>
       <p v-if="sent.email" class="sent__text">
-        Thanks for reaching out. I'll get back to you at <strong>{{ sent.email }}</strong> as soon as I can.
+        {{ replyBefore }}<strong>{{ sent.email }}</strong>{{ replyAfter }}
       </p>
       <p v-else class="sent__text">
-        Thanks for writing — it's in my inbox. You didn't leave an email, so I won't be able to reply, but I'll read
-        every word.
+        {{ t('form.sentNoReply') }}
       </p>
       <div class="recap">
-        <span class="recap__label">What you sent</span>
+        <span class="recap__label">{{ t('form.recap') }}</span>
         <span class="recap__concept">{{ sent.concept }}</span>
         <span class="recap__message">{{ sent.message }}</span>
       </div>
-      <button type="button" class="sent__again" @click="reset">Send another message</button>
+      <button type="button" class="sent__again" @click="reset">{{ t('form.again') }}</button>
     </div>
   </form>
 </template>

@@ -109,7 +109,7 @@
   --radius-sm: 16px;   /* small cards, logo tiles */
   --radius-xs: 14px;   /* project boxes, badges, menus */
   --radius-lane: 12px; /* timeline lanes, icon tiles */
-  --radius-logo: 10px; /* JM badge */
+  --radius-logo: 10px; /* small tiles: language menu rows, internship codes */
   --radius-xxs: 8px;   /* rows inside the chip pop-over */
 
   /* Motion */

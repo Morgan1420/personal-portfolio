@@ -1,6 +1,7 @@
 <script setup>
 // Teleported to <body>: the chip rows clip vertically. Shared by achievement and
 // skill chips — ACHIEVEMENTS_SECTION.md §5, SKILLS_SECTION.md §4.
+import { t } from '../../i18n/index.js'
 import { ref, watch } from 'vue'
 import { useDetailModal } from '../../composables/useDetailModal.js'
 import { useEventPopover } from '../../composables/useEventPopover.js'
@@ -68,7 +69,7 @@ watch(
         </button>
       </div>
 
-      <a v-if="open.item.url" class="popover__link" :href="open.item.url" target="_blank" rel="noopener">Visit website ↗</a>
+      <a v-if="open.item.url" class="popover__link" :href="open.item.url" target="_blank" rel="noopener">{{ t('achievements.website') }} ↗</a>
 
       <span class="popover__arrow" aria-hidden="true"></span>
     </div>

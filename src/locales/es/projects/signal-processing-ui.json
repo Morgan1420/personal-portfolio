@@ -1,0 +1,64 @@
+{
+  "_comment": "Texts of src/assets/JSONs/projects/signal-processing-ui.json in \"es\". Translate the values only: ids, src and url are there to match items. Empty or missing = English. Lists of paragraphs can have any length and order. Run \"npm run i18n\" after changing the English file.",
+  "title": "Signal Processing UI",
+  "tagline": "A web app that lets researchers run each other's signal-processing scripts straight from the browser, with no installs and no setup.",
+  "summary": "A single web interface that lets the research team use each other's signal-processing scripts without installing anything or untangling someone else's code.",
+  "role": "Junior Engineer",
+  "context": "IEEC · SPCOMNAV research team",
+  "overview": [
+    "In research, nobody wants to reinvent the wheel. But reusing someone else's signal-processing code is hard: it's intricate, and getting it to run on your own machine is often a project in itself.",
+    "Before this, the team shared code as .zip files over Teams or through GitHub repos, and every colleague had to set it up from scratch.",
+    "I built a web app where anyone on the team can run a colleague's scripts through a simple form and see the results, with no installation and no need to read the code. It covers the team's GNSS and LEO PNT (positioning, navigation and timing) processing.",
+    "I developed it alongside my studies and presented it as a poster at the IEEC Forum. It also opened the door to more responsibility on later projects."
+  ],
+  "media": [
+    {
+      "src": "/projects/signal-processing-ui/GNSSResults.png",
+      "alt": "The GNSS results page of the web app",
+      "caption": "GNSS results page"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=1nLmzI2GYyM",
+      "alt": "Screen recording: filling in the GNSS processing form",
+      "caption": "GNSS form — walkthrough"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=o3qqPV4j-SU",
+      "alt": "Screen recording: exploring the GNSS results",
+      "caption": "GNSS results — walkthrough"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=6eCRlbVYHbM",
+      "alt": "Screen recording: filling in the LEO processing form",
+      "caption": "LEO form — walkthrough"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=ct52ZKiUkoA",
+      "alt": "Screen recording: exploring the LEO results",
+      "caption": "LEO results — walkthrough"
+    }
+  ],
+  "highlights": [
+    {
+      "label": "Share",
+      "title": "Add your scripts",
+      "text": "Researchers plug their scripts into the tool so the whole team can use them."
+    },
+    {
+      "label": "Run",
+      "title": "Use anyone's scripts",
+      "text": "Run a colleague's code as a black box: fill in a form, with no installs and no setup."
+    },
+    {
+      "label": "Results",
+      "title": "See the results",
+      "text": "Outputs appear right in the browser, from positions on a map to plots, ready to explore."
+    }
+  ],
+  "links": [
+    {
+      "url": "/projects/signal-processing-ui/IEEC_Forum_póster_Jan.pdf",
+      "label": "IEEC Forum poster"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "_comment": "Texts of src/assets/JSONs/achievements.json in \"es\". Translate the values only: ids, src and url are there to match items. Empty or missing = English. Lists of paragraphs can have any length and order. Run \"npm run i18n\" after changing the English file.",
+  "awards": [
+    {
+      "id": "ifest-2025",
+      "result": "Winner",
+      "description": "Where BitSpace began: the Tamagotchi for your digital wellbeing.",
+      "imageAlt": "The BitSpace team at the iFest challenge competition"
+    },
+    {
+      "id": "hackeps-2025",
+      "result": "Winner",
+      "description": "A tool that, given a persona, finds the best place to live in Los Angeles.",
+      "imageAlt": "[What does the HackEPS photo show?]"
+    },
+    {
+      "id": "innovation-day-2024",
+      "result": "Winner",
+      "description": "A plan to join provider-shared and factory-owned machine sensors in a single network.",
+      "imageAlt": "The team with the Innovation Day award"
+    }
+  ],
+  "contests": [
+    {
+      "id": "hackupc",
+      "type": "Hackathon",
+      "description": "The most competitive hackathon I've been to, and where I learned the most!"
+    },
+    {
+      "id": "uab-the-hack",
+      "type": "Hackathon",
+      "description": "Two editions on my home campus. In 2024 we built Mobile Connection FGC, a connectivity map of the FGC train lines."
+    },
+    {
+      "id": "aessbot-upc",
+      "type": "Sumo robot competition",
+      "description": "My brother and I built a sumo robot from scratch and won 3 of our 4 battles.",
+      "imageAlt": "La Cucaracha pushing PipInstallIA"
+    },
+    {
+      "id": "hackeps-all",
+      "type": "Hackathon",
+      "results": {
+        "2025": "Winner"
+      },
+      "description": "The coziest hackathon of all, and I even won one!"
+    },
+    {
+      "id": "biored-hackathon",
+      "type": "Hackathon",
+      "results": {
+        "2026": "2nd place"
+      },
+      "description": "Second place with BSProof, the supplement-grading app we built during my Erasmus.",
+      "imageAlt": "Me at the hackathon"
+    },
+    {
+      "id": "hp-codewars",
+      "type": "Programming contest",
+      "description": "My first programming contest, at just 16."
+    }
+  ],
+  "programs": [
+    {
+      "id": "ai-accelerate",
+      "type": "Accelerator",
+      "description": "Where we learned how to turn BitSpace into a proper business."
+    },
+    {
+      "id": "ifest-accelerator",
+      "type": "Accelerator",
+      "description": "Where we decided BitSpace was worth a shot."
+    },
+    {
+      "id": "4yfn-mwc-2026",
+      "type": "Startup event",
+      "description": "We got a stand and the chance to pitch BitSpace to investors.",
+      "imageAlt": "The BitSpace team at 4YFN, MWC"
+    }
+  ]
+}

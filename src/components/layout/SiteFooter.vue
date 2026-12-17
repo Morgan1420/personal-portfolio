@@ -1,15 +1,16 @@
 <script setup>
 // Footer — CONTACT_SECTION.md §5. Same green as the contact section above it.
-import cvFile from '../../assets/CV_Jan-Moran.pdf'
+import { t } from '../../i18n/index.js'
+import { cvFile, cvName } from '../../i18n/cv.js'
 
 const year = new Date().getFullYear()
 
 const links = [
-  { label: 'Email', href: 'mailto:jan.moran.r@gmail.com' },
+  { label: t('footer.email'), href: 'mailto:jan.moran.r@gmail.com' },
   { label: 'LinkedIn', href: 'https://linkedin.com/in/jan-moran', external: true },
   { label: 'GitHub', href: 'https://github.com/Morgan1420', external: true },
   { label: 'YouTube', href: 'https://www.youtube.com/@j-moran', external: true },
-  { label: 'CV', href: cvFile, download: 'CV_Jan-Moran.pdf' },
+  { label: 'CV', href: cvFile, download: cvName },
 ]
 </script>
 
@@ -17,8 +18,8 @@ const links = [
   <footer class="footer">
     <div class="container">
       <div class="footer__inner">
-        <p>© {{ year }} Jan Moran Ricardo · with <span role="img" aria-label="love">♥</span> from Barcelona</p>
-        <nav class="footer__links" aria-label="Elsewhere">
+        <p>© {{ year }} Jan Moran Ricardo · {{ t('footer.madeWith') }} <span role="img" :aria-label="t('footer.love')">♥</span> {{ t('footer.from') }}</p>
+        <nav class="footer__links" :aria-label="t('footer.elsewhere')">
           <a
             v-for="link in links"
             :key="link.label"

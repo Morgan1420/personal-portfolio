@@ -1,0 +1,117 @@
+{
+  "_comment": "Texts of src/assets/JSONs/projects/bitspace.json in \"es\". Translate the values only: ids, src and url are there to match items. Empty or missing = English. Lists of paragraphs can have any length and order. Run \"npm run i18n\" after changing the English file.",
+  "title": "BitSpace",
+  "tagline": "The Tamagotchi for your digital wellbeing. A gamified digital environment where you take care of yourself by taking care of your Bit.",
+  "summary": "BitSpace is a gamified app designed to fix your digital habits. Think of it as a Tamagotchi for your digital wellbeing.",
+  "laneLabel": {
+    "left": "Co-Founder · Entrepreneur",
+    "right": "BitSpace · Digital wellbeing"
+  },
+  "role": "Co-Founder",
+  "context": "Startup · team of three",
+  "overview": [
+    "BitSpace is an entrepreneurial project I'm developing with two teammates. We want to help young people improve their relationship with technology: you take care of a virtual pet, your Bit, by taking care of your own digital habits.",
+    "It started as a contest-winning challenge that got out of hand. Since then we have taken part in two acceleration programmes (iFest Acceleration and AI Accelerator), been granted a stand and the chance to pitch to investors at 4YFN during MWC, and appeared a couple of times on our local radio.",
+    "The BitSpace MVP is planned for Google Play in February 2027. We also have a YouTube series where we explain how we build it.",
+    "Building BitSpace has taught me to think like an entrepreneur as well as an engineer."
+  ],
+  "media": [
+    {
+      "url": "https://www.youtube.com/watch?v=_nr1aYtYGeY",
+      "alt": "First episode of the Building BitSpace series",
+      "caption": "First episode of the Building BitSpace series"
+    },
+    {
+      "src": "/projects/bitspace/mwc.jpg",
+      "alt": "The BitSpace team at 4YFN, MWC",
+      "caption": "The BitSpace team at 4YFN, MWC"
+    },
+    {
+      "src": "/projects/bitspace/ifest.jpg",
+      "alt": "The BitSpace team at the iFest challenge competition",
+      "caption": "The BitSpace team at the iFest challenge competition"
+    },
+    {
+      "src": "/projects/bitspace/rsv.jpg",
+      "alt": "The BitSpace team at Radio Sant Vicenç dels Horts",
+      "caption": "The BitSpace team at Radio Sant Vicenç dels Horts"
+    },
+    {
+      "src": "/projects/bitspace/lisbon.jpg",
+      "alt": "The BitSpace team the iFesct Acceleration Course in Lisbon",
+      "caption": "The BitSpace team the iFesct Acceleration Course in Lisbon"
+    },
+    {
+      "src": "/projects/bitspace/aiaccelerate.jpg",
+      "alt": "Building BitSpace from Kaunas, Lithuania",
+      "caption": "Building BitSpace from Kaunas, Lithuania"
+    },
+    {
+      "src": "/projects/bitspace/kaunas.png",
+      "alt": "Building BitSpace from Kaunas, Lithuania",
+      "caption": "Building BitSpace from Kaunas, Lithuania"
+    }
+  ],
+  "highlights": [
+    {
+      "label": "iFest",
+      "title": "Win iFest",
+      "text": "We won the iFest challenge competition, joined its acceleration course in Lisbon and decided BitSpace was worth a shot."
+    },
+    {
+      "label": "Progress",
+      "title": "AI Accelerator & MWC",
+      "text": "We learned the basics of entrepreneurship and made progress on the idea and the business behind it."
+    },
+    {
+      "label": "Erasmus",
+      "title": "Build the app",
+      "text": "Each of us went on Erasmus, and together we developed the BitSpace app."
+    },
+    {
+      "label": "Launch",
+      "title": "Launch BitSpace",
+      "text": "BitSpace is planned to launch on Google Play in February 2027. We'll see where it takes us."
+    }
+  ],
+  "outcomes": [
+    {
+      "value": "1st",
+      "label": "iFest Challenge Competition"
+    },
+    {
+      "value": "3",
+      "label": "Media appearances"
+    },
+    {
+      "value": "2.000€",
+      "label": "in prizes"
+    },
+    {
+      "value": "2",
+      "label": "Acceleration programmes"
+    },
+    {
+      "value": "4YFN",
+      "label": "Pitched and had a stand"
+    },
+    {
+      "value": "6 months",
+      "label": "of Erasmus in Lithuania"
+    }
+  ],
+  "links": [
+    {
+      "url": "https://bitspace.es",
+      "label": "Website"
+    },
+    {
+      "url": "https://www.youtube.com/@BitSpaceDigitalWellbeing",
+      "label": "YouTube channel"
+    },
+    {
+      "url": "https://www.linkedin.com/company/bitspace-digital-wellbeing",
+      "label": "LinkedIn page"
+    }
+  ]
+}

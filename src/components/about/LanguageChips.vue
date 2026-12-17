@@ -1,7 +1,11 @@
 <script setup>
 // About → "Languages": CA ES EN · DE LT, each with a CSS hover/focus pop-over — docs/LANGUAGES.md §3.
+// A chip is also a button that switches the site to that language (touch: first tap shows the pop-over).
 import { computed } from 'vue'
-import { aboutLanguages, cefrFill, cefrLevels, cefrNote, isStrong } from '../../composables/useLanguage.js'
+import { t } from '../../i18n/index.js'
+import { aboutLanguages, cefrFill, cefrLevels, cefrNote, isStrong, levelLabel, useLanguage } from '../../composables/useLanguage.js'
+
+const { current, setLanguage } = useLanguage()
 
 const POP_WIDTH = 224
 const EDGE = 12 // the pop-over stays this far inside the viewport
@@ -11,7 +15,27 @@ const groups = computed(() => [
   aboutLanguages.filter((lang) => !isStrong(lang.level)),
 ])
 
-const ariaLabel = (lang) => `${lang.en}, ${lang.level === 'Native' ? 'native' : lang.level}`
+const levelText = (lang) => (lang.level === 'Native' ? t('language.native') : lang.level)
+const ariaLabel = (lang) => t('language.chip', { name: lang.en, level: levelText(lang) })
+
+// Touch: the first tap only shows the pop-over (focus); tapping the shown chip switches
+let touchPress = false
+let wasFocused = false
+function onPointerdown(event) {
+  touchPress = event.pointerType === 'touch'
+  wasFocused = document.activeElement === event.currentTarget
+}
+
+function choose(lang, event) {
+  const chip = event.currentTarget
+  const firstTap = touchPress && !wasFocused
+  touchPress = false
+  if (firstTap) {
+    chip.focus()
+    return
+  }
+  if (lang.id !== current.value) setLanguage(lang.id, { returnFocus: chip })
+}
 
 // Centred on the chip unless that would cross a screen edge: then shift it (and the arrow back)
 function place(event) {
@@ -30,16 +54,19 @@ function place(event) {
   <div class="langs">
     <template v-for="(group, g) in groups" :key="g">
       <span v-if="g > 0 && group.length" class="langs__sep" aria-hidden="true">·</span>
-      <span
+      <button
         v-for="lang in group"
         :key="lang.id"
+        type="button"
         class="chip"
-        :class="{ 'is-strong': g === 0 }"
-        tabindex="0"
-        role="note"
+        :class="{ 'is-strong': g === 0, 'is-current': lang.id === current }"
         :aria-label="ariaLabel(lang)"
+        :aria-pressed="lang.id === current"
+        :lang="lang.id"
         @pointerenter="place"
         @focus="place"
+        @pointerdown="onPointerdown"
+        @click="choose(lang, $event)"
       >
         {{ lang.id.toUpperCase() }}
         <span class="pop" aria-hidden="true">
@@ -48,7 +75,7 @@ function place(event) {
               <strong class="pop__name">{{ lang.en }}</strong>
               <span class="pop__native">{{ lang.name }}</span>
             </span>
-            <span class="pop__level" :class="{ 'pop__level--native': lang.level === 'Native' }">{{ lang.level }}</span>
+            <span class="pop__level" :class="{ 'pop__level--native': lang.level === 'Native' }">{{ levelLabel(lang.level) }}</span>
           </span>
           <span class="pop__bar">
             <span v-for="(step, i) in cefrLevels" :key="step" class="pop__step" :class="{ 'is-filled': i < cefrFill(lang.level) }">
@@ -58,7 +85,7 @@ function place(event) {
           </span>
           <span v-if="cefrNote(lang.level)" class="pop__note">{{ cefrNote(lang.level) }}</span>
         </span>
-      </span>
+      </button>
     </template>
   </div>
 </template>
@@ -83,15 +110,30 @@ function place(event) {
   --pop-shift: 0px;
   position: relative;
   display: inline-flex;
+  margin: 0;
+  border: 0;
+  background: none;
+  font: inherit;
   padding: 3px 7px;
   border-radius: var(--radius-xxs);
   font-weight: 400;
   color: var(--color-muted);
-  cursor: default;
+  cursor: pointer;
   outline: none;
   transition:
     background-color var(--dur-fast) ease,
     color var(--dur-fast) ease;
+}
+
+/* 44px-tall touch target around the small chip */
+.chip::before {
+  content: '';
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  top: 50%;
+  height: 44px;
+  transform: translateY(-50%);
 }
 
 .chip.is-strong {

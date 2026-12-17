@@ -2,6 +2,7 @@
 // Auto-scrolling, seamless carousel — PROJECTS_SECTION.md §4.
 // The list is rendered at least twice: when the first set has scrolled away, one set's width is subtracted.
 // Wide windows (or a zoomed-out page) get more sets, so there is always a whole set's width to scroll.
+import { t } from '../../i18n/index.js'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useDetailModal } from '../../composables/useDetailModal.js'
 import { useMarquee } from '../../composables/useMarquee.js'
@@ -68,7 +69,7 @@ function open(project, event) {
     ref="scroller"
     class="carousel"
     role="region"
-    aria-label="More projects, scrollable"
+    :aria-label="t('projects.carousel')"
     @focusin="onFocusIn"
     @transitionend="onTransitionEnd"
   >

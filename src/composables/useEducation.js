@@ -1,11 +1,13 @@
 // Education data: the two degrees — docs/EDUCATION_POPUP.md §1.
 // One source of truth for the timeline studies lanes, the About card and the education pop-ups.
-import data from '../assets/JSONs/education.json'
-import { experience } from '../assets/JSONs/experience.json'
+import { educationData as data, experienceData } from '../i18n/content.js'
+import { t } from '../i18n/index.js'
 import { currentMonthIndex, isValidMonth, toMonthIndex } from '../utils/dates.js'
 import { awards, contests, programs, yearsLabel } from './useAchievements.js'
 import { experienceById, projectById, projects, projectsOfExperience } from './useProjects.js'
 import { skillByName } from './useSkills.js'
+
+const { experience } = experienceData
 
 export const education = data.education ?? []
 
@@ -47,7 +49,7 @@ function alsoThatYear(Y, entry) {
     const start = toMonthIndex(project.start)
     const end = project.end ? toMonthIndex(project.end) : project.ongoing ? now : start
     if (overlaps(start, end)) {
-      const sub = project.id === entry.thesisProjectId ? 'Thesis' : 'Project'
+      const sub = project.id === entry.thesisProjectId ? t('education.thesisShort') : t('education.project')
       items.push({ kind: 'project', label: project.title, sub, projectId: project.id, start })
     }
   }
@@ -60,7 +62,7 @@ function alsoThatYear(Y, entry) {
   }
   for (const award of awards) {
     if (Number(String(award.date ?? '').slice(0, 4)) - 1 === Y) {
-      items.push({ kind: 'contest', label: award.event, sub: award.result || 'Award', won: true })
+      items.push({ kind: 'contest', label: award.event, sub: award.result || t('achievements.award'), won: true })
     }
   }
   return items
@@ -75,7 +77,7 @@ export function academicYears(entry) {
     const source = entry.years?.[k] ?? {}
     return {
       index: k,
-      title: `Year ${k + 1}`,
+      title: t('education.year', { n: k + 1 }),
       label: `${String(Y).slice(2)}–${String(Y + 1).slice(2)}`,
       line: typeof source.line === 'string' ? source.line.trim() : '',
       subjects: (source.subjects ?? []).filter((subject) => String(subject ?? '').trim()),
@@ -117,7 +119,7 @@ export function sidequestsOf(entry) {
     .map((award) => ({
       ...award,
       name: award.event,
-      type: 'Award',
+      type: t('achievements.award'),
       won: true,
       result: award.result ?? '',
       years: yearsLabel([award.date]),
@@ -141,10 +143,10 @@ export function skillGroupsOf(entry) {
   const thesis = projectById(entry.thesisProjectId)
   const internshipProjects = internshipsOf(entry).flatMap((i) => i.projects)
   const groups = [
-    { label: 'From the degree', names: entry.skills ?? [] },
-    { label: 'From my thesis', names: thesis?.skills ?? [] },
-    { label: 'From projects', names: degreeProjects(entry).flatMap((p) => p.skills ?? []) },
-    { label: 'From internships', names: internshipProjects.flatMap((p) => p.skills ?? []) },
+    { label: t('education.fromDegree'), names: entry.skills ?? [] },
+    { label: t('education.fromThesis'), names: thesis?.skills ?? [] },
+    { label: t('education.fromProjects'), names: degreeProjects(entry).flatMap((p) => p.skills ?? []) },
+    { label: t('education.fromInternships'), names: internshipProjects.flatMap((p) => p.skills ?? []) },
   ]
   const seen = new Set()
   return groups

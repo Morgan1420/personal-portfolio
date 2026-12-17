@@ -1,5 +1,6 @@
 <script setup>
 // Bar spanning the experience, with one segment per project and dashes for the gaps.
+import { t } from '../../i18n/index.js'
 import { computed } from 'vue'
 import { currentMonthIndex, formatMonth, toMonthIndex } from '../../utils/dates.js'
 
@@ -41,7 +42,7 @@ const segments = computed(() => {
     </div>
     <div class="mini__labels">
       <span>{{ formatMonth(startIdx) }}</span>
-      <span>{{ experience.end ? formatMonth(endIdx) : 'Present' }}</span>
+      <span>{{ experience.end ? formatMonth(endIdx) : t('dates.present') }}</span>
     </div>
   </div>
 </template>

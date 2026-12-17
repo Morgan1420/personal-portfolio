@@ -1,0 +1,223 @@
+{
+  "_comment": "Interface text in English — the source for every other language. {name} is filled in by the site; { \"one\", \"other\" } are singular / plural forms. See docs/TRANSLATING.md.",
+  "meta": {
+    "title": "Jan Moran Ricardo — Telecom & Computer Engineer",
+    "description": "Portfolio of Jan Moran Ricardo, Telecommunications and Computer Engineer and entrepreneur."
+  },
+  "dates": {
+    "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "present": "Present",
+    "long": {
+      "years": { "one": "{n} year", "other": "{n} years" },
+      "months": { "one": "{n} month", "other": "{n} months" },
+      "underMonth": "< 1 month"
+    },
+    "short": {
+      "years": { "one": "{n} yr", "other": "{n} yrs" },
+      "months": { "one": "{n} mo", "other": "{n} mos" },
+      "underMonth": "< 1 mo"
+    }
+  },
+  "nav": {
+    "label": "Main",
+    "about": "About",
+    "experience": "Experience",
+    "projects": "Projects",
+    "achievements": "Achievements",
+    "skills": "Skills",
+    "contact": "Contact"
+  },
+  "language": {
+    "button": "Language: {name}",
+    "menu": "Choose language",
+    "option": "{name} ({english}), {level}",
+    "native": "native",
+    "chip": "{name}, {level}",
+    "understood": "I understand, back to English",
+    "closeNotice": "Close notice"
+  },
+  "hero": {
+    "eyebrow": "Telecom & Computer Engineer · Entrepreneur",
+    "lead": "Two years working on space projects, from satellite-tracking antennas to SDR tools and computer vision models. Co-founder of BitSpace.",
+    "contact": "Contact me",
+    "cv": "Download CV",
+    "portraitAlt": "Portrait of Jan Moran",
+    "badge": "Pitching at iFest 2025",
+    "scroll": "Scroll"
+  },
+  "about": {
+    "label": "01 — About me",
+    "title": "Dual engineer",
+    "titleAccent": "& entrepreneur",
+    "paragraphs": [
+      "I worked for two years on space-related projects at IEEC, from a rotating antenna that tracks LEO satellites to a tool that makes a new direct-sampling SDR easy to use.",
+      "Alongside engineering, I'm co-founding BitSpace, an app that helps young people improve their digital habits. This project has taught me how to think think like an entrepreneur as well as an engineer.",
+      "I want to take part in engineering projects that make the world just a tiny bit better."
+    ],
+    "education": "Education",
+    "dualDegree": "Dual degree",
+    "languages": "Languages",
+    "languagesNote": "This site is available in every language I speak"
+  },
+  "experience": {
+    "label": "02 — Experience",
+    "title": "Where I've worked"
+  },
+  "projects": {
+    "label": "03 — Projects",
+    "title": "Things I've built",
+    "github": "More on GitHub",
+    "carousel": "More projects, scrollable",
+    "open": "Open project: {title}",
+    "view": "View project",
+    "imagePlaceholder": "[Project image]",
+    "imagePlaceholderShort": "[Image]"
+  },
+  "achievements": {
+    "label": "04 — Achievements",
+    "title": "Awards & hackathons",
+    "note": "Not every lesson is on the map.",
+    "competed": "Also competed in",
+    "tookPart": "Took part in",
+    "scrollable": "{label}, scrollable",
+    "winner": "Winner",
+    "website": "Visit website",
+    "photoFrom": "Photo from {event}",
+    "contest": "Contest",
+    "programme": "Programme",
+    "award": "Award",
+    "editions": "{n} editions"
+  },
+  "skills": {
+    "label": "05 — Skills",
+    "title": "What I work with",
+    "region": "Skills",
+    "core": "Core skill",
+    "skill": "Skill",
+    "usedIn": "Used in {parts}",
+    "projects": { "one": "{n} project", "other": "{n} projects" },
+    "roles": { "one": "{n} role", "other": "{n} roles" },
+    "degrees": { "one": "{n} degree", "other": "{n} degrees" },
+    "notLinked": "Not linked to a project yet",
+    "personal": "Personal"
+  },
+  "contact": {
+    "label": "07 — Contact",
+    "title": "Let's build",
+    "titleLine2": "something.",
+    "lead": "Job offers, projects, collaborations, hackathon teams or just a good idea — my inbox is open.",
+    "linkedin": "Message me on LinkedIn"
+  },
+  "form": {
+    "title": "Or write to me right here",
+    "note": "Goes straight to my inbox · I usually reply within a few days",
+    "concept": "Concept",
+    "conceptPlaceholder": "Job offer, project idea, collab…",
+    "email": "Email",
+    "emailHint": "(optional — if you'd like a reply)",
+    "emailPlaceholder": "you@example.com",
+    "message": "Message",
+    "messagePlaceholder": "Tell me what you have in mind…",
+    "privacy": "Your email is optional and only used to reply to you.",
+    "send": "Send message",
+    "sending": "Sending…",
+    "errorConcept": "Give it a short title.",
+    "errorEmail": "That email doesn’t look right — or leave it empty.",
+    "errorMessage": "A little more detail, please (10+ characters).",
+    "checkFailed": "The security check couldn't load, so the form can't be sent right now. Please email me at",
+    "checkMissing": "Please complete the security check first.",
+    "failed": "Something went wrong — your message wasn't sent. Please try again or email me at",
+    "sent": "Message sent!",
+    "sentReply": "Thanks for reaching out. I'll get back to you at {email} as soon as I can.",
+    "sentNoReply": "Thanks for writing — it's in my inbox. You didn't leave an email, so I won't be able to reply, but I'll read every word.",
+    "recap": "What you sent",
+    "again": "Send another message"
+  },
+  "footer": {
+    "madeWith": "with",
+    "love": "love",
+    "from": "from Barcelona",
+    "elsewhere": "Elsewhere",
+    "email": "Email"
+  },
+  "timeline": {
+    "region": "Studies and work experience timeline, scrollable",
+    "back": "Scroll timeline back",
+    "forward": "Scroll timeline forward",
+    "future": "Future",
+    "openStudies": "Open studies: {name}",
+    "openExperience": "Open experience: {role}, {org}",
+    "openProjectDuration": "Open project: {title} ({duration})",
+    "viewDetails": "View details",
+    "website": "{org} website (opens in a new tab)",
+    "logo": "{org} logo"
+  },
+  "detail": {
+    "close": "Close",
+    "closePopup": "Close pop-up",
+    "overview": "Overview",
+    "dates": "Dates",
+    "duration": "Duration",
+    "soFar": "{duration} so far",
+    "projects": "Projects",
+    "skillsGained": "Skills gained",
+    "website": "Website",
+    "image": "Image {n}",
+    "video": "Video {n}",
+    "photo": "Photo",
+    "playVideo": "Play video"
+  },
+  "project": {
+    "kind": "Project",
+    "role": "My role",
+    "context": "Context",
+    "howItWorks": "How it works",
+    "outcome": "Outcome",
+    "soon": "More about this project — images, details and results — is on its way.",
+    "more": "More projects",
+    "previous": "← Previous project",
+    "next": "Next project →",
+    "builtWith": "Built with",
+    "links": "Links"
+  },
+  "experienceDetail": {
+    "kind": "Experience",
+    "current": "Current",
+    "organisation": "Organisation",
+    "location": "Location",
+    "whatIDid": "What I did",
+    "more": "More experience",
+    "previous": "← Previous · {org}",
+    "next": "{org} · Next →",
+    "alongside": "At the same time",
+    "studies": "Studies",
+    "venture": "Venture",
+    "dualDegree": "dual degree",
+    "fromRole": "From the role",
+    "fromProjects": "From projects"
+  },
+  "education": {
+    "kind": "Education",
+    "dualDegree": "Dual degree",
+    "pair": "Studied together with {degree} →",
+    "thesis": "Bachelor's thesis",
+    "view": "View",
+    "institution": "Institution",
+    "grade": "Final grade",
+    "credits": "Credits",
+    "skillsPlaceholder": "[Skills from this degree]",
+    "yearByYear": "Year by year",
+    "yearsRegion": "Year by year, scrollable",
+    "year": "Year {n}",
+    "alsoThatYear": "Also that year",
+    "justTheDegree": "Just the degree this year.",
+    "thesisShort": "Thesis",
+    "project": "Project",
+    "internships": "Internships",
+    "sidequests": "Sidequests",
+    "fromDegree": "From the degree",
+    "fromThesis": "From my thesis",
+    "fromProjects": "From projects",
+    "fromInternships": "From internships"
+  }
+}

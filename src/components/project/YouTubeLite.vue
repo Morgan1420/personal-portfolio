@@ -1,5 +1,6 @@
 <script setup>
 // Lite embed: only a thumbnail until clicked, so nothing loads from YouTube's player before that.
+import { t } from '../../i18n/index.js'
 import { nextTick, ref } from 'vue'
 import { youTubeThumbnail } from '../../utils/media.js'
 import IconPlay from '../ui/icons/IconPlay.vue'
@@ -7,7 +8,7 @@ import IconPlay from '../ui/icons/IconPlay.vue'
 const props = defineProps({
   id: { type: String, required: true },
   start: { type: Number, default: 0 },
-  alt: { type: String, default: 'Play video' },
+  alt: { type: String, default: () => t('detail.playVideo') },
 })
 
 const playing = ref(false)

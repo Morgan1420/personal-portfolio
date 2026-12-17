@@ -1,0 +1,64 @@
+{
+  "_comment": "Texts of src/assets/JSONs/projects/signal-processing-ui.json in \"ca\". Translate the values only: ids, src and url are there to match items. Empty or missing = English. Lists of paragraphs can have any length and order. Run \"npm run i18n\" after changing the English file.",
+  "title": "Signal Processing UI",
+  "tagline": "Una aplicació web que permet als investigadors executar els scripts de processament de senyal dels companys directament des del navegador, sense instal·lacions ni configuració.",
+  "summary": "Una única interfície web que permet a l'equip de recerca fer servir els scripts de processament de senyal dels altres sense instal·lar res ni haver d'entendre el codi d'algú altre.",
+  "role": "Enginyer júnior",
+  "context": "IEEC · equip de recerca SPCOMNAV",
+  "overview": [
+    "En recerca, ningú vol reinventar la roda. Però reutilitzar el codi de processament de senyal d'una altra persona és difícil: és intricat, i fer-lo funcionar al teu ordinador sovint és un projecte en si mateix.",
+    "Abans d'això, l'equip compartia el codi en fitxers .zip per Teams o mitjançant repositoris de GitHub, i cada company l'havia de configurar des de zero.",
+    "Vaig construir una aplicació web on qualsevol persona de l'equip pot executar els scripts d'un company a través d'un formulari senzill i veure'n els resultats, sense instal·lar res ni haver de llegir el codi. Cobreix el processament de l'equip en GNSS i LEO PNT (posicionament, navegació i temps).",
+    "La vaig desenvolupar alhora que els estudis i la vaig presentar com a pòster al Fòrum de l'IEEC. A més, em va obrir la porta a assumir més responsabilitat en projectes posteriors."
+  ],
+  "media": [
+    {
+      "src": "/projects/signal-processing-ui/GNSSResults.png",
+      "alt": "La pàgina de resultats GNSS de l'aplicació web",
+      "caption": "Pàgina de resultats GNSS"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=1nLmzI2GYyM",
+      "alt": "Gravació de pantalla: omplint el formulari de processament GNSS",
+      "caption": "Formulari GNSS — demostració"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=o3qqPV4j-SU",
+      "alt": "Gravació de pantalla: explorant els resultats GNSS",
+      "caption": "Resultats GNSS — demostració"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=6eCRlbVYHbM",
+      "alt": "Gravació de pantalla: omplint el formulari de processament LEO",
+      "caption": "Formulari LEO — demostració"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=ct52ZKiUkoA",
+      "alt": "Gravació de pantalla: explorant els resultats LEO",
+      "caption": "Resultats LEO — demostració"
+    }
+  ],
+  "highlights": [
+    {
+      "label": "Comparteix",
+      "title": "Afegeix els teus scripts",
+      "text": "Els investigadors connecten els seus scripts a l'eina perquè tot l'equip els pugui fer servir."
+    },
+    {
+      "label": "Executa",
+      "title": "Fes servir els scripts de qualsevol",
+      "text": "Executa el codi d'un company com una caixa negra: omple un formulari, sense instal·lacions ni configuració."
+    },
+    {
+      "label": "Resultats",
+      "title": "Mira els resultats",
+      "text": "Els resultats apareixen directament al navegador, des de posicions en un mapa fins a gràfiques, a punt per explorar."
+    }
+  ],
+  "links": [
+    {
+      "url": "/projects/signal-processing-ui/IEEC_Forum_póster_Jan.pdf",
+      "label": "Pòster del Fòrum de l'IEEC"
+    }
+  ]
+}

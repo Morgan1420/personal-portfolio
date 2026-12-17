@@ -1,5 +1,6 @@
 <script setup>
 // Section 07 — CONTACT_SECTION.md §1. The footer below shares its green.
+import { t } from '../../i18n/index.js'
 import ContactForm from '../contact/ContactForm.vue'
 import IconArrowUpRight from '../ui/icons/IconArrowUpRight.vue'
 </script>
@@ -9,10 +10,10 @@ import IconArrowUpRight from '../ui/icons/IconArrowUpRight.vue'
     <div class="container contact__inner">
       <div class="contact__header">
         <div class="contact__intro">
-          <p class="section-label contact__label">07 — Contact</p>
-          <h2 id="contact-title" class="contact__title">Let's build<br />something.</h2>
+          <p class="section-label contact__label">{{ t('contact.label') }}</p>
+          <h2 id="contact-title" class="contact__title">{{ t('contact.title') }}<br />{{ t('contact.titleLine2') }}</h2>
           <p class="contact__lead">
-            Job offers, projects, collaborations, hackathon teams or just a good idea — my inbox is open.
+            {{ t('contact.lead') }}
           </p>
         </div>
 
@@ -27,7 +28,7 @@ import IconArrowUpRight from '../ui/icons/IconArrowUpRight.vue'
             rel="noopener"
             class="contact__btn contact__btn--ghost"
           >
-            Message me on LinkedIn
+            {{ t('contact.linkedin') }}
             <IconArrowUpRight :size="18" />
           </a>
         </div>

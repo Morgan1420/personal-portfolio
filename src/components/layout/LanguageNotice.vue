@@ -1,6 +1,7 @@
 <script setup>
-// "My German / Lithuanian is limited" notice, shown once per visit — docs/LANGUAGES.md §4.
+// "My German / Lithuanian is limited" notice, shown every time DE / LT is chosen — docs/LANGUAGES.md §4.
 // Its texts come from languages.json exactly as Jan wrote them: don't translate or rewrite them.
+import { t } from '../../i18n/index.js'
 import { nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { noticeEnglish, useLanguage } from '../../composables/useLanguage.js'
 
@@ -49,7 +50,7 @@ onBeforeUnmount(() => {
 <template>
   <Teleport to="body">
     <div v-if="lang" class="lang-notice">
-      <button type="button" class="notice__backdrop" tabindex="-1" aria-label="Close notice" @click="closeNotice()"></button>
+      <button type="button" class="notice__backdrop" tabindex="-1" :aria-label="t('language.closeNotice')" @click="closeNotice()"></button>
       <div ref="card" class="notice__card" role="dialog" aria-modal="true" aria-labelledby="ln-title" @keydown="onKeydown">
         <div class="notice__head">
           <span class="notice__tile" aria-hidden="true">{{ lang.id.toUpperCase() }}</span>
@@ -65,11 +66,8 @@ onBeforeUnmount(() => {
         <p class="notice__english" lang="en">{{ noticeEnglish(lang) }}</p>
 
         <div class="notice__actions">
-          <button type="button" class="notice__button notice__button--alt" :lang="lang.id" @click="closeNotice({ toEnglish: true })">
-            {{ lang.notice.toEnglish }}
-          </button>
-          <button ref="ok" type="button" class="notice__button notice__button--ok" :lang="lang.id" @click="closeNotice()">
-            {{ lang.notice.ok }}
+          <button ref="ok" type="button" class="notice__button" @click="closeNotice()">
+            {{ t('language.understood') }}
           </button>
         </div>
       </div>
@@ -189,35 +187,17 @@ onBeforeUnmount(() => {
   font-size: var(--fs-small);
   font-weight: 600;
   cursor: pointer;
-  transition:
-    background-color 0.15s ease,
-    color 0.15s ease,
-    translate 0.15s ease,
-    box-shadow 0.15s ease;
-}
-
-.notice__button--alt {
-  padding: 0 18px;
-  border: 1.5px solid var(--color-ink);
-  background: transparent;
-  color: var(--color-ink);
-}
-
-.notice__button--alt:hover,
-.notice__button--alt:focus-visible {
-  background: var(--color-ink);
-  color: var(--color-on-accent);
-}
-
-.notice__button--ok {
   padding: 0 22px;
   border: 0;
   background: var(--color-accent);
   color: var(--color-on-accent);
+  transition:
+    translate 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
-.notice__button--ok:hover,
-.notice__button--ok:focus-visible {
+.notice__button:hover,
+.notice__button:focus-visible {
   translate: 0 -1px;
   box-shadow: var(--shadow-ok-hover);
 }

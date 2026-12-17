@@ -1,0 +1,257 @@
+{
+  "_comment": "Interface text in \"ca\". Same keys as en/ui.json; translate the values. {name} placeholders stay as they are.",
+  "meta": {
+    "title": "Jan Moran Ricardo — Enginyer de Telecomunicacions i Informàtic",
+    "description": "Portafolis de Jan Moran Ricardo, enginyer de telecomunicacions i informàtic, i emprenedor."
+  },
+  "dates": {
+    "months": [
+      "Gen",
+      "Febr",
+      "Març",
+      "Abr",
+      "Maig",
+      "Juny",
+      "Jul",
+      "Ag",
+      "Set",
+      "Oct",
+      "Nov",
+      "Des"
+    ],
+    "present": "Actualitat",
+    "long": {
+      "years": {
+        "one": "{n} any",
+        "other": "{n} anys"
+      },
+      "months": {
+        "one": "{n} mes",
+        "other": "{n} mesos"
+      },
+      "underMonth": "< 1 mes"
+    },
+    "short": {
+      "years": {
+        "one": "{n} any",
+        "other": "{n} anys"
+      },
+      "months": {
+        "one": "{n} mes",
+        "other": "{n} mesos"
+      },
+      "underMonth": "< 1 mes"
+    }
+  },
+  "nav": {
+    "label": "Principal",
+    "about": "Sobre mi",
+    "experience": "Experiència",
+    "projects": "Projectes",
+    "achievements": "Assoliments",
+    "skills": "Competències",
+    "contact": "Contacte"
+  },
+  "language": {
+    "button": "Idioma: {name}",
+    "menu": "Tria l'idioma",
+    "option": "{name} ({english}), {level}",
+    "native": "nadiu",
+    "chip": "{name}, {level}",
+    "understood": "I understand, back to English",
+    "closeNotice": "Tanca l'avís"
+  },
+  "hero": {
+    "eyebrow": "Enginyer de Telecomunicacions i Informàtic · Emprenedor",
+    "lead": "Dos anys treballant en projectes espacials, des d'antenes que segueixen satèl·lits fins a eines per a SDR i models de visió per computador. Cofundador de BitSpace.",
+    "contact": "Contacta'm",
+    "cv": "Descarrega el CV",
+    "portraitAlt": "Retrat de Jan Moran",
+    "badge": "Fent el pitch a l'iFest 2025",
+    "scroll": "Desplaça"
+  },
+  "about": {
+    "label": "01 — Sobre mi",
+    "title": "Doble enginyer",
+    "titleAccent": "i emprenedor",
+    "paragraphs": [
+      "He treballat dos anys en projectes espacials a l'IEEC, des d'una antena giratòria que segueix satèl·lits LEO fins a una eina que fa fàcil d'utilitzar una nova SDR de mostreig directe.",
+      "Paral·lelament a l'enginyeria, cofundo BitSpace, una app que ajuda els joves a millorar els seus hàbits digitals. Aquest projecte m'ha ensenyat a pensar com un emprenedor a més de com un enginyer.",
+      "Vull formar part de projectes d'enginyeria que facin el món només un pèl millor."
+    ],
+    "education": "Formació",
+    "dualDegree": "Doble titulació",
+    "languages": "Idiomes",
+    "languagesNote": "Aquest web està disponible en tots els idiomes que parlo"
+  },
+  "experience": {
+    "label": "02 — Experiència",
+    "title": "On he treballat"
+  },
+  "projects": {
+    "label": "03 — Projectes",
+    "title": "Coses que he construït",
+    "github": "Més a GitHub",
+    "carousel": "Més projectes, amb desplaçament",
+    "open": "Obre el projecte: {title}",
+    "view": "Veure el projecte",
+    "imagePlaceholder": "[Imatge del projecte]",
+    "imagePlaceholderShort": "[Imatge]"
+  },
+  "achievements": {
+    "label": "04 — Assoliments",
+    "title": "Premis i hackathons",
+    "note": "No totes les lliçons surten al mapa.",
+    "competed": "També he competit a",
+    "tookPart": "He participat a",
+    "scrollable": "{label}, amb desplaçament",
+    "winner": "Guanyador",
+    "website": "Visita el web",
+    "photoFrom": "Foto de {event}",
+    "contest": "Concurs",
+    "programme": "Programa",
+    "award": "Premi",
+    "editions": "{n} edicions"
+  },
+  "skills": {
+    "label": "05 — Competències",
+    "title": "Amb què treballo",
+    "region": "Competències",
+    "core": "Habilitat clau",
+    "skill": "Habilitat",
+    "usedIn": "Utilitzada en {parts}",
+    "projects": {
+      "one": "{n} projecte",
+      "other": "{n} projectes"
+    },
+    "roles": {
+      "one": "{n} rol",
+      "other": "{n} rols"
+    },
+    "degrees": {
+      "one": "{n} titulació",
+      "other": "{n} titulacions"
+    },
+    "notLinked": "Encara no vinculada a cap projecte",
+    "personal": "Personal"
+  },
+  "contact": {
+    "label": "07 — Contacte",
+    "title": "Construïm",
+    "titleLine2": "alguna cosa.",
+    "lead": "Ofertes de feina, projectes, col·laboracions, equips per a hackathons o simplement una bona idea: la meva safata d'entrada és oberta.",
+    "linkedin": "Escriu-me per LinkedIn"
+  },
+  "form": {
+    "title": "O escriu-me aquí mateix",
+    "note": "Arriba directament a la meva safata d'entrada · Normalment responc en pocs dies",
+    "concept": "Assumpte",
+    "conceptPlaceholder": "Oferta de feina, idea de projecte, col·laboració…",
+    "email": "Correu electrònic",
+    "emailHint": "(opcional: si vols rebre resposta)",
+    "emailPlaceholder": "tu@exemple.com",
+    "message": "Missatge",
+    "messagePlaceholder": "Explica'm què tens al cap…",
+    "privacy": "El teu correu és opcional i només l'utilitzaré per respondre't.",
+    "send": "Envia el missatge",
+    "sending": "Enviant…",
+    "errorConcept": "Posa-hi un títol breu.",
+    "errorEmail": "Aquest correu no sembla correcte; o deixa'l en blanc.",
+    "errorMessage": "Una mica més de detall, si et plau (10 caràcters com a mínim).",
+    "checkFailed": "No s'ha pogut carregar la comprovació de seguretat, així que ara mateix no es pot enviar el formulari. Escriu-me un correu a",
+    "checkMissing": "Completa primer la comprovació de seguretat.",
+    "failed": "Alguna cosa ha anat malament: el missatge no s'ha enviat. Torna-ho a provar o escriu-me un correu a",
+    "sent": "Missatge enviat!",
+    "sentReply": "Gràcies per escriure'm. Et respondré a {email} tan aviat com pugui.",
+    "sentNoReply": "Gràcies per escriure'm: ja és a la meva safata d'entrada. No has deixat cap correu, així que no et podré respondre, però llegiré cada paraula.",
+    "recap": "El que has enviat",
+    "again": "Envia un altre missatge"
+  },
+  "footer": {
+    "madeWith": "Fet amb",
+    "love": "amor",
+    "from": "des de Barcelona",
+    "elsewhere": "A altres llocs",
+    "email": "Correu electrònic"
+  },
+  "timeline": {
+    "region": "Cronologia d'estudis i experiència laboral, amb desplaçament",
+    "back": "Desplaça la cronologia cap enrere",
+    "forward": "Desplaça la cronologia cap endavant",
+    "future": "Futur",
+    "openStudies": "Obre els estudis: {name}",
+    "openExperience": "Obre l'experiència: {role}, {org}",
+    "openProjectDuration": "Obre el projecte: {title} ({duration})",
+    "viewDetails": "Veure detalls",
+    "website": "Web de {org} (s'obre en una pestanya nova)",
+    "logo": "Logotip de {org}"
+  },
+  "detail": {
+    "close": "Tanca",
+    "closePopup": "Tanca la finestra",
+    "overview": "Resum",
+    "dates": "Dates",
+    "duration": "Durada",
+    "soFar": "{duration} fins ara",
+    "projects": "Projectes",
+    "skillsGained": "Competències adquirides",
+    "website": "Web",
+    "image": "Imatge {n}",
+    "video": "Vídeo {n}",
+    "photo": "Foto",
+    "playVideo": "Reprodueix el vídeo"
+  },
+  "project": {
+    "kind": "Projecte",
+    "role": "El meu rol",
+    "context": "Context",
+    "howItWorks": "Com funciona",
+    "outcome": "Resultat",
+    "soon": "Aviat hi haurà més informació sobre aquest projecte: imatges, detalls i resultats.",
+    "more": "Més projectes",
+    "previous": "← Projecte anterior",
+    "next": "Projecte següent →",
+    "builtWith": "Fet amb",
+    "links": "Enllaços"
+  },
+  "experienceDetail": {
+    "kind": "Experiència",
+    "current": "Actual",
+    "organisation": "Organització",
+    "location": "Ubicació",
+    "whatIDid": "Què vaig fer",
+    "more": "Més experiència",
+    "previous": "← Anterior · {org}",
+    "next": "{org} · Següent →",
+    "alongside": "Al mateix temps",
+    "studies": "Estudis",
+    "venture": "Emprenedoria",
+    "dualDegree": "doble titulació",
+    "fromRole": "Del rol",
+    "fromProjects": "Dels projectes"
+  },
+  "education": {
+    "kind": "Formació",
+    "dualDegree": "Doble titulació",
+    "pair": "Cursada alhora que {degree} →",
+    "thesis": "Treball de fi de grau",
+    "view": "Veure",
+    "institution": "Institució",
+    "grade": "Nota final",
+    "credits": "Crèdits",
+    "skillsPlaceholder": "[Competències d'aquesta titulació]",
+    "yearByYear": "Any per any",
+    "yearsRegion": "Any per any, amb desplaçament",
+    "year": "Curs {n}",
+    "alsoThatYear": "Aquell mateix curs",
+    "justTheDegree": "Aquest curs, només la carrera.",
+    "thesisShort": "TFG",
+    "project": "Projecte",
+    "internships": "Pràctiques",
+    "sidequests": "Missions secundàries",
+    "fromDegree": "De la titulació",
+    "fromThesis": "Del meu TFG",
+    "fromProjects": "Dels projectes",
+    "fromInternships": "De les pràctiques"
+  }
+}

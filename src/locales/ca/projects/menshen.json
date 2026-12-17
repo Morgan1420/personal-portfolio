@@ -1,0 +1,64 @@
+{
+  "_comment": "Texts of src/assets/JSONs/projects/menshen.json in \"ca\". Translate the values only: ids, src and url are there to match items. Empty or missing = English. Lists of paragraphs can have any length and order. Run \"npm run i18n\" after changing the English file.",
+  "title": "Menshen Machine",
+  "tagline": "Un pla per unir en una sola xarxa els sensors de màquina compartits pel proveïdor i els propis de la fàbrica.",
+  "summary": "Un pla per reunir els sensors que els proveïdors de maquinària comparteixen amb una fàbrica i els que la fàbrica afegeix pel seu compte. Fet per a Menshen Iber a l'Innovation Day, on va guanyar el primer premi.",
+  "role": "Co-dissenyador",
+  "context": "Innovation Day",
+  "overview": [
+    "Les màquines d'una fàbrica solen portar sensors als quals poden accedir tant la fàbrica com el proveïdor de la màquina. Tot i que també és habitual que les fàbriques hi afegeixin els seus propis sensors.",
+    "Ens van demanar unir tots dos grups de sensors, tenint en compte la privacitat, l'emmagatzematge de dades i la futura integració d'un model que prediu les avaries de les màquines amb el temps.",
+    "El vam desenvolupar per a l'Innovation Day a Molins de Rei, per a l'empresa Menshen Iber. El vam presentar el millor que vam saber i vam guanyar el primer premi."
+  ],
+  "media": [
+    {
+      "src": "/projects/menshen/winners.jpg",
+      "alt": "L'equip amb el premi de l'Innovation Day",
+      "caption": "El nostre equip a la cerimònia de lliurament de premis de l'Innovation Day"
+    },
+    {
+      "src": "/projects/menshen/diagram.png",
+      "alt": "Primers esbossos del diagrama de la xarxa",
+      "caption": "Primers esbossos del diagrama de la xarxa"
+    },
+    {
+      "src": "/projects/menshen/working.jpg",
+      "alt": "Fent una pluja d'idees",
+      "caption": "Pluja d'idees"
+    }
+  ],
+  "highlights": [
+    {
+      "label": "Visita",
+      "title": "Visita la planta",
+      "text": "Vam visitar la planta de Menshen Iber a Molins de Rei per veure'n les màquines i les necessitats."
+    },
+    {
+      "label": "Entrevista",
+      "title": "Pregunta als experts",
+      "text": "Vam preguntar a professors amb experiència com abordarien el problema."
+    },
+    {
+      "label": "Connecta",
+      "title": "Connecta les màquines",
+      "text": "Un disseny de xarxa que connecta totes les màquines a un únic servidor, construït al voltant dels requisits de l'empresa."
+    },
+    {
+      "label": "Prediu",
+      "title": "Prepara la predicció",
+      "text": "Vam planificar la recollida de dades per a un model que prediu quan cal substituir els components."
+    }
+  ],
+  "outcomes": [
+    {
+      "value": "1r lloc",
+      "label": "Millor projecte d'innovació de la comunitat universitària, Innovation Day 2024"
+    }
+  ],
+  "links": [
+    {
+      "url": "https://lnkd.in/p/dtQetz-i",
+      "label": "Publicació de LinkedIn"
+    }
+  ]
+}

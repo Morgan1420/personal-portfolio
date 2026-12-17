@@ -1,4 +1,5 @@
 <script setup>
+import { t } from '../../i18n/index.js'
 import { carouselProjects, pinnedProjects } from '../../composables/useProjects.js'
 import { useDetailModal } from '../../composables/useDetailModal.js'
 import PinnedProjectCard from '../project/PinnedProjectCard.vue'
@@ -15,11 +16,11 @@ function open(project, event) {
 <template>
   <section id="projects" class="projects" aria-labelledby="projects-title">
     <div class="container projects__inner">
-      <p class="section-label projects__label">03 — Projects</p>
+      <p class="section-label projects__label">{{ t('projects.label') }}</p>
       <div class="projects__header">
-        <h2 id="projects-title" class="projects__title">Things I've built</h2>
+        <h2 id="projects-title" class="projects__title">{{ t('projects.title') }}</h2>
         <a class="projects__github" href="https://github.com/Morgan1420" target="_blank" rel="noopener noreferrer">
-          More on GitHub
+          {{ t('projects.github') }}
           <IconArrowUpRight />
         </a>
       </div>

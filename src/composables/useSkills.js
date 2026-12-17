@@ -1,9 +1,10 @@
 // Skills: skills.json + every project's skills + experience.json + education.json — docs/SKILLS_SECTION.md §1.
 // Degrees count as uses (EDUCATION_POPUP.md §4). education.json is read directly: useEducation imports this file.
-import educationData from '../assets/JSONs/education.json'
-import { experience } from '../assets/JSONs/experience.json'
-import data from '../assets/JSONs/skills.json'
+import { educationData, experienceData, skillsData as data } from '../i18n/content.js'
+import { t } from '../i18n/index.js'
 import { experienceById, projects } from './useProjects.js'
+
+const { experience } = experienceData
 
 const ROWS = 5
 
@@ -39,7 +40,7 @@ for (const project of projects) {
     key: `project:${project.id}`,
     projectId: project.id,
     title: project.title,
-    org: experienceById(project.experienceId)?.organization?.short ?? 'Personal',
+    org: experienceById(project.experienceId)?.organization?.short ?? t('skills.personal'),
   }
   for (const skill of project.skills ?? []) add(skill, { use })
 }
@@ -53,7 +54,6 @@ for (const degree of educationData.education ?? []) {
   for (const skill of degree.skills ?? []) add(skill, { use })
 }
 
-const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`
 
 /** "Used in 2 projects · 1 role · 1 degree"; a part that is 0 is left out. */
 function usedIn(uses) {
@@ -61,11 +61,11 @@ function usedIn(uses) {
   const roleCount = uses.filter((u) => u.experienceId).length
   const degreeCount = uses.filter((u) => u.educationId).length
   const parts = [
-    projectCount && plural(projectCount, 'project', 'projects'),
-    roleCount && plural(roleCount, 'role', 'roles'),
-    degreeCount && plural(degreeCount, 'degree', 'degrees'),
+    projectCount && t('skills.projects', { n: projectCount }),
+    roleCount && t('skills.roles', { n: roleCount }),
+    degreeCount && t('skills.degrees', { n: degreeCount }),
   ]
-  return `Used in ${parts.filter(Boolean).join(' · ')}`
+  return t('skills.usedIn', { parts: parts.filter(Boolean).join(' · ') })
 }
 
 /** Same shape as an achievements entry, so they share a pop-over. */
@@ -76,8 +76,8 @@ const toItem = ({ name, featured, note, uses }) => {
     name,
     featured,
     uses,
-    type: featured ? 'Core skill' : 'Skill',
-    meta: count ? usedIn(uses) : note ? '' : 'Not linked to a project yet',
+    type: featured ? t('skills.core') : t('skills.skill'),
+    meta: count ? usedIn(uses) : note ? '' : t('skills.notLinked'),
     description: note,
     won: false,
     editions: [],

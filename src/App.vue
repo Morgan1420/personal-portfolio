@@ -14,9 +14,13 @@ import EventPopover from './components/achievements/EventPopover.vue'
 import DetailModal from './components/ui/DetailModal.vue'
 import LanguageNotice from './components/layout/LanguageNotice.vue'
 
-// A saved German / Lithuanian shows its notice on load too (once per visit)
-const { startLanguage } = useLanguage()
-onMounted(startLanguage)
+// A German / Lithuanian page shows its notice on load too;
+// after a language switch the page comes back at the same place
+const { startLanguage, restoreScroll } = useLanguage()
+onMounted(() => {
+  startLanguage()
+  requestAnimationFrame(restoreScroll)
+})
 </script>
 
 <template>

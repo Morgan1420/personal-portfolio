@@ -1,0 +1,62 @@
+{
+  "_comment": "Texts of src/assets/JSONs/projects/mobile-connection-fgc.json in \"es\". Translate the values only: ids, src and url are there to match items. Empty or missing = English. Lists of paragraphs can have any length and order. Run \"npm run i18n\" after changing the English file.",
+  "title": "Mobile Connection FGC",
+  "tagline": "An app that records your mobile connectivity on the train and correlates it with FGC stations.",
+  "summary": "A hackathon project that maps mobile connectivity along the FGC train lines, using an app that records it during the trip.",
+  "role": "Developer",
+  "context": "UAB The Hack hackathon",
+  "overview": [
+    "We wanted to map the mobile connectivity along the FGC train lines in Catalonia.",
+    "Our solution has two parts: an app that users carry with them and that records their connectivity during the trip, and a backend that plots the data and correlates it across all users and stations.",
+    "We built it at the UAB The Hack hackathon in under 24 hours, and we also tested it in real conditions on the first trains of the morning."
+  ],
+  "media": [
+    {
+      "src": "/projects/mobile-connection-fgc/screenshots.png",
+      "alt": "Screenshots from the app",
+      "caption": "The app"
+    },
+    {
+      "src": "/projects/mobile-connection-fgc/plot1.jpg",
+      "alt": "Connectivity plot 1",
+      "caption": "Connectivity plot UAB → Sabadell"
+    },
+    {
+      "src": "/projects/mobile-connection-fgc/plot2.jpg",
+      "alt": "Connectivity plot 2",
+      "caption": "Connectivity plot Mira-Sol → Terrassa"
+    }
+  ],
+  "highlights": [
+    {
+      "label": "Board",
+      "title": "Hop on a train",
+      "text": "Pick your line, board at any station, mark it in the app and start recording."
+    },
+    {
+      "label": "Record",
+      "title": "Record the trip",
+      "text": "The app logs your internet connection throughout the whole journey."
+    },
+    {
+      "label": "Process",
+      "title": "Process the data",
+      "text": "Python scripts match every recording to the stations it passed."
+    },
+    {
+      "label": "Results",
+      "title": "See the results",
+      "text": "The results are shown as plots of connectivity along the line."
+    }
+  ],
+  "links": [
+    {
+      "url": "https://lnkd.in/p/dM29aN7p",
+      "label": "LinkedIn Post"
+    },
+    {
+      "url": "https://github.com/GeriiGarcia/Mobile_Connection_FGC",
+      "label": "GitHub repo"
+    }
+  ]
+}

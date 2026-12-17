@@ -1,6 +1,7 @@
 <script setup>
 // "Projects" grid shared by the education and experience pop-ups —
 // docs/EDUCATION_POPUP.md §3.6, docs/EXPERIENCE_POPUP.md §3.4.
+import { t } from '../../i18n/index.js'
 import { projectCover } from '../../composables/useProjects.js'
 import { formatMonth, isValidMonth, toMonthIndex } from '../../utils/dates.js'
 
@@ -17,7 +18,7 @@ function dates({ start, end, ongoing }) {
   if (!props.showDates || !isValidMonth(start)) return ''
   const from = formatMonth(toMonthIndex(start))
   if (isValidMonth(end)) return `${from} – ${formatMonth(toMonthIndex(end))}`
-  return ongoing ? `${from} – Present` : from
+  return ongoing ? `${from} – ${t('dates.present')}` : from
 }
 const firstSkills = (project) =>
   (project.skills ?? []).filter((s) => String(s ?? '').trim() && !isPlaceholder(s)).slice(0, 2)
@@ -25,7 +26,7 @@ const firstSkills = (project) =>
 
 <template>
   <section class="block">
-    <h3 class="heading">Projects</h3>
+    <h3 class="heading">{{ t('detail.projects') }}</h3>
     <div class="grid">
       <button
         v-for="project in projects"

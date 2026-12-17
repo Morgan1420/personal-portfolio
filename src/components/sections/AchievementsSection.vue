@@ -1,4 +1,5 @@
 <script setup>
+import { t } from '../../i18n/index.js'
 import { awards, contests, programs } from '../../composables/useAchievements.js'
 import AwardCard from '../achievements/AwardCard.vue'
 import EventRow from '../achievements/EventRow.vue'
@@ -7,10 +8,10 @@ import EventRow from '../achievements/EventRow.vue'
 <template>
   <section id="achievements" class="achievements" aria-labelledby="achievements-title">
     <div class="container achievements__inner">
-      <p class="section-label achievements__label">04 — Achievements</p>
+      <p class="section-label achievements__label">{{ t('achievements.label') }}</p>
       <div class="achievements__header">
-        <h2 id="achievements-title" class="achievements__title">Awards &amp; hackathons</h2>
-        <p class="achievements__note">Not every lesson is on the map.</p>
+        <h2 id="achievements-title" class="achievements__title">{{ t('achievements.title') }}</h2>
+        <p class="achievements__note">{{ t('achievements.note') }}</p>
       </div>
 
       <div v-if="awards.length" class="achievements__awards">
@@ -18,8 +19,8 @@ import EventRow from '../achievements/EventRow.vue'
       </div>
 
       <div v-if="contests.length || programs.length" class="achievements__rows">
-        <EventRow v-if="contests.length" class="achievements__row" label="Also competed in" :items="contests" />
-        <EventRow v-if="programs.length" class="achievements__row" label="Took part in" :items="programs" />
+        <EventRow v-if="contests.length" class="achievements__row" :label="t('achievements.competed')" :items="contests" />
+        <EventRow v-if="programs.length" class="achievements__row" :label="t('achievements.tookPart')" :items="programs" />
       </div>
     </div>
   </section>

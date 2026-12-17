@@ -2,6 +2,7 @@
 // Pure functions only (no DOM, no Vue) — see docs/TIMELINE.md §1–4.
 
 import { formatDuration, formatMonth, toMonthIndex } from '../utils/dates.js'
+import { t } from '../i18n/index.js'
 
 export const PAD = 96 // track side padding
 export const SEAM = 14 // space between joined jobs
@@ -53,7 +54,7 @@ export function buildTimeline({ jobs, lanes, vpW, nowIdx, measure = estimateText
   const idleW = (m) => Math.max(44, vpW * 0.016 * m)
 
   const projectNeed = (title, months) =>
-    Math.ceil(14 + measure(title, FONT_PROJECT) + 20 + measure(formatDuration(months), FONT_MONO) + 14 + 3 + 8)
+    Math.ceil(14 + measure(title, FONT_PROJECT) + 20 + measure(formatDuration(months, { short: true }), FONT_MONO) + 14 + 3 + 8)
 
   const J = jobs.map((job) => {
     const s = toMonthIndex(job.start)
@@ -94,7 +95,7 @@ export function buildTimeline({ jobs, lanes, vpW, nowIdx, measure = estimateText
       addPiece(prev.e, job.s, SEAM, 'work')
     } else {
       const w = idleW(job.s - prev.e)
-      gaps.push({ x: x + w / 2, label: formatDuration(job.s - prev.e - 1) })
+      gaps.push({ x: x + w / 2, label: formatDuration(job.s - prev.e - 1, { short: true }) })
       addPiece(prev.e, job.s, w, 'idle')
     }
 
@@ -110,8 +111,8 @@ export function buildTimeline({ jobs, lanes, vpW, nowIdx, measure = estimateText
     w = Math.round(w)
 
     if (!joinedPrev) ticks.push({ x, label: formatMonth(job.s), align: 'start' })
-    if (!joinedNext) ticks.push({ x: x + w, label: job.ongoing ? 'Present' : formatMonth(job.e), align: 'end' })
-    pills.push({ x: x + w / 2, label: formatDuration(job.months) })
+    if (!joinedNext) ticks.push({ x: x + w, label: job.ongoing ? t('dates.present') : formatMonth(job.e), align: 'end' })
+    pills.push({ x: x + w / 2, label: formatDuration(job.months, { short: true }) })
     placedJobs.push({ ...job, x, w, current: job.s <= nowIdx && job.e >= nowIdx })
     addPiece(job.s, job.e, w, 'work')
   })
@@ -156,7 +157,7 @@ export function buildTimeline({ jobs, lanes, vpW, nowIdx, measure = estimateText
       const x1 = X(pe)
       const insetL = PROJ_GAP / 2 + (ps === job.s ? EDGE : 0)
       const insetR = PROJ_GAP / 2 + (pe === job.e ? EDGE : 0)
-      const duration = formatDuration(Math.max(1, pe - ps))
+      const duration = formatDuration(Math.max(1, pe - ps), { short: true })
       projects.push({
         ...p,
         x: Math.round(x0 + insetL),

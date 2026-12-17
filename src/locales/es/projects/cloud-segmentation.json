@@ -1,0 +1,81 @@
+{
+  "_comment": "Texts of src/assets/JSONs/projects/cloud-segmentation.json in \"es\". Translate the values only: ids, src and url are there to match items. Empty or missing = English. Lists of paragraphs can have any length and order. Run \"npm run i18n\" after changing the English file.",
+  "title": "Cloud Segmentation",
+  "tagline": "A computer-vision model that maps thin, medium and thick clouds in satellite imagery, pixel by pixel.",
+  "summary": "A U-Net computer-vision model that segments cloud types in Sentinel-1 and Sentinel-2 satellite imagery.",
+  "role": "AI Developer Intern",
+  "context": "CVC · Talent Internships Program",
+  "overview": [
+    "I designed, prototyped and tested a computer-vision model that labels every pixel of a satellite image as clear sky, cloud (thin, medium or thick) or cloud shadow. It works on real Earth-observation data from Sentinel-2 (multispectral) and Sentinel-1 (radar).",
+    "It was my first time building an AI model end to end: preparing the data, designing the network, training it and measuring how well it works.",
+    "The model has clear limits. It struggled with rivers, lakes, pollution clouds, mountain shadows and, above all, fields?. Working out why it failed taught me as much as the results did."
+  ],
+  "media": [
+    {
+      "src": "/projects/cloud-segmentation/fotoOutput1.png",
+      "alt": "Satellite image, ground-truth cloud mask and the model's prediction, side by side",
+      "caption": "Sample 1 — RGB · ground truth · prediction"
+    },
+    {
+      "src": "/projects/cloud-segmentation/fotoOutput2.png",
+      "alt": "Satellite image, ground-truth cloud mask and the model's prediction, side by side",
+      "caption": "Sample 2 — RGB · ground truth · prediction"
+    },
+    {
+      "src": "/projects/cloud-segmentation/fotoOutput3.png",
+      "alt": "Satellite image, ground-truth cloud mask and the model's prediction, side by side",
+      "caption": "Sample 3 — RGB · ground truth · prediction"
+    },
+    {
+      "src": "/projects/cloud-segmentation/fotoOutput4.png",
+      "alt": "Satellite image, ground-truth cloud mask and the model's prediction, side by side",
+      "caption": "Sample 4 — RGB · ground truth · prediction"
+    },
+    {
+      "src": "/projects/cloud-segmentation/fotoOutput5.png",
+      "alt": "Satellite image, ground-truth cloud mask and the model's prediction, side by side",
+      "caption": "Sample 5 — RGB · ground truth · prediction"
+    },
+    {
+      "src": "/projects/cloud-segmentation/Model_field_error.png",
+      "alt": "Satellite image, ground-truth cloud mask and the model's prediction, side by side",
+      "caption": "Sample 6 — RGB · ground truth · prediction - Model prediction error on a field"
+    }
+  ],
+  "highlights": [
+    {
+      "label": "Data",
+      "title": "Prepare the data",
+      "text": "Real satellite imagery from Sentinel-2 (multispectral) and Sentinel-1 (radar), paired with ground-truth cloud masks."
+    },
+    {
+      "label": "Model",
+      "title": "Design the network",
+      "text": "A convolutional neural network (CNN) with a U-Net architecture, built for pixel-by-pixel segmentation."
+    },
+    {
+      "label": "Training",
+      "title": "Train & evaluate",
+      "text": "Trained the model and iteratively improved its predictions against the ground truth."
+    },
+    {
+      "label": "Handover",
+      "title": "Document it",
+      "text": "Documented the whole pipeline so others can run the model and build on it."
+    }
+  ],
+  "links": [
+    {
+      "url": "/projects/cloud-segmentation/Jans_Report.pdf",
+      "label": "Project report"
+    },
+    {
+      "url": "/projects/cloud-segmentation/My_experience_as_an_intern_of_the_Rosa_Sensat_internship.pdf",
+      "label": "My internship experience"
+    },
+    {
+      "url": "https://lnkd.in/p/dV7qfUCF",
+      "label": "LinkedIn post"
+    }
+  ]
+}

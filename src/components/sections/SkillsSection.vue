@@ -1,4 +1,5 @@
 <script setup>
+import { t } from '../../i18n/index.js'
 import { skillRows } from '../../composables/useSkills.js'
 import SkillMarqueeRow from '../skills/SkillMarqueeRow.vue'
 
@@ -8,11 +9,11 @@ const SPEEDS = [0.42, 0.5, 0.36, 0.46, 0.4] // px per frame
 <template>
   <section id="skills" class="skills" aria-labelledby="skills-title">
     <div class="container">
-      <p class="section-label skills__label">05 — Skills</p>
-      <h2 id="skills-title" class="skills__title">What I work with</h2>
+      <p class="section-label skills__label">{{ t('skills.label') }}</p>
+      <h2 id="skills-title" class="skills__title">{{ t('skills.title') }}</h2>
     </div>
 
-    <div class="skills__rows" role="region" aria-label="Skills">
+    <div class="skills__rows" role="region" :aria-label="t('skills.region')">
       <!-- Rows 1, 3 and 5 move left → right; rows 2 and 4 right → left -->
       <SkillMarqueeRow
         v-for="(skills, i) in skillRows"

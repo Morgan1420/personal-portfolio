@@ -1,0 +1,113 @@
+{
+  "_comment": "Texts of src/assets/JSONs/skills.json in \"es\". Translate the values only: ids, src and url are there to match items. Empty or missing = English. Lists of paragraphs can have any length and order. Run \"npm run i18n\" after changing the English file.",
+  "skills": [
+    {
+      "name": "MATLAB",
+      "note": "Used throughout my degrees, and for the Musical Model CNN."
+    },
+    {
+      "name": "React Native",
+      "note": "Used to build the BitSpace app."
+    },
+    {
+      "name": "Hardware design & prototyping",
+      "note": "From projects like the antenna rotator, the sumo robot and Connect 4 Support."
+    },
+    {
+      "name": "ESP32",
+      "note": "[Which project or course?]"
+    },
+    {
+      "name": "Ethical hacking",
+      "note": "[Where did you learn it?]"
+    },
+    {
+      "name": "Electronics",
+      "note": "Telecommunications Engineering, UAB."
+    },
+    {
+      "name": "Analog electronics",
+      "note": "Telecommunications Engineering, UAB."
+    },
+    {
+      "name": "Circuit design",
+      "note": "Telecommunications Engineering, UAB."
+    },
+    {
+      "name": "Filter design",
+      "note": "Telecommunications Engineering, UAB."
+    },
+    {
+      "name": "Op-amp circuits",
+      "note": "Telecommunications Engineering, UAB."
+    },
+    {
+      "name": "Modulation",
+      "note": "Telecommunications Engineering, UAB."
+    },
+    {
+      "name": "RF electronics",
+      "note": "Telecommunications Engineering, UAB."
+    },
+    {
+      "name": "Microelectronics",
+      "note": "Telecommunications Engineering, UAB."
+    },
+    {
+      "name": "Transmission-line theory",
+      "note": "Telecommunications Engineering, UAB."
+    },
+    {
+      "name": "Electromagnetism",
+      "note": "Telecommunications Engineering, UAB."
+    },
+    {
+      "name": "Fourier analysis",
+      "note": "Telecommunications Engineering, UAB."
+    },
+    {
+      "name": "Algorithms",
+      "note": "Computer Engineering, UAB."
+    },
+    {
+      "name": "Computer architecture",
+      "note": "Computer Engineering, UAB."
+    },
+    {
+      "name": "Parallel programming",
+      "note": "Computer Engineering, UAB."
+    },
+    {
+      "name": "Code optimisation",
+      "note": "Computer Engineering, UAB."
+    },
+    {
+      "name": "OpenMP",
+      "note": "Computer Engineering, UAB."
+    },
+    {
+      "name": "MPI",
+      "note": "Computer Engineering, UAB."
+    },
+    {
+      "name": "CUDA (basic)",
+      "note": "Computer Engineering, UAB."
+    },
+    {
+      "name": "Databases",
+      "note": "Computer Engineering, UAB."
+    },
+    {
+      "name": "Neural networks",
+      "note": "Computer Engineering and Telecommunications Engineering, UAB."
+    },
+    {
+      "name": "Artificial intelligence",
+      "note": "Computer Engineering, UAB."
+    },
+    {
+      "name": "MVP launching",
+      "note": "Launching BitSpace."
+    }
+  ]
+}

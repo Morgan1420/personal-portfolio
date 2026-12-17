@@ -1,0 +1,84 @@
+{
+  "_comment": "Texts of src/assets/JSONs/projects/sumo-robot.json in \"ca\". Translate the values only: ids, src and url are there to match items. Empty or missing = English. Lists of paragraphs can have any length and order. Run \"npm run i18n\" after changing the English file.",
+  "title": "Sumo Robot",
+  "tagline": "Un robot autònom construït per lluitar en combats de sumo a la competició AESSBOT26, dissenyat de dalt a baix, del maquinari al programari.",
+  "summary": "Un robot de sumo que el meu germà i jo vam dissenyar i construir des de zero per a la competició AESSBOT26.",
+  "role": "Maker",
+  "context": "AESSBOT26",
+  "overview": [
+    "El meu germà i jo ens vam apuntar a la competició de robots de sumo AESSBOT26 per posar a prova les nostres habilitats en disseny de sistemes encastats autònoms.",
+    "Vam construir el robot de zero, des del disseny 3D fins a l'algorisme de lluita. El repte principal va ser complir totes les normes de la competició sense perdre competitivitat.",
+    "Hi vam anar esperant fer-ho malament, així que guanyar 3 dels nostres 4 combats va ser una sorpresa. Tot i això, a la batalla final, tots contra tots, vam perdre de manera força espectacular.",
+    "El que més em va agradar no va ser lluitar, sinó construir el robot amb el meu germà. Va ser el nostre primer projecte junts i en vaig gaudir cada segon."
+  ],
+  "media": [
+    {
+      "src": "/projects/sumo-robot/robbie.jpg",
+      "alt": "La Cucaracha, el nostre robot de sumo",
+      "caption": "La Cucaracha, el nostre robot de sumo"
+    },
+    {
+      "url": "https://youtube.com/shorts/15IZqgunTEk?feature=share",
+      "alt": "La Cucaracha contra PipInstallIA",
+      "caption": "La Cucaracha contra PipInstallIA"
+    },
+    {
+      "url": "https://youtube.com/shorts/lEoz69q3Gwo?feature=share",
+      "alt": "La Cucaracha contra ASHFU",
+      "caption": "La Cucaracha contra ASHFU"
+    },
+    {
+      "url": "https://youtube.com/shorts/URLZ7TAVjys?feature=share",
+      "alt": "La Cucaracha contra Payo Industries",
+      "caption": "La Cucaracha contra Payo Industries"
+    },
+    {
+      "url": "https://youtube.com/shorts/P-AKG43XgLk?feature=share",
+      "alt": "La Cucaracha contra Bobobot",
+      "caption": "La Cucaracha contra Bobobot"
+    },
+    {
+      "src": "/projects/sumo-robot/robbie_manssoldant.jpg",
+      "alt": "Muntant els components del robot",
+      "caption": "Muntant el robot"
+    },
+    {
+      "src": "/projects/sumo-robot/robie_push.jpg",
+      "alt": "La Cucaracha empenyent PipInstallIA",
+      "caption": "La Cucaracha empenyent PipInstallIA"
+    }
+  ],
+  "highlights": [
+    {
+      "label": "Rastreig",
+      "title": "Busca l'oponent",
+      "text": "Tan bon punt comença el combat, el robot gira tan ràpid com pot per buscar el seu oponent."
+    },
+    {
+      "label": "Fixació",
+      "title": "Fixa l'objectiu",
+      "text": "Detecta l'oponent i el fixa com a objectiu amb sensors d'ultrasons."
+    },
+    {
+      "label": "Embat",
+      "title": "Fes-lo fora del ring",
+      "text": "Un cop fixat l'objectiu, el robot embesteix l'oponent a tota velocitat fins que el treu del ring."
+    }
+  ],
+  "outcomes": [
+    {
+      "value": "3/4",
+      "label": "Combats guanyats"
+    }
+  ],
+  "links": [
+    {
+      "url": "https://lnkd.in/p/dTBa8iR2",
+      "label": "Publicació de LinkedIn"
+    },
+    {
+      "url": "https://github.com/Morgan1420/Robbie",
+      "label": "Repositori de GitHub"
+    }
+  ]
+}

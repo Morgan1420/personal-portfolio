@@ -125,7 +125,7 @@ A 2px accent bar drawn with `background-image` that grows left→right: `backgro
 ### NavBar ✅
 
 - Sticky, translucent cream (see table), bottom border, inner container `padding: 14px 24px`, `flex-wrap`, space-between.
-- Left: 36×36 accent square (radius 10) with "JM" (Bricolage 16, on-accent) + "Jan Moran Ricardo" (Bricolage 700, 22px, ink).
+- Left: Jan's logo `src/assets/jm-logo.svg` at 36×36 (decorative, `alt=""`; the same file is `public/favicon.svg`) + "Jan Moran Ricardo" (Bricolage 700, 22px, ink).
 - Right (gap 4px 22px, 15px/500): About · Experience · Projects · Achievements · Skills · Gallery (hidden until the section exists) (ink-2, hover underline) · **Contact** (filled pill) · **Language picker**.
 - Order of links = order of sections on the page. If sections change, update the nav.
 
@@ -133,9 +133,9 @@ A 2px accent bar drawn with `background-image` that grows left→right: `backgro
 
 - Trigger: mono 14px/500 code (`EN`), small chevron (down when closed, up when open), no border, ≥44×44 target. Underline shows on hover/focus **and while open**.
 - Menu: 210px wide, white, 1px line border, radius 14, `--shadow-menu`, 6px padding, opens below-right (`top: calc(100% + 10px); right: 0`); when the button is too close to the left edge (wrapped mobile nav) it opens below-left instead.
-- Rows: h 44, radius 10, gap 12: code (mono 13, accent, 24px wide) + native name (Inter 15/500, flex 1) + level on the right (mono 11, muted: "Native", "C1", "A2", "A1"). Selected row bg `--color-tint`; others hover `--color-tint-hover`. No checkmark.
+- Rows: h 44, radius 10, gap 12: code (mono 13, accent, 24px wide) + native name (Inter 15/500, flex 1) + level on the right (mono 11, muted: "Native", "C1", "A2", "A1"; "Native" is `language.native` from the page language's `ui.json`, capitalised — same in the About pop-over badge). Selected row bg `--color-tint`; others hover `--color-tint-hover`. No checkmark.
 - Languages and levels come from `src/assets/JSONs/languages.json` (`docs/LANGUAGES.md`), in this order: EN English · CA Català · ES Español · DE Deutsch · LT Lietuvių.
-- The choice is remembered in `localStorage`; copy is still English-only.
+- Choosing a language switches the site to it (`docs/TRANSLATING.md`): a language with other texts reloads the page at the same scroll position, with `?lang=<id>` in the address. The choice is remembered in `localStorage`.
 - Behaviour: click toggles; choosing closes; **Esc and outside click close** (the prototype lacked outside-click — implement it). Use `aria-haspopup`, `aria-expanded`.
 
 ### Hero ✅
@@ -155,8 +155,8 @@ A 2px accent bar drawn with `background-image` that grows left→right: `backgro
 - Two columns, `align-items: flex-start`, gap 48:
   - Left (`flex: 1.5 1 480px`): H2 "Dual engineer **& entrepreneur**" (the "& entrepreneur" in accent), then two 17px/1.7 paragraphs, ink-2, max 600px.
   - Right (`flex: 1 1 360px`), stacked 12px:
-    - **Education card**: cream on white, radius 20. Header row: "EDUCATION" (mono 12 uppercase muted) + "Dual degree" outline pill (accent). Two rows split by a line: 40×40 accent icon tile (radius 12; antenna icon for Telecom, monitor for Computer) + degree (17/600) + "Universitat Autònoma de Barcelona · 2021 – 2026" (14, muted).
-    - **Languages card**: cream, radius 16. "LANGUAGES" label (96px column) + codes in mono 15, from `languages.json`: **CA ES EN** (Native / C1+: 700 ink) · DE LT (400 muted), separated by a `--color-line-dashed` "·". Each code is a focusable chip (`aria-label="German, A2"`, padding 3px 7px, radius 8; hover/focus tint, keyboard focus adds a 2px accent ring) with a CSS pop-over above it: 224px white card, radius 14, `--shadow-lang-pop`, English name (Bricolage 19) + native name, level badge (Native: accent fill; CEFR: tint), a 6-segment A1–C2 bar and the CEFR note. It shifts to stay 12px inside the viewport, with the arrow still on the chip; a tap shows it, a tap elsewhere hides it. Below a 1px line: pen icon + note (12px muted) "This site is available in every language I speak".
+    - **Education card**: cream on white, radius 20. Header row: "EDUCATION" (mono 12 uppercase muted) + "Dual degree" outline pill (accent). Two rows split by a line: 40×40 accent icon tile (radius 12; antenna icon for Telecom, monitor for Computer) + degree (17/600) + "Universitat Autònoma de Barcelona · 2021 – 2026" (14, muted). Each row is a `<button>` that opens that degree's education pop-up (grows from the row), with an accent "→" on the right that moves 4px right on hover / focus (`--dur-fast`; none with reduced motion).
+    - **Languages card**: cream, radius 16. "LANGUAGES" label (96px column) + codes in mono 15, from `languages.json`: **CA ES EN** (Native / C1+: 700 ink) · DE LT (400 muted), separated by a `--color-line-dashed` "·". Each code is a `<button>` that switches the site to that language (`aria-label="German, A2"`, `aria-pressed` on the current one, padding 3px 7px, radius 8, an invisible 44px-tall hit area; hover/focus tint, keyboard focus adds a 2px accent ring) with a CSS pop-over above it: 224px white card, radius 14, `--shadow-lang-pop`, English name (Bricolage 19) + native name, level badge (Native: accent fill; CEFR: tint), a 6-segment A1–C2 bar and the CEFR note (the pop-over doesn't mention the switching). It shifts to stay 12px inside the viewport, with the arrow still on the chip. Mouse / keyboard: click or Enter switches. Touch: the first tap shows the pop-over, a second tap on the same chip switches, a tap elsewhere hides it. Below a 1px line: pen icon + note (12px muted) "This site is available in every language I speak".
 
 ### 02 Experience ✅
 
@@ -238,10 +238,10 @@ Full spec, data and behaviour in `docs/EDUCATION_POPUP.md`. Same shell as the pr
 
 ### Language notice ✅
 
-Spec in `docs/LANGUAGES.md` §4. Shown when switching to German or Lithuanian (the languages with a `notice` in `languages.json`), once per visit per language, also when a visit starts in one of them.
+Spec in `docs/LANGUAGES.md` §4. Shown when switching to German or Lithuanian (the languages with a `notice` in `languages.json`) — every time, also when a page loads in one of them (a `?lang=` link or the browser language). Closing it always goes back to English, so the navbar never shows DE / LT over the English site.
 
 - Overlay above everything (z 140): `--color-overlay-light` + `blur(3px)`, fades in .2s, click to close.
-- Card `min(460px, 100%)`, cream, radius 24, padding `28px 28px 24px`, `--shadow-modal`, gap 16; enters from `translateY(14px) scale(.96)` (.32s). 48px accent tile with the code · title (Bricolage 24) + "Deutsch · A2" (mono 12, level in a tint pill) · the body in that language (17/1.6) · the English version (14/1.6 muted, top line) · buttons right-aligned, h 46: outline "read in English" (hover ink fill) and accent OK (hover lifts 1px, `--shadow-ok-hover`).
+- Card `min(460px, 100%)`, cream, radius 24, padding `28px 28px 24px`, `--shadow-modal`, gap 16; enters from `translateY(14px) scale(.96)` (.32s). 48px accent tile with the code · title (Bricolage 24) + "Deutsch · A2" (mono 12, level in a tint pill) · the body in that language (17/1.6) · the English version (14/1.6 muted, top line) · one button, right-aligned, h 46, accent: "I understand, back to English" (`language.understood` in `ui.json`; hover lifts 1px, `--shadow-ok-hover`). It, Esc and the backdrop all close the notice and switch the site back to English. The `ok` / `toEnglish` texts in `languages.json` are kept but unused.
 - Texts come from `languages.json` exactly as written — never translated or edited.
 - Focus starts on OK, Tab is trapped, Esc closes, focus returns to the language button. Reduced motion: no animations.
 

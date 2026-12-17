@@ -1,5 +1,6 @@
 <script setup>
 // Header + body for one degree — docs/EDUCATION_POPUP.md §2–§3.
+import { t } from '../../i18n/index.js'
 import { computed } from 'vue'
 import {
   academicYears,
@@ -10,7 +11,7 @@ import {
   skillGroupsOf,
 } from '../../composables/useEducation.js'
 import { projectById } from '../../composables/useProjects.js'
-import { currentMonthIndex, formatDuration, formatMonth, toMonthIndex } from '../../utils/dates.js'
+import { currentMonthIndex, formatDuration, formatRange, toMonthIndex } from '../../utils/dates.js'
 import { isMediaPlaceholder, isValidMedia } from '../../utils/media.js'
 import ProjectMedia from '../project/ProjectMedia.vue'
 import EducationInternships from './EducationInternships.vue'
@@ -35,20 +36,20 @@ const pair = computed(() => pairOf(props.education))
 
 function dateRange(start, end) {
   if (!start) return ''
-  return end ? `${formatMonth(toMonthIndex(start))} – ${formatMonth(toMonthIndex(end))}` : `${formatMonth(toMonthIndex(start))} – Present`
+  return formatRange(toMonthIndex(start), end ? toMonthIndex(end) : null)
 }
 
 const facts = computed(() => {
   const { start, end, institution, grade, credits } = props.education
   const result = []
   if (start) {
-    result.push({ label: 'Dates', value: dateRange(start, end) })
+    result.push({ label: t('detail.dates'), value: dateRange(start, end) })
     const to = end ? toMonthIndex(end) : currentMonthIndex()
-    result.push({ label: 'Duration', value: formatDuration(Math.max(1, to - toMonthIndex(start))) })
+    result.push({ label: t('detail.duration'), value: formatDuration(Math.max(1, to - toMonthIndex(start))) })
   }
-  if (filled(institution)) result.push({ label: 'Institution', value: institution })
-  if (grade !== null && grade !== undefined && grade !== '') result.push({ label: 'Final grade', value: String(grade) })
-  if (credits !== null && credits !== undefined && credits !== '') result.push({ label: 'Credits', value: String(credits) })
+  if (filled(institution)) result.push({ label: t('education.institution'), value: institution })
+  if (grade !== null && grade !== undefined && grade !== '') result.push({ label: t('education.grade'), value: String(grade) })
+  if (credits !== null && credits !== undefined && credits !== '') result.push({ label: t('education.credits'), value: String(credits) })
   return result
 })
 
@@ -69,16 +70,16 @@ const openProject = (id, event) => emit('open-project', id, event)
 </script>
 
 <template>
-  <DetailHeader kind="Education" :title="education.degree" :tagline="education.tagline || ''" @close="emit('close')">
+  <DetailHeader :kind="t('education.kind')" :title="education.degree" :tagline="education.tagline || ''" @close="emit('close')">
     <template #pills>
-      <span class="pill pill--kind">Education</span>
+      <span class="pill pill--kind">{{ t('education.kind') }}</span>
       <span v-if="filled(education.type)" class="pill pill--chip">{{ education.type }}</span>
-      <span v-if="pair" class="pill pill--chip"><IconDualDegree />Dual degree</span>
+      <span v-if="pair" class="pill pill--chip"><IconDualDegree />{{ t('education.dualDegree') }}</span>
     </template>
 
     <button v-if="pair" type="button" class="pair" data-stagger @click="emit('switch-education', pair.id)">
       <IconLink />
-      <span class="pair__text">Studied together with {{ pair.degree }} →</span>
+      <span class="pair__text">{{ t('education.pair', { degree: pair.degree }) }}</span>
     </button>
 
     <DetailFacts :facts="facts" />
@@ -90,17 +91,17 @@ const openProject = (id, event) => emit('open-project', id, event)
         <button v-if="thesis" type="button" class="bar" @click="emit('open-project', thesis.id, $event)">
           <span class="bar__tile" aria-hidden="true"><IconGraduation /></span>
           <span class="bar__text">
-            <span class="bar__label">Bachelor's thesis</span>
+            <span class="bar__label">{{ t('education.thesis') }}</span>
             <span class="bar__title">{{ thesis.title }}</span>
           </span>
           <span v-if="thesis.dates" class="bar__dates">{{ thesis.dates }}</span>
-          <span class="bar__go">View <span aria-hidden="true">→</span></span>
+          <span class="bar__go">{{ t('education.view') }} <span aria-hidden="true">→</span></span>
         </button>
 
         <ProjectMedia v-if="media.length" :key="education.id" :items="media" />
 
         <section v-if="overview.length" class="block block--overview">
-          <h3 class="heading">Overview</h3>
+          <h3 class="heading">{{ t('detail.overview') }}</h3>
           <p v-for="(paragraph, i) in overview" :key="i" class="overview__text">{{ paragraph }}</p>
         </section>
 
@@ -111,7 +112,7 @@ const openProject = (id, event) => emit('open-project', id, event)
       </div>
 
       <aside class="side">
-        <DetailSkillsCard :groups="skillGroups" empty-text="[Skills from this degree]" />
+        <DetailSkillsCard :groups="skillGroups" :empty-text="t('education.skillsPlaceholder')" />
       </aside>
     </div>
   </div>

@@ -1,5 +1,6 @@
 <script setup>
 // Pinned project card — PROJECTS_SECTION.md §3. The click handler falls through to the button.
+import { t } from '../../i18n/index.js'
 import { computed } from 'vue'
 import { projectCover } from '../../composables/useProjects.js'
 import IconPin from '../ui/icons/IconPin.vue'
@@ -15,7 +16,7 @@ const summary = computed(() => props.project.summary || props.project.tagline ||
 </script>
 
 <template>
-  <button type="button" class="card" :aria-label="`Open project: ${project.title}`">
+  <button type="button" class="card" :aria-label="t('projects.open', { title: project.title })">
     <span class="card__image" :class="`card__image--${placeholder % 3}`">
       <img
         v-if="cover"
@@ -25,7 +26,7 @@ const summary = computed(() => props.project.summary || props.project.tagline ||
         alt=""
         loading="lazy"
       />
-      <span v-else class="card__placeholder">[Project image]</span>
+      <span v-else class="card__placeholder">{{ t('projects.imagePlaceholder') }}</span>
       <span class="card__badge" aria-hidden="true">
         <IconPin class="card__pin" />
       </span>
@@ -44,7 +45,7 @@ const summary = computed(() => props.project.summary || props.project.tagline ||
       <span class="card__more">
         <span class="card__more-inner">
           <span v-if="summary" class="card__summary">{{ summary }}</span>
-          <span class="card__view">View project <span aria-hidden="true">→</span></span>
+          <span class="card__view">{{ t('projects.view') }} <span aria-hidden="true">→</span></span>
         </span>
       </span>
     </span>

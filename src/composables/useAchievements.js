@@ -1,5 +1,6 @@
 // Achievements data: awards, contests and programs from one JSON — docs/ACHIEVEMENTS_SECTION.md §1.
-import data from '../assets/JSONs/achievements.json'
+import { achievementsData as data } from '../i18n/content.js'
+import { t } from '../i18n/index.js'
 import { formatDuration, formatMonth, toMonthIndex } from '../utils/dates.js'
 
 const isYear = (date) => /^\d{4}(-(0[1-9]|1[0-2]))?$/.test(date ?? '')
@@ -24,7 +25,7 @@ const toAward = (award) => {
   return {
     ...award,
     focus: award.focus || 'center',
-    imageAlt: award.imageAlt || `Photo from ${award.event}`,
+    imageAlt: award.imageAlt || t('achievements.photoFrom', { event: award.event }),
     kicker: joinParts([award.result, date]),
     ariaLabel: joinParts([award.result, award.event, date], ', ') + (award.description ? `. ${award.description}` : ''),
   }
@@ -36,13 +37,13 @@ const toContest = (contest) => {
   const wins = dates.filter((y) => results[y])
   return {
     ...contest,
-    type: contest.type || 'Contest',
+    type: contest.type || t('achievements.contest'),
     focus: contest.focus || 'center',
     sortKey: dates.at(-1) ?? '',
     years: yearsLabel(dates),
     won: wins.length > 0,
     result: joinParts(wins.map((y) => `${results[y]} ${shortYear(y)}`)),
-    meta: joinParts([contest.location, dates.length > 1 ? `${dates.length} editions` : dates[0]]),
+    meta: joinParts([contest.location, dates.length > 1 ? t('achievements.editions', { n: dates.length }) : dates[0]]),
     editions: dates.length > 1 ? dates.map((y) => ({ year: y, label: shortYear(y), won: !!results[y] })) : [],
   }
 }
@@ -54,7 +55,7 @@ const toProgram = (program) => {
   const months = hasMonth(start) && hasMonth(end) ? Math.max(1, toMonthIndex(end) - toMonthIndex(start)) : null
   return {
     ...program,
-    type: program.type || 'Programme',
+    type: program.type || t('achievements.programme'),
     focus: program.focus || 'center',
     sortKey: end || start || '',
     years: yearsLabel([start, end]),

@@ -1,4 +1,5 @@
 <script setup>
+import { t } from '../../i18n/index.js'
 import { computed } from 'vue'
 import { useEventPopover } from '../../composables/useEventPopover.js'
 import IconTrophy from '../ui/icons/IconTrophy.vue'
@@ -22,7 +23,7 @@ const isOpen = computed(() => open.value?.item === props.item)
     data-event-chip
     v-on="handlers"
   >
-    <span v-if="item.won" class="chip__trophy" role="img" aria-label="Winner"><IconTrophy :size="14" :stroke-width="2.2" /></span>
+    <span v-if="item.won" class="chip__trophy" role="img" :aria-label="t('achievements.winner')"><IconTrophy :size="14" :stroke-width="2.2" /></span>
     {{ item.name }}
     <span v-if="item.years" class="chip__years">{{ item.years }}</span>
   </button>

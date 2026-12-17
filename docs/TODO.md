@@ -66,5 +66,9 @@ Things waiting on Jan. Remove an entry once it's decided, and record the outcome
 
 ## Languages
 
-- [ ] **Translations.** The language picker remembers the choice (and shows the DE/LT notice), but every text is still English. Real translations (and `<html lang>`) come with i18n later — ask before adding `vue-i18n`.
+- [ ] **Write the Catalan and Spanish texts** (Jan) in `src/locales/ca/` and `src/locales/es/` — see `docs/TRANSLATING.md`; `npm run i18n` shows what's left. Until then those files hold English, so a Catalan / Spanish browser gets the English text with `<html lang="ca">`: finish them (or remove the folder) before merging to `main`.
+- [ ] **German / Lithuanian notices** (Jan): kept as they are for now; the notice has one button ("I understand, back to English") and closing it any way goes back to English. When DE / LT get translated, revisit the texts, the button, and "This site is available in every language I speak" in About (`about.languagesNote`).
+- [ ] **Spanish CV** (Jan): drop `src/assets/CV_JanMoran_Es.pdf` in — it's picked up automatically; until then the Spanish site links to the English CV.
+- [ ] **Skill names** aren't translated (they link projects to the Skills section). If Catalan / Spanish names are wanted, add a display name per language.
+- [ ] **Typo?** About, second paragraph: "how to think think like an entrepreneur" (`about.paragraphs` in `src/locales/en/ui.json`).
 - [ ] **Mobile navbar.** At 390px the nav wraps and the language button sits on the left; its menu now opens to the right there so it stays on screen. The wrapping itself is the open mobile-nav item.

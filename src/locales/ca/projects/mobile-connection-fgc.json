@@ -1,0 +1,62 @@
+{
+  "_comment": "Texts of src/assets/JSONs/projects/mobile-connection-fgc.json in \"ca\". Translate the values only: ids, src and url are there to match items. Empty or missing = English. Lists of paragraphs can have any length and order. Run \"npm run i18n\" after changing the English file.",
+  "title": "Connexió mòbil a FGC",
+  "tagline": "Una aplicació que registra la connectivitat mòbil al tren i la relaciona amb les estacions de FGC.",
+  "summary": "Un projecte de hackathon que mapa la connectivitat mòbil de les línies de tren de FGC, amb una aplicació que la registra durant el viatge.",
+  "role": "Desenvolupador",
+  "context": "Hackathon UAB The Hack",
+  "overview": [
+    "Volíem fer un mapa de la connectivitat mòbil de les línies de tren d'FGC a Catalunya.",
+    "La nostra solució té dues parts: una aplicació que els usuaris porten a sobre i que registra la seva connectivitat durant el viatge, i un backend que representa les dades en gràfics i les correlaciona entre tots els usuaris i totes les estacions.",
+    "La vam construir al hackathon UAB The Hack en menys de 24 hores, i també la vam provar en condicions reals als primers trens del matí."
+  ],
+  "media": [
+    {
+      "src": "/projects/mobile-connection-fgc/screenshots.png",
+      "alt": "Captures de pantalla de l'aplicació",
+      "caption": "L'aplicació"
+    },
+    {
+      "src": "/projects/mobile-connection-fgc/plot1.jpg",
+      "alt": "Gràfic de connectivitat 1",
+      "caption": "Gràfic de connectivitat UAB → Sabadell"
+    },
+    {
+      "src": "/projects/mobile-connection-fgc/plot2.jpg",
+      "alt": "Gràfic de connectivitat 2",
+      "caption": "Gràfic de connectivitat Mira-sol → Terrassa"
+    }
+  ],
+  "highlights": [
+    {
+      "label": "Puja",
+      "title": "Puja a un tren",
+      "text": "Tria la teva línia, puja a qualsevol estació, marca-ho a l'aplicació i comença a gravar."
+    },
+    {
+      "label": "Grava",
+      "title": "Grava el viatge",
+      "text": "L'aplicació registra la teva connexió a internet durant tot el trajecte."
+    },
+    {
+      "label": "Processa",
+      "title": "Processa les dades",
+      "text": "Uns scripts en Python associen cada gravació amb les estacions per les quals ha passat."
+    },
+    {
+      "label": "Resultats",
+      "title": "Mira els resultats",
+      "text": "Els resultats es mostren en gràfics de la connectivitat al llarg de la línia."
+    }
+  ],
+  "links": [
+    {
+      "url": "https://lnkd.in/p/dM29aN7p",
+      "label": "Publicació de LinkedIn"
+    },
+    {
+      "url": "https://github.com/GeriiGarcia/Mobile_Connection_FGC",
+      "label": "Repositori de GitHub"
+    }
+  ]
+}
