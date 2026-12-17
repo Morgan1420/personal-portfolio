@@ -94,7 +94,8 @@ function closeNotice() {
   if (!notice.value) return
   notice.value = null
   setLanguage('en')
-  const target = returnFocusTo ?? document.querySelector('[data-language-trigger]')
+  // The desktop language button or, on phone, the menu button: whichever is shown
+  const target = returnFocusTo ?? [...document.querySelectorAll('[data-language-trigger]')].find((el) => el.offsetParent !== null)
   returnFocusTo = null
   target?.focus()
 }

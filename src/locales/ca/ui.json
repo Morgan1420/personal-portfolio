@@ -50,7 +50,12 @@
     "projects": "Projectes",
     "achievements": "Assoliments",
     "skills": "Competències",
-    "contact": "Contacte"
+    "contact": "Contacte",
+    "home": "Jan Moran Ricardo, back to top",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "sections": "Sections"
   },
   "language": {
     "button": "Idioma: {name}",
@@ -59,7 +64,8 @@
     "native": "nadiu",
     "chip": "{name}, {level}",
     "understood": "I understand, back to English",
-    "closeNotice": "Tanca l'avís"
+    "closeNotice": "Tanca l'avís",
+    "group": "Language"
   },
   "hero": {
     "eyebrow": "Enginyer de Telecomunicacions i Informàtic · Emprenedor",

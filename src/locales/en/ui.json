@@ -25,7 +25,12 @@
     "projects": "Projects",
     "achievements": "Achievements",
     "skills": "Skills",
-    "contact": "Contact"
+    "contact": "Contact",
+    "home": "Jan Moran Ricardo, back to top",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "sections": "Sections"
   },
   "language": {
     "button": "Language: {name}",
@@ -34,14 +39,15 @@
     "native": "native",
     "chip": "{name}, {level}",
     "understood": "I understand, back to English",
-    "closeNotice": "Close notice"
+    "closeNotice": "Close notice",
+    "group": "Language"
   },
   "hero": {
     "eyebrow": "Telecom & Computer Engineer · Entrepreneur",
     "lead": "Two years working on space projects, from satellite-tracking antennas to SDR tools and computer vision models. Co-founder of BitSpace.",
     "contact": "Contact me",
     "cv": "Download CV",
-    "portraitAlt": "Portrait of Jan Moran",
+    "portraitAlt": "Jan Moran pitching on stage at iFest",
     "badge": "Pitching at iFest 2025",
     "scroll": "Scroll"
   },

@@ -3,79 +3,79 @@
   "awards": [
     {
       "id": "ifest-2025",
-      "result": "Winner",
-      "description": "Where BitSpace began: the Tamagotchi for your digital wellbeing.",
-      "imageAlt": "The BitSpace team at the iFest challenge competition"
+      "result": "Ganador",
+      "description": "Donde empezó BitSpace: el Tamagotchi para tu bienestar digital.",
+      "imageAlt": "El equipo de BitSpace en el concurso de retos iFest"
     },
     {
       "id": "hackeps-2025",
-      "result": "Winner",
-      "description": "A tool that, given a persona, finds the best place to live in Los Angeles.",
-      "imageAlt": "[What does the HackEPS photo show?]"
+      "result": "Ganador",
+      "description": "Una herramienta que, a partir de un perfil de persona, encuentra el mejor lugar para vivir en Los Ángeles.",
+      "imageAlt": "[¿Qué muestra la foto del HackEPS?]"
     },
     {
       "id": "innovation-day-2024",
-      "result": "Winner",
-      "description": "A plan to join provider-shared and factory-owned machine sensors in a single network.",
-      "imageAlt": "The team with the Innovation Day award"
+      "result": "Ganador",
+      "description": "Un plan para unir en una sola red los sensores de máquina compartidos por el proveedor y los propios de la fábrica.",
+      "imageAlt": "El equipo con el premio del Innovation Day"
     }
   ],
   "contests": [
     {
       "id": "hackupc",
       "type": "Hackathon",
-      "description": "The most competitive hackathon I've been to, and where I learned the most!"
+      "description": "El hackathon más competitivo al que he ido, ¡y donde más he aprendido!"
     },
     {
       "id": "uab-the-hack",
       "type": "Hackathon",
-      "description": "Two editions on my home campus. In 2024 we built Mobile Connection FGC, a connectivity map of the FGC train lines."
+      "description": "Dos ediciones en mi campus. En 2024 hicimos Mobile Connection FGC, un mapa de la conectividad de las líneas de tren de FGC."
     },
     {
       "id": "aessbot-upc",
-      "type": "Sumo robot competition",
-      "description": "My brother and I built a sumo robot from scratch and won 3 of our 4 battles.",
-      "imageAlt": "La Cucaracha pushing PipInstallIA"
+      "type": "Competición de robots de sumo",
+      "description": "Mi hermano y yo construimos un robot de sumo desde cero y ganamos 3 de nuestros 4 combates.",
+      "imageAlt": "La Cucaracha empujando a PipInstallIA"
     },
     {
       "id": "hackeps-all",
       "type": "Hackathon",
       "results": {
-        "2025": "Winner"
+        "2025": "Ganador"
       },
-      "description": "The coziest hackathon of all, and I even won one!"
+      "description": "El hackathon más acogedor de todos, ¡e incluso gané uno!"
     },
     {
       "id": "biored-hackathon",
       "type": "Hackathon",
       "results": {
-        "2026": "2nd place"
+        "2026": "2.º puesto"
       },
-      "description": "Second place with BSProof, the supplement-grading app we built during my Erasmus.",
-      "imageAlt": "Me at the hackathon"
+      "description": "Segundo puesto con BSProof, la app de calificación de suplementos que construimos durante mi Erasmus.",
+      "imageAlt": "Yo en el hackathon"
     },
     {
       "id": "hp-codewars",
-      "type": "Programming contest",
-      "description": "My first programming contest, at just 16."
+      "type": "Concurso de programación",
+      "description": "Mi primer concurso de programación, con solo 16 años."
     }
   ],
   "programs": [
     {
       "id": "ai-accelerate",
-      "type": "Accelerator",
-      "description": "Where we learned how to turn BitSpace into a proper business."
+      "type": "Aceleradora",
+      "description": "Donde aprendimos a convertir BitSpace en un negocio de verdad."
     },
     {
       "id": "ifest-accelerator",
-      "type": "Accelerator",
-      "description": "Where we decided BitSpace was worth a shot."
+      "type": "Aceleradora",
+      "description": "Donde decidimos que merecía la pena apostar por BitSpace."
     },
     {
       "id": "4yfn-mwc-2026",
-      "type": "Startup event",
-      "description": "We got a stand and the chance to pitch BitSpace to investors.",
-      "imageAlt": "The BitSpace team at 4YFN, MWC"
+      "type": "Evento para startups",
+      "description": "Conseguimos un stand y la oportunidad de presentar BitSpace a inversores.",
+      "imageAlt": "El equipo de BitSpace en el 4YFN, MWC"
     }
   ]
 }

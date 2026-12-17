@@ -1,7 +1,7 @@
 <script setup>
 // About → "Languages": CA ES EN · DE LT, each with a CSS hover/focus pop-over — docs/LANGUAGES.md §3.
 // A chip is also a button that switches the site to that language (touch: first tap shows the pop-over).
-import { computed } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { t } from '../../i18n/index.js'
 import { aboutLanguages, cefrFill, cefrLevels, cefrNote, isStrong, levelLabel, useLanguage } from '../../composables/useLanguage.js'
 
@@ -37,9 +37,9 @@ function choose(lang, event) {
   if (lang.id !== current.value) setLanguage(lang.id, { returnFocus: chip })
 }
 
-// Centred on the chip unless that would cross a screen edge: then shift it (and the arrow back)
-function place(event) {
-  const chip = event.currentTarget
+// Centred on the chip unless that would cross a screen edge: then shift it (and the arrow back).
+// Done for every chip on load and resize too, so a hidden pop-over never sticks out of the page.
+function placeChip(chip) {
   const rect = chip.getBoundingClientRect()
   const centre = rect.left + rect.width / 2
   const viewport = document.documentElement.clientWidth
@@ -48,10 +48,22 @@ function place(event) {
   const shift = Math.round(Math.min(Math.max(centre, min), max) - centre)
   chip.style.setProperty('--pop-shift', `${shift}px`)
 }
+
+const place = (event) => placeChip(event.currentTarget)
+
+const root = ref(null)
+const placeAll = () => root.value?.querySelectorAll('.chip').forEach(placeChip)
+let resizeObserver
+onMounted(() => {
+  resizeObserver = new ResizeObserver(placeAll)
+  resizeObserver.observe(document.documentElement)
+  placeAll()
+})
+onBeforeUnmount(() => resizeObserver?.disconnect())
 </script>
 
 <template>
-  <div class="langs">
+  <div ref="root" class="langs">
     <template v-for="(group, g) in groups" :key="g">
       <span v-if="g > 0 && group.length" class="langs__sep" aria-hidden="true">·</span>
       <button
@@ -68,7 +80,8 @@ function place(event) {
         @pointerdown="onPointerdown"
         @click="choose(lang, $event)"
       >
-        {{ lang.id.toUpperCase() }}
+        <span class="chip__code">{{ lang.id.toUpperCase() }}</span>
+        <span class="chip__level" aria-hidden="true">{{ levelLabel(lang.level) }}</span>
         <span class="pop" aria-hidden="true">
           <span class="pop__head">
             <span class="pop__names">
@@ -293,6 +306,64 @@ function place(event) {
   .chip:hover .pop,
   .chip:focus .pop {
     transition: none;
+  }
+}
+
+/* Level under the code: phone tiles only */
+.chip__level {
+  display: none;
+}
+
+/* ---- Phone (≤ 700px): one row of equal tiles, code over level — docs/PHONE_PART1.md §4 ---- */
+@media (max-width: 700px) {
+  .langs {
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .langs__sep {
+    align-self: center;
+    padding: 0 2px;
+  }
+
+  .chip {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 56px;
+    padding: 6px 0;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-size: 15px;
+  }
+
+  .chip.is-strong {
+    border-color: var(--color-line);
+    background: var(--color-surface);
+  }
+
+  .chip:hover,
+  .chip:focus {
+    background: var(--color-tint);
+  }
+
+  .chip__level {
+    display: block;
+    font-size: 10px;
+    font-weight: 400;
+  }
+
+  .chip.is-strong .chip__level {
+    color: var(--color-accent);
+  }
+
+  /* The tile itself is taller than 44px: no extra hit area needed */
+  .chip::before {
+    content: none;
   }
 }
 </style>

@@ -1,7 +1,11 @@
 <script setup>
+// Desktop: brand + section links + Contact + language picker. Phone (≤ 700px): frosted 60px bar with
+// the brand and a menu button that opens PhoneMenu — docs/PHONE_PART1.md §1.
+import { ref } from 'vue'
 import { t } from '../../i18n/index.js'
 import logo from '../../assets/jm-logo.svg'
 import LanguagePicker from './LanguagePicker.vue'
+import PhoneMenu from './PhoneMenu.vue'
 
 // Order matches the sections on the page.
 const links = [
@@ -12,15 +16,43 @@ const links = [
   { href: '#skills', label: t('nav.skills') },
   // { href: '#gallery', label: 'Gallery' }, — restore when GallerySection is on the page
 ]
+
+// Phone menu: the numbers match the section labels ("01 — About me"); Gallery (06) comes with its section
+const sections = [
+  { id: 'about', n: '01', label: t('nav.about') },
+  { id: 'experience', n: '02', label: t('nav.experience') },
+  { id: 'projects', n: '03', label: t('nav.projects') },
+  { id: 'achievements', n: '04', label: t('nav.achievements') },
+  { id: 'skills', n: '05', label: t('nav.skills') },
+  { id: 'contact', n: '07', label: t('nav.contact') },
+]
+const menuOpen = ref(false)
+const menuButton = ref(null)
 </script>
 
 <template>
   <header class="nav-header">
     <nav class="nav" :aria-label="t('nav.label')">
-      <a href="#top" class="nav__brand">
+      <a href="#top" class="nav__brand" :aria-label="t('nav.home')">
         <img :src="logo" alt="" class="nav__logo" width="36" height="36" />
-        Jan Moran Ricardo
+        <span class="nav__name">Jan Moran<span class="nav__surname"> Ricardo</span></span>
       </a>
+
+      <button
+        ref="menuButton"
+        type="button"
+        class="nav__menu-button"
+        :aria-label="t('nav.openMenu')"
+        :aria-expanded="menuOpen ? 'true' : 'false'"
+        aria-controls="phone-menu"
+        data-language-trigger
+        @click="menuOpen = true"
+      >
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 8h16" />
+          <path d="M4 16h16" />
+        </svg>
+      </button>
 
       <div class="nav__links">
         <a v-for="link in links" :key="link.href" :href="link.href" class="nav__link hover-underline">
@@ -31,6 +63,7 @@ const links = [
       </div>
     </nav>
   </header>
+  <PhoneMenu :open="menuOpen" :sections="sections" :return-focus="menuButton" @close="menuOpen = false" />
 </template>
 
 <style scoped>
@@ -123,5 +156,66 @@ const links = [
 
 .nav__contact:active {
   transform: scale(0.96);
+}
+
+/* Only on phone */
+.nav__menu-button {
+  display: none;
+}
+
+/* ---- Phone (≤ 700px): frosted 60px bar, brand + menu button — docs/PHONE_PART1.md §1 ---- */
+@media (max-width: 700px) {
+  .nav-header {
+    height: 60px; /* border included */
+    background: var(--color-nav-glass);
+    backdrop-filter: blur(16px) saturate(1.4);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    border-bottom-color: var(--color-nav-glass-line);
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .nav-header {
+      background: var(--color-nav-glass-solid);
+    }
+  }
+
+  .nav {
+    height: 100%;
+    padding: 0 12px 0 20px;
+    flex-wrap: nowrap;
+  }
+
+  .nav__brand {
+    gap: 10px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 15px;
+  }
+
+  .nav__logo {
+    width: 34px;
+    height: 34px;
+  }
+
+  .nav__surname,
+  .nav__links {
+    display: none;
+  }
+
+  .nav__menu-button {
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 1.5px solid var(--color-ink);
+    border-radius: 50%;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
 }
 </style>

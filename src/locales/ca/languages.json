@@ -3,23 +3,23 @@
   "languages": [
     {
       "id": "en",
-      "en": "anglès"
+      "en": "Anglès"
     },
     {
       "id": "ca",
-      "en": "català"
+      "en": "Català"
     },
     {
       "id": "es",
-      "en": "castellà"
+      "en": "Castellà"
     },
     {
       "id": "de",
-      "en": "alemany"
+      "en": "Alemany"
     },
     {
       "id": "lt",
-      "en": "lituà"
+      "en": "Lituà"
     }
   ],
   "cefrNotes": {

@@ -3,122 +3,122 @@
   "experience": [
     {
       "id": "cvc",
-      "role": "AI Developer Intern",
-      "type": "Internship",
-      "description": "As part of the CVC Talent Internships Program, I built computer vision models that segment clouds in satellite imagery, using TensorFlow.",
-      "tagline": "My first end-to-end experience building an AI model, on satellite imagery.",
+      "role": "Desarrollador de IA en prácticas",
+      "type": "Prácticas",
+      "description": "Dentro del Programa Talent Internships del CVC, construí modelos de visión por computador que segmentan nubes en imágenes de satélite, usando TensorFlow.",
+      "tagline": "Mi primera experiencia de principio a fin construyendo un modelo de IA, sobre imágenes de satélite.",
       "overview": [
-        "I took a model from raw data to a working prototype: preparing the satellite images, designing the network, training it and measuring where it failed.",
-        "The result was a model plus a report documenting the whole pipeline, so others could run it and keep building on it."
+        "Llevé un modelo desde los datos en bruto hasta un prototipo funcional: preparar las imágenes de satélite, diseñar la red, entrenarla y medir dónde fallaba.",
+        "El resultado fue un modelo y un informe que documenta todo el flujo de trabajo, para que otros pudieran ejecutarlo y seguir construyendo sobre él."
       ],
       "tasks": [
-        "Prepared Sentinel-1 and Sentinel-2 imagery, paired with ground-truth cloud masks, to train a segmentation model.",
-        "Designed, trained and iteratively improved a U-Net in TensorFlow, and learned where and why it fails: rivers, lakes and mountain shadows.",
-        "Documented the whole pipeline in a report so the team could run the model and build on it."
+        "Preparé imágenes de Sentinel-1 y Sentinel-2, emparejadas con máscaras de nubes de referencia, para entrenar un modelo de segmentación.",
+        "Diseñé, entrené y mejoré de forma iterativa una U-Net en TensorFlow, y aprendí dónde y por qué falla: ríos, lagos y sombras de montaña.",
+        "Documenté todo el flujo de trabajo en un informe para que el equipo pudiera ejecutar el modelo y construir sobre él."
       ],
       "media": [
         {
           "url": "https://youtu.be/RNXrKuMV064",
-          "alt": "Interview at the end of the internship.",
-          "caption": "Interview at the end of the internship."
+          "alt": "Entrevista al final de las prácticas.",
+          "caption": "Entrevista al final de las prácticas."
         },
         {
           "src": "/projects/cloud-segmentation/fotoOutput1.png",
-          "alt": "Output capture from the project",
-          "caption": "Output capture from the project"
+          "alt": "Captura de resultados del proyecto",
+          "caption": "Captura de resultados del proyecto"
         }
       ]
     },
     {
       "id": "ieec",
-      "role": "Junior Engineer",
-      "type": "Internship",
-      "description": "A two-year internship on space projects, alongside my degrees: from a satellite-tracking antenna to SDR tools and signal processing.",
-      "tagline": "Building the tools behind space-research projects, from antennas to software-defined radios.",
+      "role": "Ingeniero junior",
+      "type": "Prácticas",
+      "description": "Dos años de prácticas en proyectos espaciales, junto a mis grados: de una antena de seguimiento de satélites a herramientas SDR y procesamiento de señal.",
+      "tagline": "Construyendo las herramientas que hay detrás de los proyectos de investigación espacial, de antenas a radios definidas por software.",
       "overview": [
-        "I joined the SPCOMNAV research team while still studying, and stayed for two years, working on it alongside my degrees.",
-        "I started by making software interfaces for the team, then moved on to two projects involving hardware: a rotating antenna system and a tool for a new software-defined radio (USRP X440). The last two became my bachelor's theses.",
-        "Everything I built aimed to boost the research group's capabilities. I met weekly with PhD students and senior researchers, people well above my pay grade.",
-        "I'm especially grateful to my tutor and mentor, José A. López-Salcedo, for his trust and support since the very beginning."
+        "Me incorporé al equipo de investigación SPCOMNAV cuando aún estudiaba y me quedé dos años, trabajando en él a la vez que cursaba mis grados.",
+        "Empecé haciendo interfaces de software para el equipo y después pasé a dos proyectos con hardware: un sistema de antena rotatoria y una herramienta para una nueva radio definida por software (USRP X440). Estos dos últimos se convirtieron en mis trabajos de fin de grado.",
+        "Todo lo que construí buscaba ampliar las capacidades del grupo de investigación. Me reunía cada semana con estudiantes de doctorado e investigadores sénior, gente de otra liga.",
+        "Estoy especialmente agradecido a mi tutor y mentor, José A. López-Salcedo, por su confianza y su apoyo desde el primer día."
       ],
       "tasks": [
-        "Built a web tool that lets the whole team run each other's signal-processing scripts, and presented it at the IEEC Forum.",
-        "Designed and built a rotating antenna system that tracks LEO satellites and received ORBCOMM signals.",
-        "Created a tool that makes the new USRP X440 SDR easy for researchers to use.",
-        "Learned to take a project from idea to documentation, and turned two of them into my bachelor's theses."
+        "Construí una herramienta web que permite a todo el equipo ejecutar los scripts de procesamiento de señal de los demás, y la presenté en el Foro del IEEC.",
+        "Diseñé y construí un sistema de antena rotatoria que sigue satélites LEO y recibió señales de ORBCOMM.",
+        "Creé una herramienta que facilita a los investigadores el uso de la nueva SDR USRP X440.",
+        "Aprendí a llevar un proyecto desde la idea hasta la documentación, y convertí dos de ellos en mis trabajos de fin de grado."
       ],
       "media": [
         {
           "src": "/projects/rotatory-antenna-system/antena_project_foto.png",
-          "alt": "The antenna rotator on an outdoor table, next to a laptop running its control interface",
-          "caption": "The antenna rotator during a test"
+          "alt": "El rotador de la antena sobre una mesa al aire libre, junto a un portátil con su interfaz de control",
+          "caption": "El rotador de la antena durante una prueba"
         },
         {
           "url": "https://www.youtube.com/watch?v=BQt4AMmJ8hA",
-          "alt": "The antenna successfully tracking a satellite pass",
-          "caption": "A successful tracking test during a satellite pass"
+          "alt": "La antena siguiendo con éxito el paso de un satélite",
+          "caption": "Una prueba de seguimiento exitosa durante el paso de un satélite"
         },
         {
           "src": "/projects/rotatory-antenna-system/AntennaWorkStation.jpg",
-          "alt": "The antenna's control workstation",
-          "caption": "The workstation"
+          "alt": "La estación de trabajo de control de la antena",
+          "caption": "La estación de trabajo"
         },
         {
           "src": "/projects/rotatory-antenna-system/Orbcom_capture.png",
-          "alt": "ORBCOMM signal received during a pass",
-          "caption": "ORBCOMM signal received during a pass"
+          "alt": "Señal de ORBCOMM recibida durante un paso",
+          "caption": "Señal de ORBCOMM recibida durante un paso"
         },
         {
           "src": "/projects/usrp-x440-tool/RealCapture.png",
-          "alt": "Setup for capturing a real signal",
-          "caption": "Capture setup — real signal"
+          "alt": "Montaje para capturar una señal real",
+          "caption": "Montaje de captura — señal real"
         },
         {
           "src": "/projects/usrp-x440-tool/Signal.png",
-          "alt": "An Iridium satellite signal captured with the tool",
-          "caption": "An Iridium signal, captured with the tool"
+          "alt": "Una señal del satélite Iridium capturada con la herramienta",
+          "caption": "Una señal de Iridium, capturada con la herramienta"
         },
         {
           "src": "/projects/signal-processing-ui/GNSSResults.png",
-          "alt": "The GNSS results page of the web app",
-          "caption": "GNSS results page"
+          "alt": "La página de resultados GNSS de la aplicación web",
+          "caption": "Página de resultados GNSS"
         }
       ]
     },
     {
       "id": "eye",
-      "role": "Young Entrepreneur",
-      "type": "Programme",
-      "description": "I joined the Erasmus for Young Entrepreneurs programme in Kaunas, Lithuania, to push BitSpace forward and sharpen my entrepreneurial skills.",
-      "tagline": "Months in Kaunas working with LithuaniaBIO on BSProof, and building BitSpace alongside it.",
+      "role": "Joven emprendedor",
+      "type": "Programa",
+      "description": "Me incorporé al programa Erasmus para Jóvenes Emprendedores en Kaunas, Lituania, para impulsar BitSpace y afinar mis habilidades emprendedoras.",
+      "tagline": "Meses en Kaunas trabajando con LithuaniaBIO en BSProof, y construyendo BitSpace a la vez.",
       "overview": [
-        "Erasmus for Young Entrepreneurs is a European programme that sends new entrepreneurs abroad to learn from an experienced entrepreneur.",
-        "In my case, I worked with LithuaniaBIO and joined the BSProof project, an app that grades supplements on scientific evidence, built with three entrepreneurship students from Lithuania and Azerbaijan.",
-        "Alongside that, I kept developing BitSpace: outside my working hours I spent a lot of time building the app and our Building BitSpace series.",
-        "I finished the programme with a lot of new knowledge and experience, but the biggest lesson can be summarized in a quote from Alex Hormozi:",
-        "\"Entrepreneurship is the greatest vehicle for personal development, because it forces you to face the weaknesses you've been avoiding."
+        "Erasmus para Jóvenes Emprendedores es un programa europeo que envía a nuevos emprendedores al extranjero para aprender de un emprendedor con experiencia.",
+        "En mi caso, trabajé con LithuaniaBIO y me uní al proyecto BSProof, una app que califica los suplementos según la evidencia científica, construida con tres estudiantes de emprendimiento de Lituania y Azerbaiyán.",
+        "Al mismo tiempo, seguí desarrollando BitSpace: fuera de mi horario de trabajo dediqué mucho tiempo a construir la app y nuestra serie Building BitSpace.",
+        "Terminé el programa con muchos conocimientos y mucha experiencia nuevos, pero la mayor lección se resume en una cita de Alex Hormozi:",
+        "«El emprendimiento es el mejor vehículo de desarrollo personal, porque te obliga a enfrentarte a las debilidades que has estado evitando»."
       ],
       "tasks": [
-        "Helped build BSProof, an app that grades supplements on scientific evidence, working with LithuaniaBIO.",
-        "Won second place at the BioRed Hackathon in Lithuania with BSProof.",
-        "Kept developing the BitSpace app and our Building BitSpace series alongside the exchange, pushing the MVP towards launch.",
-        "Learned that, to grow, you have to face your own weaknesses."
+        "Ayudé a construir BSProof, una app que califica los suplementos según la evidencia científica, trabajando con LithuaniaBIO.",
+        "Conseguimos el segundo puesto en el BioRed Hackathon de Lituania con BSProof.",
+        "Seguí desarrollando la app de BitSpace y nuestra serie Building BitSpace durante el intercambio, acercando el MVP al lanzamiento.",
+        "Aprendí que, para crecer, hay que enfrentarse a las propias debilidades."
       ],
       "media": [
         {
           "src": "/projects/bs-proof/josegon.jpg",
-          "alt": "Me at the hackathon",
-          "caption": "Me at the hackathon"
+          "alt": "Yo en el hackathon",
+          "caption": "Yo en el hackathon"
         },
         {
           "src": "/projects/bitspace/kaunas.png",
-          "alt": "Building BitSpace from Kaunas, Lithuania",
-          "caption": "Building BitSpace from Kaunas, Lithuania"
+          "alt": "Construyendo BitSpace desde Kaunas, Lituania",
+          "caption": "Construyendo BitSpace desde Kaunas, Lituania"
         },
         {
           "src": "/projects/bs-proof/computermenu.png",
-          "alt": "Landing page for the BSProof website",
-          "caption": "Landing page for the BSProof website"
+          "alt": "Página de inicio de la web de BSProof",
+          "caption": "Página de inicio de la web de BSProof"
         }
       ]
     }

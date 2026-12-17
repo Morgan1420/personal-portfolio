@@ -14,6 +14,8 @@ const degreeIcons = {
 
 const year = (date) => (date ? date.slice(0, 4) : t('dates.present'))
 const paragraphs = message('about.paragraphs')
+// Phone shows only the first and the last paragraph (docs/PHONE_PART1.md §4)
+const phoneParagraphs = paragraphs.length > 1 ? [paragraphs[0], paragraphs.at(-1)] : paragraphs
 
 const { openEducation } = useDetailModal()
 
@@ -21,6 +23,9 @@ const degrees = education.map((entry) => ({
   id: entry.id,
   title: entry.fullName,
   meta: `${entry.institution} · ${year(entry.start)} – ${year(entry.end)}`,
+  // Phone: short name + "UAB · 2021 – 2026"
+  phoneTitle: entry.degree,
+  phoneMeta: `${entry.institutionShort} · ${year(entry.start)} – ${year(entry.end)}`,
   icon: degreeIcons[entry.id] ?? IconMonitor,
 }))
 
@@ -37,12 +42,15 @@ const degrees = education.map((entry) => ({
             {{ t('about.title') }} <span class="about__accent">{{ t('about.titleAccent') }}</span>
           </h2>
           <p v-for="(paragraph, i) in paragraphs" :key="i" class="about__paragraph">{{ paragraph }}</p>
+          <p v-for="(paragraph, i) in phoneParagraphs" :key="`phone-${i}`" class="about__phone-text">{{ paragraph }}</p>
         </div>
 
         <div class="about__cards">
           <div class="card card--education">
             <div class="card__header">
-              <h3 class="card__label">{{ t('about.education') }}</h3>
+              <h3 class="card__label">
+                {{ t('about.education') }}<span class="card__label-phone"> · {{ t('about.dualDegree') }}</span>
+              </h3>
               <span class="card__pill">{{ t('about.dualDegree') }}</span>
             </div>
             <ul class="degrees">
@@ -54,6 +62,8 @@ const degrees = education.map((entry) => ({
                   <span class="degree__body">
                     <span class="degree__title">{{ degree.title }}</span>
                     <span class="degree__meta">{{ degree.meta }}</span>
+                    <span class="degree__title degree__title--phone">{{ degree.phoneTitle }}</span>
+                    <span class="degree__meta degree__meta--phone">{{ degree.phoneMeta }}</span>
                   </span>
                   <span class="degree__arrow" aria-hidden="true">→</span>
                 </button>
@@ -286,5 +296,163 @@ const degrees = education.map((entry) => ({
 .languages__note-icon {
   flex: 0 0 auto;
   margin-top: 2px;
+}
+
+/* Phone-only pieces */
+.about__phone-text,
+.card__label-phone,
+.degree__title--phone,
+.degree__meta--phone {
+  display: none;
+}
+
+/* ---- Phone (≤ 700px) — docs/PHONE_PART1.md §4 ---- */
+@media (max-width: 700px) {
+  .about__inner {
+    padding: 48px 20px;
+  }
+
+  .about__label {
+    margin-bottom: 18px;
+    font-size: var(--fs-label-sm);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .about__columns {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+  }
+
+  .about__text,
+  .about__cards {
+    flex: 0 0 auto;
+  }
+
+  .about__title {
+    margin-bottom: 18px;
+    font-size: 38px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  /* "Dual engineer" / "& entrepreneur" on two lines */
+  .about__accent {
+    display: block;
+    color: inherit;
+  }
+
+  .about__paragraph {
+    display: none;
+  }
+
+  .about__phone-text {
+    display: block;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--color-ink-2);
+  }
+
+  .about__phone-text + .about__phone-text {
+    margin-top: 12px;
+  }
+
+  .about__cards {
+    margin-top: 6px;
+    gap: 18px;
+  }
+
+  /* Education: outlined card, header on one line, full-width rows */
+  .card--education {
+    padding: 0;
+    border: 1px solid var(--color-line);
+    border-radius: 18px;
+    background: transparent;
+    overflow: hidden;
+  }
+
+  .card__header {
+    margin: 0;
+    padding: 14px 16px 6px;
+  }
+
+  .card__label {
+    font-size: 11px;
+  }
+
+  .card__label-phone {
+    display: inline;
+  }
+
+  .card__pill,
+  .degree__icon,
+  .degree__title:not(.degree__title--phone),
+  .degree__meta:not(.degree__meta--phone) {
+    display: none;
+  }
+
+  .degree {
+    padding: 0;
+  }
+
+  .degree + .degree {
+    border-top: 0;
+  }
+
+  .degree__button {
+    min-height: 64px;
+    padding: 10px 16px;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid var(--color-line-soft);
+    border-radius: 0;
+  }
+
+  .degree__button:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .degree__body {
+    flex: 1;
+    gap: 2px;
+  }
+
+  .degree__title--phone,
+  .degree__meta--phone {
+    display: block;
+  }
+
+  .degree__title--phone {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .degree__meta--phone {
+    margin: 0;
+    font-size: 13px;
+  }
+
+  .degree__arrow {
+    font-weight: 700;
+  }
+
+  /* Languages: header over a row of tiles, no footer line */
+  .card--languages {
+    padding: 16px;
+    border-radius: 18px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .card__label--fixed {
+    flex: 0 0 auto;
+  }
+
+  .languages__note {
+    display: none;
+  }
 }
 </style>

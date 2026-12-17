@@ -3,32 +3,32 @@
   "languages": [
     {
       "id": "en",
-      "en": "English"
+      "en": "inglés"
     },
     {
       "id": "ca",
-      "en": "Catalan"
+      "en": "catalán"
     },
     {
       "id": "es",
-      "en": "Spanish"
+      "en": "español"
     },
     {
       "id": "de",
-      "en": "German"
+      "en": "alemán"
     },
     {
       "id": "lt",
-      "en": "Lithuanian"
+      "en": "lituano"
     }
   ],
   "cefrNotes": {
-    "A1": "Beginner",
-    "A2": "Elementary",
-    "B1": "Intermediate",
-    "B2": "Upper intermediate",
-    "C1": "Advanced",
-    "C2": "Proficient",
-    "Native": "Mother tongue"
+    "A1": "Principiante",
+    "A2": "Elemental",
+    "B1": "Intermedio",
+    "B2": "Intermedio alto",
+    "C1": "Avanzado",
+    "C2": "Competente",
+    "Native": "Lengua materna"
   }
 }

@@ -1,69 +1,69 @@
 {
   "_comment": "Texts of src/assets/JSONs/projects/bsproof.json in \"es\". Translate the values only: ids, src and url are there to match items. Empty or missing = English. Lists of paragraphs can have any length and order. Run \"npm run i18n\" after changing the English file.",
   "title": "BSProof",
-  "tagline": "An app that grades how well a supplement works, based on scientific evidence.",
-  "summary": "An app that grades supplements on scientific evidence, cutting through the noise and confusion of buying them.",
-  "role": "Co-developer",
-  "context": "Erasmus for Young Entrepreneurs",
+  "tagline": "Una aplicación que califica lo bien que funciona un suplemento, a partir de la evidencia científica.",
+  "summary": "Una aplicación que califica los suplementos según la evidencia científica, para poner orden en el ruido y la confusión a la hora de comprarlos.",
+  "role": "Co-desarrollador",
+  "context": "Erasmus para Jóvenes Emprendedores",
   "overview": [
-    "Supplements are everywhere, and so is the confusion about which ones actually work. BSProof is an app that grades supplements, such as vitamin D or magnesium, on the scientific evidence behind them.",
-    "You take a photo of a supplement's label, and an algorithm reviews the research on it, grades how well it works and presents the result in a clear, structured way.",
-    "I helped build it with three entrepreneurship students from Lithuania and Azerbaijan, as part of the Erasmus for Young Entrepreneurs programme.",
-    "It showed me what developing and launching an app looks like from an entrepreneur's point of view, which is exactly what I'm now doing with BitSpace."
+    "Los suplementos están por todas partes, y también la confusión sobre cuáles funcionan de verdad. BSProof es una aplicación que califica los suplementos, como la vitamina D o el magnesio, según la evidencia científica que hay detrás.",
+    "Haces una foto de la etiqueta de un suplemento y un algoritmo revisa la investigación que hay sobre él, califica lo bien que funciona y te presenta el resultado de forma clara y estructurada.",
+    "Ayudé a construirla con tres estudiantes de emprendimiento de Lituania y Azerbaiyán, dentro del programa Erasmus para Jóvenes Emprendedores.",
+    "Me enseñó cómo es desarrollar y lanzar una aplicación desde el punto de vista de un emprendedor, que es exactamente lo que ahora hago con BitSpace."
   ],
   "media": [
     {
       "src": "/projects/bs-proof/computermenu.png",
-      "alt": "Landing page for the BSProof website",
-      "caption": "Landing page for the BSProof website"
+      "alt": "Página de inicio de la web de BSProof",
+      "caption": "Página de inicio de la web de BSProof"
     },
     {
       "src": "/projects/bs-proof/screenshots.png",
-      "alt": "Some screens of the app",
-      "caption": "Some screens of the BSProof app"
+      "alt": "Algunas pantallas de la aplicación",
+      "caption": "Algunas pantallas de la aplicación BSProof"
     },
     {
       "src": "/projects/bs-proof/josegon.jpg",
-      "alt": "Me at the Hackathon",
-      "caption": "Me at the Hackathon"
+      "alt": "Yo en el hackathon",
+      "caption": "Yo en el hackathon"
     }
   ],
   "highlights": [
     {
-      "label": "Scan",
-      "title": "Scan the supplement",
-      "text": "The user takes a photo of the supplement's label and the app extracts its ingredients."
+      "label": "Escanea",
+      "title": "Escanea el suplemento",
+      "text": "El usuario hace una foto de la etiqueta del suplemento y la aplicación extrae sus ingredientes."
     },
     {
-      "label": "Read",
-      "title": "Read the literature",
-      "text": "The algorithm searches papers and studies on the supplement and extracts their results."
+      "label": "Lee",
+      "title": "Lee la literatura",
+      "text": "El algoritmo busca artículos y estudios sobre el suplemento y extrae sus resultados."
     },
     {
-      "label": "Grade",
-      "title": "Grade the evidence",
-      "text": "Each result is graded on its outcome, its certainty and the credibility of the study behind it."
+      "label": "Califica",
+      "title": "Califica la evidencia",
+      "text": "Cada resultado se califica según su desenlace, su certeza y la credibilidad del estudio que hay detrás."
     },
     {
-      "label": "Present",
-      "title": "Present the verdict",
-      "text": "The data is filtered into a clear answer, so the user knows whether the supplement is likely to work."
+      "label": "Presenta",
+      "title": "Presenta el veredicto",
+      "text": "Los datos se filtran hasta llegar a una respuesta clara, para que el usuario sepa si es probable que el suplemento funcione."
     }
   ],
   "outcomes": [
     {
-      "value": "2nd place",
-      "label": "BioRed Hackathon, Lithuania"
+      "value": "2.º puesto",
+      "label": "Hackathon BioRed, Lituania"
     }
   ],
   "links": [
     {
       "url": "https://bs-proof-dashboard.vercel.app/",
-      "label": "BSProof web app"
+      "label": "Aplicación web de BSProof"
     },
     {
       "url": "https://github.com/IceFrosst/BS-PROOF",
-      "label": "GitHub repo"
+      "label": "Repositorio de GitHub"
     }
   ]
 }

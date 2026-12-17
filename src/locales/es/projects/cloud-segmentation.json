@@ -1,81 +1,81 @@
 {
   "_comment": "Texts of src/assets/JSONs/projects/cloud-segmentation.json in \"es\". Translate the values only: ids, src and url are there to match items. Empty or missing = English. Lists of paragraphs can have any length and order. Run \"npm run i18n\" after changing the English file.",
-  "title": "Cloud Segmentation",
-  "tagline": "A computer-vision model that maps thin, medium and thick clouds in satellite imagery, pixel by pixel.",
-  "summary": "A U-Net computer-vision model that segments cloud types in Sentinel-1 and Sentinel-2 satellite imagery.",
-  "role": "AI Developer Intern",
-  "context": "CVC · Talent Internships Program",
+  "title": "Segmentación de nubes",
+  "tagline": "Un modelo de visión por computador que cartografía nubes finas, medias y gruesas en imágenes de satélite, píxel a píxel.",
+  "summary": "Un modelo de visión por computador U-Net que segmenta los tipos de nubes en imágenes de satélite de Sentinel-1 y Sentinel-2.",
+  "role": "Desarrollador de IA en prácticas",
+  "context": "CVC · Programa Talent Internships",
   "overview": [
-    "I designed, prototyped and tested a computer-vision model that labels every pixel of a satellite image as clear sky, cloud (thin, medium or thick) or cloud shadow. It works on real Earth-observation data from Sentinel-2 (multispectral) and Sentinel-1 (radar).",
-    "It was my first time building an AI model end to end: preparing the data, designing the network, training it and measuring how well it works.",
-    "The model has clear limits. It struggled with rivers, lakes, pollution clouds, mountain shadows and, above all, fields?. Working out why it failed taught me as much as the results did."
+    "Diseñé, prototipé y probé un modelo de visión por computador que etiqueta cada píxel de una imagen de satélite como cielo despejado, nube (fina, media o gruesa) o sombra de nube. Funciona con datos reales de observación de la Tierra de Sentinel-2 (multiespectral) y Sentinel-1 (radar).",
+    "Fue la primera vez que construía un modelo de IA de principio a fin: preparar los datos, diseñar la red, entrenarla y medir lo bien que funciona.",
+    "El modelo tiene límites claros. Le costaron los ríos, los lagos, las nubes de contaminación, las sombras de las montañas y, sobre todo, los campos de cultivo. Descubrir por qué fallaba me enseñó tanto como los resultados."
   ],
   "media": [
     {
       "src": "/projects/cloud-segmentation/fotoOutput1.png",
-      "alt": "Satellite image, ground-truth cloud mask and the model's prediction, side by side",
-      "caption": "Sample 1 — RGB · ground truth · prediction"
+      "alt": "Imagen de satélite, máscara de nubes de referencia y predicción del modelo, una al lado de la otra",
+      "caption": "Muestra 1 — RGB · referencia · predicción"
     },
     {
       "src": "/projects/cloud-segmentation/fotoOutput2.png",
-      "alt": "Satellite image, ground-truth cloud mask and the model's prediction, side by side",
-      "caption": "Sample 2 — RGB · ground truth · prediction"
+      "alt": "Imagen de satélite, máscara de nubes de referencia y predicción del modelo, una al lado de la otra",
+      "caption": "Muestra 2 — RGB · referencia · predicción"
     },
     {
       "src": "/projects/cloud-segmentation/fotoOutput3.png",
-      "alt": "Satellite image, ground-truth cloud mask and the model's prediction, side by side",
-      "caption": "Sample 3 — RGB · ground truth · prediction"
+      "alt": "Imagen de satélite, máscara de nubes de referencia y predicción del modelo, una al lado de la otra",
+      "caption": "Muestra 3 — RGB · referencia · predicción"
     },
     {
       "src": "/projects/cloud-segmentation/fotoOutput4.png",
-      "alt": "Satellite image, ground-truth cloud mask and the model's prediction, side by side",
-      "caption": "Sample 4 — RGB · ground truth · prediction"
+      "alt": "Imagen de satélite, máscara de nubes de referencia y predicción del modelo, una al lado de la otra",
+      "caption": "Muestra 4 — RGB · referencia · predicción"
     },
     {
       "src": "/projects/cloud-segmentation/fotoOutput5.png",
-      "alt": "Satellite image, ground-truth cloud mask and the model's prediction, side by side",
-      "caption": "Sample 5 — RGB · ground truth · prediction"
+      "alt": "Imagen de satélite, máscara de nubes de referencia y predicción del modelo, una al lado de la otra",
+      "caption": "Muestra 5 — RGB · referencia · predicción"
     },
     {
       "src": "/projects/cloud-segmentation/Model_field_error.png",
-      "alt": "Satellite image, ground-truth cloud mask and the model's prediction, side by side",
-      "caption": "Sample 6 — RGB · ground truth · prediction - Model prediction error on a field"
+      "alt": "Imagen de satélite, máscara de nubes de referencia y predicción del modelo, una al lado de la otra",
+      "caption": "Muestra 6 — RGB · referencia · predicción - Error de predicción del modelo en un campo"
     }
   ],
   "highlights": [
     {
-      "label": "Data",
-      "title": "Prepare the data",
-      "text": "Real satellite imagery from Sentinel-2 (multispectral) and Sentinel-1 (radar), paired with ground-truth cloud masks."
+      "label": "Datos",
+      "title": "Prepara los datos",
+      "text": "Imágenes de satélite reales de Sentinel-2 (multiespectral) y Sentinel-1 (radar), emparejadas con máscaras de nubes de referencia."
     },
     {
-      "label": "Model",
-      "title": "Design the network",
-      "text": "A convolutional neural network (CNN) with a U-Net architecture, built for pixel-by-pixel segmentation."
+      "label": "Modelo",
+      "title": "Diseña la red",
+      "text": "Una red neuronal convolucional (CNN) con arquitectura U-Net, pensada para la segmentación píxel a píxel."
     },
     {
-      "label": "Training",
-      "title": "Train & evaluate",
-      "text": "Trained the model and iteratively improved its predictions against the ground truth."
+      "label": "Entrenamiento",
+      "title": "Entrena y evalúa",
+      "text": "Entrené el modelo y mejoré sus predicciones de forma iterativa, comparándolas con la referencia."
     },
     {
-      "label": "Handover",
-      "title": "Document it",
-      "text": "Documented the whole pipeline so others can run the model and build on it."
+      "label": "Traspaso",
+      "title": "Documéntalo",
+      "text": "Documenté todo el flujo de trabajo para que otros puedan ejecutar el modelo y seguir construyendo sobre él."
     }
   ],
   "links": [
     {
       "url": "/projects/cloud-segmentation/Jans_Report.pdf",
-      "label": "Project report"
+      "label": "Memoria del proyecto"
     },
     {
       "url": "/projects/cloud-segmentation/My_experience_as_an_intern_of_the_Rosa_Sensat_internship.pdf",
-      "label": "My internship experience"
+      "label": "Mi experiencia como becario"
     },
     {
       "url": "https://lnkd.in/p/dV7qfUCF",
-      "label": "LinkedIn post"
+      "label": "Publicación de LinkedIn"
     }
   ]
 }

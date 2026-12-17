@@ -1,62 +1,62 @@
 {
   "_comment": "Texts of src/assets/JSONs/projects/mobile-connection-fgc.json in \"es\". Translate the values only: ids, src and url are there to match items. Empty or missing = English. Lists of paragraphs can have any length and order. Run \"npm run i18n\" after changing the English file.",
   "title": "Mobile Connection FGC",
-  "tagline": "An app that records your mobile connectivity on the train and correlates it with FGC stations.",
-  "summary": "A hackathon project that maps mobile connectivity along the FGC train lines, using an app that records it during the trip.",
-  "role": "Developer",
-  "context": "UAB The Hack hackathon",
+  "tagline": "Una aplicación que registra la conectividad móvil en el tren y la relaciona con las estaciones de FGC.",
+  "summary": "Un proyecto de hackathon que mapea la conectividad móvil de las líneas de tren de FGC, con una aplicación que la registra durante el viaje.",
+  "role": "Desarrollador",
+  "context": "Hackathon UAB The Hack",
   "overview": [
-    "We wanted to map the mobile connectivity along the FGC train lines in Catalonia.",
-    "Our solution has two parts: an app that users carry with them and that records their connectivity during the trip, and a backend that plots the data and correlates it across all users and stations.",
-    "We built it at the UAB The Hack hackathon in under 24 hours, and we also tested it in real conditions on the first trains of the morning."
+    "Queríamos mapear la conectividad móvil de las líneas de tren de FGC en Cataluña.",
+    "Nuestra solución tiene dos partes: una aplicación que los usuarios llevan encima y que registra su conectividad durante el viaje, y un backend que representa los datos en gráficas y los correlaciona entre todos los usuarios y todas las estaciones.",
+    "Lo construimos en el hackathon UAB The Hack en menos de 24 horas, y además lo probamos en condiciones reales en los primeros trenes de la mañana."
   ],
   "media": [
     {
       "src": "/projects/mobile-connection-fgc/screenshots.png",
-      "alt": "Screenshots from the app",
-      "caption": "The app"
+      "alt": "Capturas de pantalla de la aplicación",
+      "caption": "La aplicación"
     },
     {
       "src": "/projects/mobile-connection-fgc/plot1.jpg",
-      "alt": "Connectivity plot 1",
-      "caption": "Connectivity plot UAB → Sabadell"
+      "alt": "Gráfica de conectividad 1",
+      "caption": "Gráfica de conectividad UAB → Sabadell"
     },
     {
       "src": "/projects/mobile-connection-fgc/plot2.jpg",
-      "alt": "Connectivity plot 2",
-      "caption": "Connectivity plot Mira-Sol → Terrassa"
+      "alt": "Gráfica de conectividad 2",
+      "caption": "Gráfica de conectividad Mira-sol → Terrassa"
     }
   ],
   "highlights": [
     {
-      "label": "Board",
-      "title": "Hop on a train",
-      "text": "Pick your line, board at any station, mark it in the app and start recording."
+      "label": "Sube",
+      "title": "Súbete a un tren",
+      "text": "Elige tu línea, sube en cualquier estación, márcalo en la aplicación y empieza a grabar."
     },
     {
-      "label": "Record",
-      "title": "Record the trip",
-      "text": "The app logs your internet connection throughout the whole journey."
+      "label": "Graba",
+      "title": "Graba el viaje",
+      "text": "La aplicación registra tu conexión a internet durante todo el trayecto."
     },
     {
-      "label": "Process",
-      "title": "Process the data",
-      "text": "Python scripts match every recording to the stations it passed."
+      "label": "Procesa",
+      "title": "Procesa los datos",
+      "text": "Unos scripts en Python asocian cada grabación con las estaciones por las que ha pasado."
     },
     {
-      "label": "Results",
-      "title": "See the results",
-      "text": "The results are shown as plots of connectivity along the line."
+      "label": "Resultados",
+      "title": "Mira los resultados",
+      "text": "Los resultados se muestran en gráficas de la conectividad a lo largo de la línea."
     }
   ],
   "links": [
     {
       "url": "https://lnkd.in/p/dM29aN7p",
-      "label": "LinkedIn Post"
+      "label": "Publicación de LinkedIn"
     },
     {
       "url": "https://github.com/GeriiGarcia/Mobile_Connection_FGC",
-      "label": "GitHub repo"
+      "label": "Repositorio de GitHub"
     }
   ]
 }

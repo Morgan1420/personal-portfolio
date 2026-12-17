@@ -1,84 +1,84 @@
 {
   "_comment": "Texts of src/assets/JSONs/projects/sumo-robot.json in \"es\". Translate the values only: ids, src and url are there to match items. Empty or missing = English. Lists of paragraphs can have any length and order. Run \"npm run i18n\" after changing the English file.",
   "title": "Sumo Robot",
-  "tagline": "An autonomous robot built to fight sumo battles at the AESSBOT26 competition, designed end to end from hardware to software.",
-  "summary": "A sumo-fighting robot my brother and I designed and built from scratch for the AESSBOT26 competition.",
+  "tagline": "Un robot autónomo construido para librar combates de sumo en la competición AESSBOT26, diseñado de principio a fin, del hardware al software.",
+  "summary": "Un robot de sumo que mi hermano y yo diseñamos y construimos desde cero para la competición AESSBOT26.",
   "role": "Maker",
   "context": "AESSBOT26",
   "overview": [
-    "My brother and I joined the AESSBOT26 robot-sumo competition to test our skills in autonomous embedded-system design.",
-    "We built the robot from the ground up, from the 3D design to the fighting algorithm. The main challenge was following all the competition rules while staying competitive.",
-    "We went in expecting to do badly, so winning 3 of our 4 battles was a surprise. In the final battle royale, however, we lost quite spectacularly.",
-    "What I enjoyed most was not the fighting, but building the robot with my brother. It was our first project together, and I loved every second of it."
+    "Mi hermano y yo nos apuntamos a la competición de robots de sumo AESSBOT26 para poner a prueba nuestras habilidades en diseño de sistemas embebidos autónomos.",
+    "Construimos el robot desde cero, del diseño 3D al algoritmo de lucha. El principal reto fue cumplir todas las normas de la competición sin perder competitividad.",
+    "Fuimos esperando hacerlo mal, así que ganar 3 de nuestros 4 combates fue una sorpresa. Eso sí, en la batalla final, todos contra todos, perdimos de forma bastante espectacular.",
+    "Lo que más disfruté no fue luchar, sino construir el robot con mi hermano. Fue nuestro primer proyecto juntos y disfruté cada segundo."
   ],
   "media": [
     {
       "src": "/projects/sumo-robot/robbie.jpg",
-      "alt": "La Cucaracha, our sumo robot",
-      "caption": "La Cucaracha, our sumo robot"
+      "alt": "La Cucaracha, nuestro robot de sumo",
+      "caption": "La Cucaracha, nuestro robot de sumo"
     },
     {
       "url": "https://youtube.com/shorts/15IZqgunTEk?feature=share",
-      "alt": "La Cucaracha vs PipInstallIA",
-      "caption": "La Cucaracha vs PipInstallIA"
+      "alt": "La Cucaracha contra PipInstallIA",
+      "caption": "La Cucaracha contra PipInstallIA"
     },
     {
       "url": "https://youtube.com/shorts/lEoz69q3Gwo?feature=share",
-      "alt": "La Cucaracha vs ASHFU",
-      "caption": "La Cucaracha vs ASHFU"
+      "alt": "La Cucaracha contra ASHFU",
+      "caption": "La Cucaracha contra ASHFU"
     },
     {
       "url": "https://youtube.com/shorts/URLZ7TAVjys?feature=share",
-      "alt": "La Cucaracha vs Payo Industries",
-      "caption": "La Cucaracha vs Payo Industries"
+      "alt": "La Cucaracha contra Payo Industries",
+      "caption": "La Cucaracha contra Payo Industries"
     },
     {
       "url": "https://youtube.com/shorts/P-AKG43XgLk?feature=share",
-      "alt": "La Cucaracha vs Bobobot",
-      "caption": "La Cucaracha vs Bobobot"
+      "alt": "La Cucaracha contra Bobobot",
+      "caption": "La Cucaracha contra Bobobot"
     },
     {
       "src": "/projects/sumo-robot/robbie_manssoldant.jpg",
-      "alt": "Assembling the robot's components",
-      "caption": "Assembling the robot"
+      "alt": "Montando los componentes del robot",
+      "caption": "Montando el robot"
     },
     {
       "src": "/projects/sumo-robot/robie_push.jpg",
-      "alt": "La Cucaracha pushing PipInstallIA",
-      "caption": "La Cucaracha pushing PipInstallIA"
+      "alt": "La Cucaracha empujando a PipInstallIA",
+      "caption": "La Cucaracha empujando a PipInstallIA"
     }
   ],
   "highlights": [
     {
-      "label": "Scan",
-      "title": "Search for the opponent",
-      "text": "As soon as the fight starts, the robot spins as fast as it can to look for its opponent."
+      "label": "Rastreo",
+      "title": "Busca al oponente",
+      "text": "En cuanto empieza el combate, el robot gira lo más rápido que puede para buscar a su oponente."
     },
     {
-      "label": "Lock on",
-      "title": "Lock on to the target",
-      "text": "Detect and lock on to the opponent using ultrasonic sensors."
+      "label": "Fijación",
+      "title": "Fija el objetivo",
+      "text": "Detecta al oponente y lo fija como objetivo con sensores de ultrasonidos."
     },
     {
-      "label": "Ram",
-      "title": "Push it out of the ring",
-      "text": "Once locked on, the robot rams the opponent at full speed until it is out of the ring."
+      "label": "Embestida",
+      "title": "Sácalo del ring",
+      "text": "Una vez fijado el objetivo, el robot embiste al oponente a toda velocidad hasta sacarlo del ring."
     }
   ],
   "outcomes": [
     {
       "value": "3/4",
-      "label": "Battles won"
+      "label": "Combates ganados"
     }
   ],
   "links": [
     {
       "url": "https://lnkd.in/p/dTBa8iR2",
-      "label": "LinkedIn post"
+      "label": "Publicación de LinkedIn"
     },
     {
       "url": "https://github.com/Morgan1420/Robbie",
-      "label": "GitHub repo"
+      "label": "Repositorio de GitHub"
     }
   ]
 }

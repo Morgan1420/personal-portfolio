@@ -17,9 +17,10 @@ Possibles millores
   - [x] Make languake skills section also change the language
   - [x] Open the site in the browser's language; `?lang=ca` links to share a language
 - Make the app for phones (claude designs help)
+  - [x] Part 1: navbar + menu, photo hero, About (docs/PHONE_PART1.md) — phone About shows the first and last paragraphs
 - Small tweaks:
   - [x] New JM logo in the navbar and as the favicon
-  - Contact section from the hero (and all others) should move to contact section at the end
+  - [x] Contact section from the hero (and all others) should move to contact section at the end — hero Contact me now goes to #contact (desktop and phone)
   - [~] Change CV file per language — Catalan and English wired; Spanish uses the English one until CV_JanMoran_Es.pdf is in src/assets
   - [x] On the project pop ups and others, make the month say "month" or "months" instead of "mos". (the timeline keeps "mos": no room there)
   - [x] Education from the "about me" section should also point to the education pop up, let's add a small arrow on the right og them and a very slight on hover animation (the arrow moves a bit to the right and that's it).

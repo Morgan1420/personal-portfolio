@@ -3,111 +3,111 @@
   "skills": [
     {
       "name": "MATLAB",
-      "note": "Used throughout my degrees, and for the Musical Model CNN."
+      "note": "Usado a lo largo de mis grados, y para la CNN del Modelo musical."
     },
     {
       "name": "React Native",
-      "note": "Used to build the BitSpace app."
+      "note": "Usado para construir la app de BitSpace."
     },
     {
       "name": "Hardware design & prototyping",
-      "note": "From projects like the antenna rotator, the sumo robot and Connect 4 Support."
+      "note": "De proyectos como el rotador de antena, el robot de sumo y Connect 4 Support."
     },
     {
       "name": "ESP32",
-      "note": "[Which project or course?]"
+      "note": "[¿En qué proyecto o asignatura?]"
     },
     {
       "name": "Ethical hacking",
-      "note": "[Where did you learn it?]"
+      "note": "[¿Dónde lo aprendiste?]"
     },
     {
       "name": "Electronics",
-      "note": "Telecommunications Engineering, UAB."
+      "note": "Ingeniería de Telecomunicaciones, UAB."
     },
     {
       "name": "Analog electronics",
-      "note": "Telecommunications Engineering, UAB."
+      "note": "Ingeniería de Telecomunicaciones, UAB."
     },
     {
       "name": "Circuit design",
-      "note": "Telecommunications Engineering, UAB."
+      "note": "Ingeniería de Telecomunicaciones, UAB."
     },
     {
       "name": "Filter design",
-      "note": "Telecommunications Engineering, UAB."
+      "note": "Ingeniería de Telecomunicaciones, UAB."
     },
     {
       "name": "Op-amp circuits",
-      "note": "Telecommunications Engineering, UAB."
+      "note": "Ingeniería de Telecomunicaciones, UAB."
     },
     {
       "name": "Modulation",
-      "note": "Telecommunications Engineering, UAB."
+      "note": "Ingeniería de Telecomunicaciones, UAB."
     },
     {
       "name": "RF electronics",
-      "note": "Telecommunications Engineering, UAB."
+      "note": "Ingeniería de Telecomunicaciones, UAB."
     },
     {
       "name": "Microelectronics",
-      "note": "Telecommunications Engineering, UAB."
+      "note": "Ingeniería de Telecomunicaciones, UAB."
     },
     {
       "name": "Transmission-line theory",
-      "note": "Telecommunications Engineering, UAB."
+      "note": "Ingeniería de Telecomunicaciones, UAB."
     },
     {
       "name": "Electromagnetism",
-      "note": "Telecommunications Engineering, UAB."
+      "note": "Ingeniería de Telecomunicaciones, UAB."
     },
     {
       "name": "Fourier analysis",
-      "note": "Telecommunications Engineering, UAB."
+      "note": "Ingeniería de Telecomunicaciones, UAB."
     },
     {
       "name": "Algorithms",
-      "note": "Computer Engineering, UAB."
+      "note": "Ingeniería Informática, UAB."
     },
     {
       "name": "Computer architecture",
-      "note": "Computer Engineering, UAB."
+      "note": "Ingeniería Informática, UAB."
     },
     {
       "name": "Parallel programming",
-      "note": "Computer Engineering, UAB."
+      "note": "Ingeniería Informática, UAB."
     },
     {
       "name": "Code optimisation",
-      "note": "Computer Engineering, UAB."
+      "note": "Ingeniería Informática, UAB."
     },
     {
       "name": "OpenMP",
-      "note": "Computer Engineering, UAB."
+      "note": "Ingeniería Informática, UAB."
     },
     {
       "name": "MPI",
-      "note": "Computer Engineering, UAB."
+      "note": "Ingeniería Informática, UAB."
     },
     {
       "name": "CUDA (basic)",
-      "note": "Computer Engineering, UAB."
+      "note": "Ingeniería Informática, UAB."
     },
     {
       "name": "Databases",
-      "note": "Computer Engineering, UAB."
+      "note": "Ingeniería Informática, UAB."
     },
     {
       "name": "Neural networks",
-      "note": "Computer Engineering and Telecommunications Engineering, UAB."
+      "note": "Ingeniería Informática e Ingeniería de Telecomunicaciones, UAB."
     },
     {
       "name": "Artificial intelligence",
-      "note": "Computer Engineering, UAB."
+      "note": "Ingeniería Informática, UAB."
     },
     {
       "name": "MVP launching",
-      "note": "Launching BitSpace."
+      "note": "Lanzamiento de BitSpace."
     }
   ]
 }

@@ -1,64 +1,64 @@
 {
   "_comment": "Texts of src/assets/JSONs/projects/menshen.json in \"es\". Translate the values only: ids, src and url are there to match items. Empty or missing = English. Lists of paragraphs can have any length and order. Run \"npm run i18n\" after changing the English file.",
   "title": "Menshen Machine",
-  "tagline": "A plan to join provider-shared and factory-owned machine sensors in a single network.",
-  "summary": "A plan to bring together the sensors that machine providers share with a factory and the ones the factory adds itself. Built for Menshen Iber at Innovation Day, where it won first prize.",
-  "role": "Co-designer",
+  "tagline": "Un plan para unir en una sola red los sensores de máquina compartidos por el proveedor y los propios de la fábrica.",
+  "summary": "Un plan para reunir los sensores que los proveedores de maquinaria comparten con una fábrica y los que la fábrica añade por su cuenta. Hecho para Menshen Iber en el Innovation Day, donde ganó el primer premio.",
+  "role": "Co-diseñador",
   "context": "Innovation Day",
   "overview": [
-    "Factory machines usually come with sensors that both the factory and the machine provider can access. Although it is known for factories to add their own sensors too.",
-    "We were asked to bring both sets of sensors together, keeping in mind privacy, data storage and the future integration of a model that predicts machine failures over time.",
-    "We developed it for Innovation Day in Molins de Rei, for the company Menshen Iber. We pitched it as best we could and won first prize."
+    "Las máquinas de una fábrica suelen incluir sensores a los que pueden acceder tanto la fábrica como el proveedor de la máquina. Aunque también es habitual que las fábricas añadan sus propios sensores.",
+    "Nos pidieron unir ambos grupos de sensores, teniendo en cuenta la privacidad, el almacenamiento de datos y la futura integración de un modelo que prediga las averías de las máquinas con el tiempo.",
+    "Lo desarrollamos para el Innovation Day en Molins de Rei, para la empresa Menshen Iber. Lo presentamos lo mejor que supimos y ganamos el primer premio."
   ],
   "media": [
     {
       "src": "/projects/menshen/winners.jpg",
-      "alt": "The team with the Innovation Day award",
-      "caption": "Our team at the Innovation Day award ceremony"
+      "alt": "El equipo con el premio del Innovation Day",
+      "caption": "Nuestro equipo en la ceremonia de entrega de premios del Innovation Day"
     },
     {
       "src": "/projects/menshen/diagram.png",
-      "alt": "First sketches of the network diagram",
-      "caption": "First sketches of the network diagram"
+      "alt": "Primeros bocetos del diagrama de la red",
+      "caption": "Primeros bocetos del diagrama de la red"
     },
     {
       "src": "/projects/menshen/working.jpg",
-      "alt": "Brainstorming",
-      "caption": "Brainstorming"
+      "alt": "Haciendo una lluvia de ideas",
+      "caption": "Lluvia de ideas"
     }
   ],
   "highlights": [
     {
-      "label": "Visit",
-      "title": "Visit the plant",
-      "text": "We visited Menshen Iber's plant in Molins de Rei to see its machines and needs."
+      "label": "Visita",
+      "title": "Visita la planta",
+      "text": "Visitamos la planta de Menshen Iber en Molins de Rei para ver sus máquinas y sus necesidades."
     },
     {
-      "label": "Interview",
-      "title": "Ask the experts",
-      "text": "We asked experienced professors how they would tackle the problem."
+      "label": "Entrevista",
+      "title": "Pregunta a los expertos",
+      "text": "Preguntamos a profesores con experiencia cómo abordarían el problema."
     },
     {
-      "label": "Connect",
-      "title": "Connect the machines",
-      "text": "A network design linking every machine to one server, built around the company's requirements."
+      "label": "Conecta",
+      "title": "Conecta las máquinas",
+      "text": "Un diseño de red que conecta todas las máquinas a un único servidor, construido en torno a los requisitos de la empresa."
     },
     {
-      "label": "Predict",
-      "title": "Prepare for prediction",
-      "text": "We planned the data collection for a model that predicts when components need replacing."
+      "label": "Predice",
+      "title": "Prepara la predicción",
+      "text": "Planificamos la recogida de datos para un modelo que predice cuándo hay que sustituir los componentes."
     }
   ],
   "outcomes": [
     {
-      "value": "1st place",
-      "label": "Best innovation project of the university community, Innovation Day 2024"
+      "value": "1.er puesto",
+      "label": "Mejor proyecto de innovación de la comunidad universitaria, Innovation Day 2024"
     }
   ],
   "links": [
     {
       "url": "https://lnkd.in/p/dtQetz-i",
-      "label": "LinkedIn post"
+      "label": "Publicación de LinkedIn"
     }
   ]
 }

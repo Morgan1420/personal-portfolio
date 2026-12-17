@@ -1,64 +1,64 @@
 {
   "_comment": "Texts of src/assets/JSONs/projects/signal-processing-ui.json in \"es\". Translate the values only: ids, src and url are there to match items. Empty or missing = English. Lists of paragraphs can have any length and order. Run \"npm run i18n\" after changing the English file.",
   "title": "Signal Processing UI",
-  "tagline": "A web app that lets researchers run each other's signal-processing scripts straight from the browser, with no installs and no setup.",
-  "summary": "A single web interface that lets the research team use each other's signal-processing scripts without installing anything or untangling someone else's code.",
-  "role": "Junior Engineer",
-  "context": "IEEC · SPCOMNAV research team",
+  "tagline": "Una aplicación web que permite a los investigadores ejecutar los scripts de procesamiento de señal de sus compañeros directamente desde el navegador, sin instalaciones ni configuración.",
+  "summary": "Una única interfaz web que permite al equipo de investigación usar los scripts de procesamiento de señal de los demás sin instalar nada ni tener que descifrar el código de otra persona.",
+  "role": "Ingeniero junior",
+  "context": "IEEC · equipo de investigación SPCOMNAV",
   "overview": [
-    "In research, nobody wants to reinvent the wheel. But reusing someone else's signal-processing code is hard: it's intricate, and getting it to run on your own machine is often a project in itself.",
-    "Before this, the team shared code as .zip files over Teams or through GitHub repos, and every colleague had to set it up from scratch.",
-    "I built a web app where anyone on the team can run a colleague's scripts through a simple form and see the results, with no installation and no need to read the code. It covers the team's GNSS and LEO PNT (positioning, navigation and timing) processing.",
-    "I developed it alongside my studies and presented it as a poster at the IEEC Forum. It also opened the door to more responsibility on later projects."
+    "En investigación, nadie quiere reinventar la rueda. Pero reutilizar el código de procesamiento de señal de otra persona es difícil: es intrincado, y hacerlo funcionar en tu propio ordenador suele ser un proyecto en sí mismo.",
+    "Antes de esto, el equipo compartía el código en archivos .zip por Teams o mediante repositorios de GitHub, y cada compañero tenía que configurarlo desde cero.",
+    "Construí una aplicación web donde cualquier persona del equipo puede ejecutar los scripts de un compañero a través de un formulario sencillo y ver los resultados, sin instalar nada y sin necesidad de leer el código. Cubre el procesamiento del equipo en GNSS y LEO PNT (posicionamiento, navegación y tiempo).",
+    "La desarrollé a la vez que mis estudios y la presenté como póster en el Foro del IEEC. Además, me abrió la puerta a asumir más responsabilidad en proyectos posteriores."
   ],
   "media": [
     {
       "src": "/projects/signal-processing-ui/GNSSResults.png",
-      "alt": "The GNSS results page of the web app",
-      "caption": "GNSS results page"
+      "alt": "La página de resultados GNSS de la aplicación web",
+      "caption": "Página de resultados GNSS"
     },
     {
       "url": "https://www.youtube.com/watch?v=1nLmzI2GYyM",
-      "alt": "Screen recording: filling in the GNSS processing form",
-      "caption": "GNSS form — walkthrough"
+      "alt": "Grabación de pantalla: rellenando el formulario de procesamiento GNSS",
+      "caption": "Formulario GNSS — demostración"
     },
     {
       "url": "https://www.youtube.com/watch?v=o3qqPV4j-SU",
-      "alt": "Screen recording: exploring the GNSS results",
-      "caption": "GNSS results — walkthrough"
+      "alt": "Grabación de pantalla: explorando los resultados GNSS",
+      "caption": "Resultados GNSS — demostración"
     },
     {
       "url": "https://www.youtube.com/watch?v=6eCRlbVYHbM",
-      "alt": "Screen recording: filling in the LEO processing form",
-      "caption": "LEO form — walkthrough"
+      "alt": "Grabación de pantalla: rellenando el formulario de procesamiento LEO",
+      "caption": "Formulario LEO — demostración"
     },
     {
       "url": "https://www.youtube.com/watch?v=ct52ZKiUkoA",
-      "alt": "Screen recording: exploring the LEO results",
-      "caption": "LEO results — walkthrough"
+      "alt": "Grabación de pantalla: explorando los resultados LEO",
+      "caption": "Resultados LEO — demostración"
     }
   ],
   "highlights": [
     {
-      "label": "Share",
-      "title": "Add your scripts",
-      "text": "Researchers plug their scripts into the tool so the whole team can use them."
+      "label": "Comparte",
+      "title": "Añade tus scripts",
+      "text": "Los investigadores conectan sus scripts a la herramienta para que todo el equipo pueda usarlos."
     },
     {
-      "label": "Run",
-      "title": "Use anyone's scripts",
-      "text": "Run a colleague's code as a black box: fill in a form, with no installs and no setup."
+      "label": "Ejecuta",
+      "title": "Usa los scripts de cualquiera",
+      "text": "Ejecuta el código de un compañero como una caja negra: rellena un formulario, sin instalaciones ni configuración."
     },
     {
-      "label": "Results",
-      "title": "See the results",
-      "text": "Outputs appear right in the browser, from positions on a map to plots, ready to explore."
+      "label": "Resultados",
+      "title": "Mira los resultados",
+      "text": "Los resultados aparecen directamente en el navegador, desde posiciones en un mapa hasta gráficas, listos para explorar."
     }
   ],
   "links": [
     {
       "url": "/projects/signal-processing-ui/IEEC_Forum_póster_Jan.pdf",
-      "label": "IEEC Forum poster"
+      "label": "Póster del Foro del IEEC"
     }
   ]
 }

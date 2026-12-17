@@ -1,64 +1,64 @@
 {
   "_comment": "Texts of src/assets/JSONs/projects/connect-4-support.json in \"es\". Translate the values only: ids, src and url are there to match items. Empty or missing = English. Lists of paragraphs can have any length and order. Run \"npm run i18n\" after changing the English file.",
   "title": "Connect 4 Support",
-  "tagline": "An automated structure that drops the Connect 4 pieces into the board for you, so you don't have to.",
-  "summary": "A university project where four of us built an automated structure that drops Connect 4 pieces for you, running on an NXP FRDM-MCXA153 microcontroller board.",
-  "role": "Co-Maker",
-  "context": "University project",
+  "tagline": "Una estructura automatizada que deja caer las fichas del Conecta 4 en el tablero por ti, para que no tengas que hacerlo tú.",
+  "summary": "Un proyecto universitario en el que cuatro personas construimos una estructura automatizada que deja caer las fichas del Conecta 4 por ti, controlada por una placa de microcontrolador NXP FRDM-MCXA153.",
+  "role": "Co-maker",
+  "context": "Proyecto universitario",
   "overview": [
-    "A university project got a little out of hand: along with three classmates, I prototyped a 3D structure that selects Connect 4 pieces and drops them into the board.",
-    "The goal of the course was to learn how microcontrollers talk to the world, using communication protocols and peripherals (UART, I2C, SPI, GPIO) on an NXP FRDM-MCXA153 board.",
-    "My main takeaway is how much there is to learn in embedded systems, and that I want to continue doing projects like this."
+    "Un proyecto universitario se nos fue un poco de las manos: junto con tres compañeros de clase, prototipé una estructura 3D que selecciona las fichas del Conecta 4 y las deja caer en el tablero.",
+    "El objetivo de la asignatura era aprender cómo se comunican los microcontroladores con el mundo, usando protocolos de comunicación y periféricos (UART, I2C, SPI, GPIO) en una placa NXP FRDM-MCXA153.",
+    "Lo que más me llevo es la cantidad de cosas que hay por aprender en sistemas embebidos, y que quiero seguir haciendo proyectos como este."
   ],
   "media": [
     {
       "url": "https://youtu.be/3RhGnsiJbT8",
-      "alt": "The Connect 4 structure dropping pieces",
-      "caption": "A trial run of the structure"
+      "alt": "La estructura del Conecta 4 dejando caer fichas",
+      "caption": "Una prueba de la estructura"
     },
     {
       "src": "/projects/connect4/connecta.webp",
-      "alt": "Photo of the Connect 4 Structure",
-      "caption": "Photo of the Connect 4 Structure"
+      "alt": "Foto de la estructura del Conecta 4",
+      "caption": "Foto de la estructura del Conecta 4"
     },
     {
       "src": "/projects/connect4/diagram.png",
-      "alt": "Work diagram of the Connect 4 structure",
-      "caption": "Work diagram of the structure"
+      "alt": "Diagrama de funcionamiento de la estructura del Conecta 4",
+      "caption": "Diagrama de funcionamiento de la estructura"
     }
   ],
   "highlights": [
     {
-      "label": "Read",
-      "title": "Read the user's input",
-      "text": "From a button panel, players can move the column, drop a piece or restart the game."
+      "label": "Lee",
+      "title": "Lee la entrada del usuario",
+      "text": "Desde un panel de botones, los jugadores pueden mover la columna, dejar caer una ficha o reiniciar la partida."
     },
     {
-      "label": "Move",
-      "title": "Move the arm",
-      "text": "A stepper motor moves the arm along the board, and a microswitch stops it from going past its limits."
+      "label": "Mueve",
+      "title": "Mueve el brazo",
+      "text": "Un motor paso a paso mueve el brazo a lo largo del tablero, y un microinterruptor impide que se salga de sus límites."
     },
     {
-      "label": "Drop",
-      "title": "Select and drop the piece",
-      "text": "A small servo picks the disc of the right player and drops it into the arm."
+      "label": "Suelta",
+      "title": "Selecciona y suelta la ficha",
+      "text": "Un pequeño servo coge la ficha del jugador al que le toca y la deja caer en el brazo."
     },
     {
-      "label": "Control",
-      "title": "Run the game logic",
-      "text": "It keeps track of whose turn it is and the state of the game, so the players don't have to."
+      "label": "Controla",
+      "title": "Ejecuta la lógica del juego",
+      "text": "Lleva la cuenta de a quién le toca y del estado de la partida, para que los jugadores no tengan que hacerlo."
     }
   ],
   "outcomes": [
     {
       "value": "10/10",
-      "label": "Project grade"
+      "label": "Nota final del proyecto"
     }
   ],
   "links": [
     {
       "url": "https://github.com/aleixJ/Connect_4_frdmmcxa153",
-      "label": "GitHub repo"
+      "label": "Repositorio de GitHub"
     }
   ]
 }

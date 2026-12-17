@@ -41,6 +41,7 @@ Never run `wrangler deploy`, `wrangler secret …` or anything that logs into Cl
 | Education pop-up (data, behaviour) | `docs/EDUCATION_POPUP.md` |
 | Experience pop-up (data schema, behaviour) | `docs/EXPERIENCE_POPUP.md` |
 | Projects section | `docs/PROJECTS_SECTION.md` |
+| Phone layout (part 1: navbar, menu, hero, About) | `docs/PHONE_PART1.md`; refs `docs/design-reference/PhoneHome.dc.html`, `PhoneMenu.dc.html` |
 | Content data | `src/assets/JSONs/experience.json` (work boxes + experience pop-ups), `src/assets/JSONs/education.json` (degrees: timeline lanes, About, education pop-ups), `src/assets/JSONs/projects/<id>.json` (one per project), `src/assets/JSONs/achievements.json`, `src/assets/JSONs/skills.json`, `src/assets/JSONs/languages.json` |
 | Achievements section | `docs/ACHIEVEMENTS_SECTION.md` |
 | Skills section | `docs/SKILLS_SECTION.md` |
@@ -79,7 +80,7 @@ src/
   assets/
     images/  JSONs/  CV_JanMoran_En.pdf  CV_JanMoran_Ca.pdf  hero.png
   components/
-    layout/    NavBar.vue  LanguagePicker.vue  LanguageNotice.vue  SiteFooter.vue
+    layout/    NavBar.vue  PhoneMenu.vue  LanguagePicker.vue  LanguageNotice.vue  SiteFooter.vue
     about/     LanguageChips.vue
     sections/  HeroSection.vue  AboutSection.vue  ExperienceSection.vue
                ProjectsSection.vue  AchievementsSection.vue  SkillsSection.vue
@@ -128,6 +129,7 @@ This is a guide, not a contract — keep it simple and don't over-split.
 |---|---|---|---|
 | — | NavBar | ✅ Final | Language picker with levels |
 | — | Languages | ✅ Final | Menu levels, About language chips (switch the language), DE/LT notice. See `docs/LANGUAGES.md` |
+| — | Phone part 1 | ✅ Final | Navbar + menu, photo hero, About (≤ 700px). See `docs/PHONE_PART1.md`, DESIGN.md "Phone". Experience and below: later parts |
 | — | Translations | 🟡 Set up | CA / ES files exist, texts still English until Jan writes them. See `docs/TRANSLATING.md` |
 | — | Hero | ✅ Final | Full-screen, stable hover animations |
 | 01 | About | ✅ Final | |
