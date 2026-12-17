@@ -92,7 +92,10 @@
   },
   "experience": {
     "label": "02 — Experiència",
-    "title": "On he treballat"
+    "title": "On he treballat",
+    "now": "now",
+    "projectsCount": "Projects · {n}",
+    "openDetails": "Open experience details: {role}"
   },
   "projects": {
     "label": "03 — Projectes",
@@ -191,6 +194,10 @@
     "viewDetails": "Veure detalls",
     "website": "Web de {org} (s'obre en una pestanya nova)",
     "logo": "Logotip de {org}"
+  },
+  "phoneNotice": {
+    "body": "Ho sentim, però aquesta funcionalitat no està disponible des del mòbil, recomanem fer servir el portàtil.",
+    "ok": "Entesos"
   },
   "detail": {
     "close": "Tanca",

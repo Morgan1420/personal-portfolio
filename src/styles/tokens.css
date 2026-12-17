@@ -23,7 +23,8 @@
   --color-ink-2: #3E4A42;         /* body text, nav links */
   --color-muted: #4A564E;         /* labels, captions, meta */
   --color-on-accent: #F6F5F0;     /* text on green */
-  --color-on-accent-soft: rgba(246, 245, 240, 0.16); /* translucent tile on green (unused since the real logos) */
+  --color-on-accent-soft: rgba(246, 245, 240, 0.16); /* translucent tile on green: phone current-role chevron, image placeholder */
+  --color-on-accent-faint: rgba(246, 245, 240, 0.1); /* phone current-role project boxes */
 
   /* Colour — accent */
   --color-accent: #1E4D3A;        /* dark green */

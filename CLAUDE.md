@@ -41,7 +41,7 @@ Never run `wrangler deploy`, `wrangler secret …` or anything that logs into Cl
 | Education pop-up (data, behaviour) | `docs/EDUCATION_POPUP.md` |
 | Experience pop-up (data schema, behaviour) | `docs/EXPERIENCE_POPUP.md` |
 | Projects section | `docs/PROJECTS_SECTION.md` |
-| Phone layout (part 1: navbar, menu, hero, About) | `docs/PHONE_PART1.md`; refs `docs/design-reference/PhoneHome.dc.html`, `PhoneMenu.dc.html` |
+| Phone layout | part 1 (navbar, menu, hero, About) `docs/PHONE_PART1.md`; part 2 (Experience) `docs/PHONE_PART2_EXPERIENCE.md`; refs `docs/design-reference/PhoneHome.dc.html`, `PhoneMenu.dc.html` |
 | Content data | `src/assets/JSONs/experience.json` (work boxes + experience pop-ups), `src/assets/JSONs/education.json` (degrees: timeline lanes, About, education pop-ups), `src/assets/JSONs/projects/<id>.json` (one per project), `src/assets/JSONs/achievements.json`, `src/assets/JSONs/skills.json`, `src/assets/JSONs/languages.json` |
 | Achievements section | `docs/ACHIEVEMENTS_SECTION.md` |
 | Skills section | `docs/SKILLS_SECTION.md` |
@@ -80,7 +80,7 @@ src/
   assets/
     images/  JSONs/  CV_JanMoran_En.pdf  CV_JanMoran_Ca.pdf  hero.png
   components/
-    layout/    NavBar.vue  PhoneMenu.vue  LanguagePicker.vue  LanguageNotice.vue  SiteFooter.vue
+    layout/    NavBar.vue  PhoneMenu.vue  PhoneOnlyNotice.vue  LanguagePicker.vue  LanguageNotice.vue  SiteFooter.vue
     about/     LanguageChips.vue
     sections/  HeroSection.vue  AboutSection.vue  ExperienceSection.vue
                ProjectsSection.vue  AchievementsSection.vue  SkillsSection.vue
@@ -90,7 +90,7 @@ src/
     project/   ProjectDetail.vue  ProjectMedia.vue  YouTubeLite.vue  ProjectMiniTimeline.vue
                PinnedProjectCard.vue  ProjectCarousel.vue  ProjectCarouselItem.vue  ProjectSkillChips.vue
     education/ EducationDetail.vue  EducationYears.vue  EducationInternships.vue  EducationSidequests.vue
-    experience/ ExperienceDetail.vue
+    experience/ ExperienceDetail.vue  ExperienceCards.vue
     achievements/  AwardCard.vue  EventRow.vue  EventChip.vue  EventPopover.vue
     skills/    SkillMarqueeRow.vue  SkillChip.vue
     contact/   ContactForm.vue  TurnstileWidget.vue
@@ -129,7 +129,8 @@ This is a guide, not a contract — keep it simple and don't over-split.
 |---|---|---|---|
 | — | NavBar | ✅ Final | Language picker with levels |
 | — | Languages | ✅ Final | Menu levels, About language chips (switch the language), DE/LT notice. See `docs/LANGUAGES.md` |
-| — | Phone part 1 | ✅ Final | Navbar + menu, photo hero, About (≤ 700px). See `docs/PHONE_PART1.md`, DESIGN.md "Phone". Experience and below: later parts |
+| — | Phone part 1 | ✅ Final | Navbar + menu, photo hero, About (≤ 700px). See `docs/PHONE_PART1.md`, DESIGN.md "Phone" |
+| — | Phone part 2 | ✅ Final | Experience as foldable cards (≤ 700px). See `docs/PHONE_PART2_EXPERIENCE.md`. Projects and below: later parts |
 | — | Translations | 🟡 Set up | CA / ES files exist, texts still English until Jan writes them. See `docs/TRANSLATING.md` |
 | — | Hero | ✅ Final | Full-screen, stable hover animations |
 | 01 | About | ✅ Final | |

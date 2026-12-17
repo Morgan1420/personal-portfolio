@@ -1,6 +1,5 @@
 <script setup>
 import { message, t } from '../../i18n/index.js'
-import { useDetailModal } from '../../composables/useDetailModal.js'
 import { education } from '../../composables/useEducation.js'
 import IconAntenna from '../ui/icons/IconAntenna.vue'
 import IconMonitor from '../ui/icons/IconMonitor.vue'
@@ -16,8 +15,6 @@ const year = (date) => (date ? date.slice(0, 4) : t('dates.present'))
 const paragraphs = message('about.paragraphs')
 // Phone shows only the first and the last paragraph (docs/PHONE_PART1.md §4)
 const phoneParagraphs = paragraphs.length > 1 ? [paragraphs[0], paragraphs.at(-1)] : paragraphs
-
-const { openEducation } = useDetailModal()
 
 const degrees = education.map((entry) => ({
   id: entry.id,
@@ -55,7 +52,8 @@ const degrees = education.map((entry) => ({
             </div>
             <ul class="degrees">
               <li v-for="degree in degrees" :key="degree.id" class="degree">
-                <button type="button" class="degree__button" @click="openEducation(degree.id, { trigger: $event.currentTarget })">
+                <!-- Not a link for now: the education pop-ups get redesigned in v3 -->
+                <div class="degree__row">
                   <span class="degree__icon" aria-hidden="true">
                     <component :is="degree.icon" />
                   </span>
@@ -65,8 +63,7 @@ const degrees = education.map((entry) => ({
                     <span class="degree__title degree__title--phone">{{ degree.phoneTitle }}</span>
                     <span class="degree__meta degree__meta--phone">{{ degree.phoneMeta }}</span>
                   </span>
-                  <span class="degree__arrow" aria-hidden="true">→</span>
-                </button>
+                </div>
               </li>
             </ul>
           </div>
@@ -197,38 +194,11 @@ const degrees = education.map((entry) => ({
 .degree {
   padding: 16px 0;
 }
-/* The whole row opens the education pop-up; only the arrow moves on hover / focus */
-.degree__button {
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  color: inherit;
-  text-align: left;
-  cursor: pointer;
+/* One degree: icon + name and school */
+.degree__row {
   display: flex;
   align-items: flex-start;
   gap: 14px;
-  border-radius: var(--radius-xxs);
-}
-.degree__arrow {
-  flex: 0 0 auto;
-  align-self: center;
-  margin-left: auto;
-  color: var(--color-accent);
-  font-size: var(--fs-body);
-  transition: translate var(--dur-fast) ease;
-}
-.degree__button:hover .degree__arrow,
-.degree__button:focus-visible .degree__arrow {
-  translate: 4px 0;
-}
-@media (prefers-reduced-motion: reduce) {
-  .degree__arrow {
-    transition: none;
-  }
 }
 
 .degree + .degree {
@@ -400,17 +370,13 @@ const degrees = education.map((entry) => ({
     border-top: 0;
   }
 
-  .degree__button {
+  .degree__row {
     min-height: 64px;
     padding: 10px 16px;
     align-items: center;
     gap: 12px;
     border-top: 1px solid var(--color-line-soft);
     border-radius: 0;
-  }
-
-  .degree__button:focus-visible {
-    outline-offset: -3px;
   }
 
   .degree__body {
@@ -432,10 +398,6 @@ const degrees = education.map((entry) => ({
   .degree__meta--phone {
     margin: 0;
     font-size: 13px;
-  }
-
-  .degree__arrow {
-    font-weight: 700;
   }
 
   /* Languages: header over a row of tiles, no footer line */

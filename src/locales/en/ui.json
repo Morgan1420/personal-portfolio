@@ -67,7 +67,10 @@
   },
   "experience": {
     "label": "02 — Experience",
-    "title": "Where I've worked"
+    "title": "Where I've worked",
+    "now": "now",
+    "projectsCount": "Projects · {n}",
+    "openDetails": "Open experience details: {role}"
   },
   "projects": {
     "label": "03 — Projects",
@@ -157,6 +160,10 @@
     "viewDetails": "View details",
     "website": "{org} website (opens in a new tab)",
     "logo": "{org} logo"
+  },
+  "phoneNotice": {
+    "body": "Sorry, this isn't available on phones yet. Please open the site on a laptop or computer to see the details.",
+    "ok": "Got it"
   },
   "detail": {
     "close": "Close",

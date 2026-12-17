@@ -18,6 +18,9 @@ Possibles millores
   - [x] Open the site in the browser's language; `?lang=ca` links to share a language
 - Make the app for phones (claude designs help)
   - [x] Part 1: navbar + menu, photo hero, About (docs/PHONE_PART1.md) — phone About shows the first and last paragraphs
+  - [x] Part 2: Experience as foldable cards (docs/PHONE_PART2_EXPERIENCE.md)
+  - About education rows no longer open the education pop-ups (redesign in v3)
+  - [x] On phone, pop-ups show a "not available on phones, use a laptop" notice instead (pop-ups for phone: v3)
 - Small tweaks:
   - [x] New JM logo in the navbar and as the favicon
   - [x] Contact section from the hero (and all others) should move to contact section at the end — hero Contact me now goes to #contact (desktop and phone)
@@ -35,3 +38,4 @@ Possibles millores
 - Afegir enllaços als projected de cada "achievement" (primer cal fer els projectes)
 - propperly translate to deutch and lithuanian
 - Dark mode
+- Pop ups dels projectes, XP i educació al telèfon

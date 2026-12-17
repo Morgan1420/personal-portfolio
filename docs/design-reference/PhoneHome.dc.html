@@ -16,6 +16,9 @@ body{margin:0;background:#F6F5F0}
 a{color:#1E4D3A}a:hover{color:#142019}
 .swipe{scrollbar-width:none}
 .swipe::-webkit-scrollbar{display:none}
+.xpc-chev{transition:transform .25s ease}
+.xpc[data-open="y"] .xpc-chev{transform:rotate(180deg)}
+@media (prefers-reduced-motion: reduce){.xpc-chev{transition:none}}
 </style>
 </helmet>
 <div style="width: 390px; box-sizing: border-box; background: #F6F5F0; color: #142019; font-family: 'Inter', sans-serif; overflow-x: clip">
@@ -76,44 +79,50 @@ a{color:#1E4D3A}a:hover{color:#142019}
     </div>
   </section>
 
-  <!-- EXPERIENCE: vertical timeline, newest on top -->
+  <!-- EXPERIENCE: one card per role, newest on top. Tap the top part to unfold/fold;
+       unfolded, the part below the line shows the role's projects and opens the experience pop-up -->
   <section style="padding: 48px 20px; display: flex; flex-direction: column; gap: 18px">
     <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: {{accent}}; letter-spacing: 0.06em; text-transform: uppercase">02 — Experience</p>
     <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 38px; line-height: 1; letter-spacing: -0.02em">Where I've worked</h2>
-    <div style="display: flex; gap: 14px; font-size: 12px; color: #4A564E">
-      <span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 3px; background: #D6E2D9"></span>Studies (UAB)</span>
-      <span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 3px; background: #FFFFFF; border: 1.5px solid {{accent}}; box-sizing: border-box"></span>BitSpace</span>
-    </div>
-    <div style="position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 10px; margin-top: 4px">
-      <!-- rail: year labels + the two long bands, like the desktop lanes turned 90° -->
-      <div aria-hidden="true" style="position: relative">
-        <div style="position: absolute; left: 34px; top: 0; bottom: 0; width: 2px; background: #DEE2DA"></div>
-        <div style="position: absolute; left: 0; top: 268px; bottom: 0; width: 10px; border-radius: 6px; background: #D6E2D9"></div>
-        <div style="position: absolute; left: 14px; top: 0; height: 450px; width: 10px; border-radius: 6px; background: #FFFFFF; border: 1.5px solid {{accent}}; box-sizing: border-box"></div>
-      </div>
-      <div style="display: flex; flex-direction: column; gap: 14px">
-        <sc-for list="{{jobs}}" as="j" hint-placeholder-count="3">
-          <div style="display: flex; flex-direction: column; gap: 8px">
-            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A564E">{{j.dates}}</span>
-            <button type="button" style="position: relative; margin: 0; padding: 18px; border-radius: 20px; border: 1px solid {{j.border}}; background: {{j.bg}}; color: {{j.fg}}; font: inherit; text-align: left; display: flex; flex-direction: column; gap: 8px">
-              <span style="display: flex; align-items: center; gap: 12px">
+    <div style="display: flex; flex-direction: column; gap: 18px; margin-top: 4px">
+      <sc-for list="{{jobs}}" as="j" hint-placeholder-count="3">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A564E">{{j.dates}}</span>
+          <div class="xpc" data-open="{{j.openFlag}}" style="border-radius: 20px; border: 1px solid {{j.border}}; background: {{j.bg}}; color: {{j.fg}}; overflow: hidden">
+            <!-- top part: folds / unfolds -->
+            <button type="button" aria-expanded="{{j.open}}" onClick="{{j.toggle}}" style="width: 100%; margin: 0; padding: 18px; border: none; background: transparent; color: inherit; font: inherit; text-align: left; display: flex; flex-direction: column; gap: 10px; cursor: pointer">
+              <span style="display: flex; align-items: center; gap: 12px; width: 100%">
                 <span aria-hidden="true" style="flex: 0 0 auto; width: 44px; height: 44px; border-radius: 12px; background: {{j.logoBg}}; color: {{j.logoFg}}; display: inline-flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 10px">Logo</span>
-                <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+                <span style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0">
                   <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; line-height: 1.1">{{j.role}}</span>
                   <span style="font-size: 13px; opacity: 0.8">{{j.org}}</span>
                 </span>
+                <span aria-hidden="true" class="xpc-chev" style="flex: 0 0 auto; display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; border-radius: 50%; background: {{j.logoBg}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span>
               </span>
               <span style="font-size: 14px; line-height: 1.55; opacity: 0.9">{{j.desc}}</span>
-              <sc-if value="{{j.hasProjects}}" hint-placeholder-val="{{ true }}">
-                <span style="display: flex; flex-wrap: wrap; gap: 6px">
-                  <sc-for list="{{j.projects}}" as="pj" hint-placeholder-count="2"><span style="padding: 4px 10px; border-radius: 999px; background: {{j.chipBg}}; font-size: 12px; font-weight: 500">{{pj.t}}</span></sc-for>
-                </span>
-              </sc-if>
-              <span style="align-self: flex-end; font-size: 14px; font-weight: 600">View details →</span>
             </button>
+            <!-- bottom part (unfolded): projects row + View details; tapping anywhere but a project opens the experience pop-up -->
+            <sc-if value="{{j.open}}" hint-placeholder-val="{{ false }}">
+              <div style="position: relative; border-top: 1px solid {{j.line}}; padding: 14px 0 16px">
+                <button type="button" aria-label="{{j.aria}}" style="position: absolute; inset: 0; z-index: 0; margin: 0; padding: 0; border: none; background: transparent; cursor: pointer"></button>
+                <span style="position: relative; z-index: 1; display: block; padding: 0 18px 10px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.75; pointer-events: none">Projects · {{j.count}}</span>
+                <div class="swipe" style="position: relative; z-index: 1; display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 18px; scroll-padding: 0 18px; width: fit-content; max-width: 100%; box-sizing: border-box">
+                  <sc-for list="{{j.projects}}" as="pj" hint-placeholder-count="2">
+                    <button type="button" aria-label="{{pj.aria}}" style="flex: 0 0 168px; scroll-snap-align: start; margin: 0; padding: 0; border-radius: 14px; border: 1px solid {{j.pBorder}}; background: {{j.pBg}}; color: {{j.fg}}; font: inherit; text-align: left; overflow: hidden; display: flex; flex-direction: column; cursor: pointer">
+                      <span style="display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 10; background: {{j.imgBg}}; color: {{j.imgFg}}; font-family: 'JetBrains Mono', monospace; font-size: 10px">[Image]</span>
+                      <span style="padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 4px">
+                        <span style="font-weight: 600; font-size: 14px; line-height: 1.25">{{pj.t}}</span>
+                        <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; opacity: 0.75">{{pj.d}}</span>
+                      </span>
+                    </button>
+                  </sc-for>
+                </div>
+                <span style="position: relative; z-index: 1; display: flex; justify-content: flex-end; padding: 14px 18px 0; font-size: 14px; font-weight: 600; pointer-events: none">View details →</span>
+              </div>
+            </sc-if>
           </div>
-        </sc-for>
-      </div>
+        </div>
+      </sc-for>
     </div>
   </section>
 
@@ -235,17 +244,27 @@ class Component extends DCLogic {
   renderVals() {
     const accent = this.props.accent ?? '#1E4D3A';
     const lv = (code, level) => ({ code, level });
+    const openJob = this.state.openJob === undefined ? 1 : this.state.openJob;
     const jobs = [
-      { dates: 'Jul 2026 – Jan 2027 · now', role: 'Young Entrepreneur', org: 'Erasmus for Young Entrepreneurs', desc: 'I joined Erasmus for Young Entrepreneurs to sharpen my entrepreneurial skills and push BitSpace forward.', projects: ['BSProof'], current: true },
-      { dates: 'Sep 2024 – Jul 2026', role: 'Engineering Intern', org: 'IEEC · Institut d’Estudis Espacials de Catalunya', desc: 'Alongside my degrees, I worked with a university research team at IEEC, building the tools and systems behind their projects.', projects: ['USRP X440 Tool', 'Rotatory Antenna System', 'Signal Processing UI'] },
-      { dates: 'Feb 2024 – Jun 2024', role: 'Computer Vision Intern', org: 'CVC · Computer Vision Center', desc: 'A four-month internship within the Rosa Sensat programme, learning how computer-vision and AI models work — and how to build them.', projects: ['Cloud Segmentation'] }
-    ].map((j) => ({
-      ...j,
-      projects: j.projects.map((t) => ({ t })), hasProjects: j.projects.length > 0,
-      bg: j.current ? accent : '#FFFFFF', fg: j.current ? '#F6F5F0' : '#142019', border: j.current ? accent : '#DEE2DA',
-      logoBg: j.current ? 'rgba(246,245,240,0.16)' : '#E6EEE8', logoFg: j.current ? '#F6F5F0' : accent,
-      chipBg: j.current ? 'rgba(246,245,240,0.16)' : '#E6EEE8'
-    }));
+      { dates: 'Jul 2026 – Jan 2027 · now', role: 'Young Entrepreneur', org: 'Erasmus for Young Entrepreneurs', desc: 'I joined Erasmus for Young Entrepreneurs to sharpen my entrepreneurial skills and push BitSpace forward.', projects: [['BSProof', 'Jul 2026 – now']], current: true },
+      { dates: 'Sep 2024 – Jul 2026', role: 'Engineering Intern', org: 'IEEC · Institut d’Estudis Espacials de Catalunya', desc: 'Alongside my degrees, I worked with a university research team at IEEC, building the tools and systems behind their projects.', projects: [['USRP X440 Tool', 'Feb 2026'], ['Rotatory Antenna System', 'Sep 2025'], ['Signal Processing UI', 'Sep 2024']] },
+      { dates: 'Feb 2024 – Jun 2024', role: 'Computer Vision Intern', org: 'CVC · Computer Vision Center', desc: 'A four-month internship within the Rosa Sensat programme, learning how computer-vision and AI models work — and how to build them.', projects: [['Cloud Segmentation', 'Feb 2024']] }
+    ].map((j, i) => {
+      const open = openJob === i, cur = !!j.current;
+      return {
+        ...j,
+        open, openFlag: open ? 'y' : 'n',
+        toggle: () => this.setState({ openJob: open ? null : i }),
+        aria: 'Open experience details: ' + j.role,
+        count: j.projects.length,
+        projects: j.projects.map(([t, d]) => ({ t, d, aria: 'Open project: ' + t })),
+        bg: cur ? accent : '#FFFFFF', fg: cur ? '#F6F5F0' : '#142019', border: cur ? accent : (open ? accent : '#DEE2DA'),
+        logoBg: cur ? 'rgba(246,245,240,0.16)' : '#E6EEE8', logoFg: cur ? '#F6F5F0' : accent,
+        line: cur ? 'rgba(246,245,240,0.25)' : '#DEE2DA',
+        pBg: cur ? 'rgba(246,245,240,0.10)' : '#F6F5F0', pBorder: cur ? 'rgba(246,245,240,0.25)' : '#DEE2DA',
+        imgBg: cur ? 'rgba(246,245,240,0.16)' : '#E6EEE8', imgFg: cur ? '#F6F5F0' : accent
+      };
+    });
     const pinBg = ['#1E4D3A', '#2F5E4B', '#3F6E5B'];
     const pinned = [
       { title: 'Rotatory Antenna System', summary: 'End to end: 3D-modelled hardware, part selection, motor firmware, C code that reads TLE data and propagates orbits with SGP4, and a PHP web interface to control it all.', skills: ['C', 'Embedded firmware', '3D modelling'] },
