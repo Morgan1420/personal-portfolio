@@ -8,13 +8,23 @@
   --color-tint-hover: #F0F3EE;    /* hover on light rows */
   --color-project-hover: #EEF4EF; /* hover on project boxes */
   --color-nav-bg: rgba(246, 245, 240, 0.92); /* translucent sticky nav */
+  --color-nav-glass: rgba(246, 245, 240, 0.58); /* phone navbar: frosted glass over the hero photo */
+  --color-nav-glass-solid: rgba(246, 245, 240, 0.94); /* phone navbar without backdrop-filter */
+  --color-nav-glass-line: rgba(20, 32, 25, 0.1); /* phone navbar bottom border */
+  --color-accent-on-photo: #9BE3B4; /* phone hero: "Ricardo" on the photo (the accent is too dark there) */
+  --color-hero-cv-bg: rgba(20, 32, 25, 0.25); /* phone hero: Download CV fill over the photo */
+  --color-hero-cv-border: rgba(246, 245, 240, 0.8); /* phone hero: Download CV border */
+  --gradient-hero-photo: linear-gradient(to bottom, rgba(20, 32, 25, 0) 38%, rgba(20, 32, 25, 0.55) 62%, rgba(20, 32, 25, 0.92) 100%); /* phone hero legibility */
+  --gradient-hero-photo-short: linear-gradient(to bottom, rgba(20, 32, 25, 0) 22%, rgba(20, 32, 25, 0.55) 46%, rgba(20, 32, 25, 0.92) 100%); /* same, on short phones (≤ 720px tall): the name sits higher */
+  --hero-photo-focus: 50% 20%; /* phone hero: which part of the photo stays in view (object-position) */
 
   /* Colour — ink */
   --color-ink: #142019;           /* headings, primary text, outlines */
   --color-ink-2: #3E4A42;         /* body text, nav links */
   --color-muted: #4A564E;         /* labels, captions, meta */
   --color-on-accent: #F6F5F0;     /* text on green */
-  --color-on-accent-soft: rgba(246, 245, 240, 0.16); /* translucent tile on green (unused since the real logos) */
+  --color-on-accent-soft: rgba(246, 245, 240, 0.16); /* translucent tile on green: phone current-role chevron, image placeholder */
+  --color-on-accent-faint: rgba(246, 245, 240, 0.1); /* phone current-role project boxes */
 
   /* Colour — accent */
   --color-accent: #1E4D3A;        /* dark green */
@@ -31,6 +41,8 @@
   --color-gold-text: #5C4409;     /* text on --color-gold-bg */
   --color-gold-tint: rgba(217, 174, 58, 0.16); /* won chip on green */
   --color-gold-wash: #FBF3DC;     /* won chip on cream (education Sidequests) */
+  --color-gold-glow: rgba(217, 174, 58, 0.12); /* phone: award cards and won chips on ink */
+  --color-gold-on-dark: #E9C766;  /* phone: gold text on ink (award kicker, ★) */
 
   /* Colour — on the green band */
   --color-on-accent-border: rgba(246, 245, 240, 0.4);  /* chip outline */
@@ -40,10 +52,12 @@
 
   /* Colour — forms */
   --color-error: #A4372B;         /* field errors, failed send */
+  --color-heart: #C2453D;         /* phone footer: the ♥ */
   --color-placeholder: #6B756E;   /* input placeholders (4.7:1 on white) */
 
   /* Colour — lines */
   --color-line: #DEE2DA;          /* borders, dividers */
+  --color-line-soft: #EEF0EA;     /* phone About: lines between education rows */
   --color-line-strong: #C9D0C7;   /* hero divider */
   --color-line-dashed: #A9B3AA;   /* dashed timeline gaps, inactive dots */
 
@@ -98,7 +112,7 @@
   --container: 1200px;
   --gutter: 24px;
   --section-pad: 96px;
-  --nav-height: 73px;
+  --nav-height: 73px; /* 60px on phone, below */
 
   /* Radii */
   --radius-pill: 999px;
@@ -109,7 +123,7 @@
   --radius-sm: 16px;   /* small cards, logo tiles */
   --radius-xs: 14px;   /* project boxes, badges, menus */
   --radius-lane: 12px; /* timeline lanes, icon tiles */
-  --radius-logo: 10px; /* JM badge */
+  --radius-logo: 10px; /* small tiles: language menu rows, internship codes */
   --radius-xxs: 8px;   /* rows inside the chip pop-over */
 
   /* Motion */
@@ -118,4 +132,11 @@
   --dur-fast: .15s;
   --dur: .22s;
   --dur-slow: .3s;
+}
+
+/* Phone (≤ 700px) — docs/PHONE_PART1.md */
+@media (max-width: 700px) {
+  :root {
+    --nav-height: 60px;
+  }
 }

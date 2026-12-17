@@ -1,5 +1,6 @@
 <script setup>
 // Header + body for one project. Every block renders only when its data exists — PROJECT_POPUP.md §2.
+import { t } from '../../i18n/index.js'
 import { computed } from 'vue'
 import { currentMonthIndex, formatDuration, formatMonth, isValidMonth, toMonthIndex } from '../../utils/dates.js'
 import { isMediaPlaceholder, isValidMedia } from '../../utils/media.js'
@@ -27,20 +28,21 @@ const facts = computed(() => {
   const result = []
   if (start && !isValidMonth(start)) {
     // Not filled in yet, e.g. "[YYYY-MM]": show the placeholders as they are
-    result.push({ label: 'Dates', value: end ? `${start} – ${end}` : start })
+    result.push({ label: t('detail.dates'), value: end ? `${start} – ${end}` : start })
   } else if (start) {
     const from = toMonthIndex(start)
     let dates = formatMonth(from)
     if (end) dates += ` – ${formatMonth(toMonthIndex(end))}`
-    else if (ongoing) dates += ' – Present'
-    result.push({ label: 'Dates', value: dates })
+    else if (ongoing) dates += ` – ${t('dates.present')}`
+    result.push({ label: t('detail.dates'), value: dates })
     if (end || ongoing) {
       const to = end ? toMonthIndex(end) : currentMonthIndex()
-      result.push({ label: 'Duration', value: `${formatDuration(Math.max(1, to - from))}${ongoing ? ' so far' : ''}` })
+      const duration = formatDuration(Math.max(1, to - from))
+      result.push({ label: t('detail.duration'), value: ongoing ? t('detail.soFar', { duration }) : duration })
     }
   }
-  if (filled(role)) result.push({ label: 'My role', value: role })
-  if (filled(context)) result.push({ label: 'Context', value: context })
+  if (filled(role)) result.push({ label: t('project.role'), value: role })
+  if (filled(context)) result.push({ label: t('project.context'), value: context })
   return result
 })
 
@@ -69,7 +71,7 @@ const hasSidebar = computed(() => skills.value.length > 0 || links.value.length 
 
 <template>
   <DetailHeader
-    kind="Project"
+    :kind="t('project.kind')"
     :chip="chip"
     :title="project.title"
     :tagline="project.tagline || project.summary || ''"
@@ -84,12 +86,12 @@ const hasSidebar = computed(() => skills.value.length > 0 || links.value.length 
         <ProjectMedia v-if="media.length" :key="project.id" :items="media" />
 
         <section v-if="overview.length" class="block block--overview">
-          <h3 class="heading">Overview</h3>
+          <h3 class="heading">{{ t('detail.overview') }}</h3>
           <p v-for="(paragraph, i) in overview" :key="i" class="overview__text">{{ paragraph }}</p>
         </section>
 
         <section v-if="highlights.length" class="block">
-          <h3 class="heading">How it works</h3>
+          <h3 class="heading">{{ t('project.howItWorks') }}</h3>
           <ol class="highlights">
             <li v-for="highlight in highlights" :key="highlight.number" class="highlight">
               <span class="highlight__number">{{ highlight.number }}</span>
@@ -100,7 +102,7 @@ const hasSidebar = computed(() => skills.value.length > 0 || links.value.length 
         </section>
 
         <section v-if="outcomes.length" class="block">
-          <h3 class="heading">Outcome</h3>
+          <h3 class="heading">{{ t('project.outcome') }}</h3>
           <div class="outcomes">
             <div v-for="outcome in outcomes" :key="outcome.value + outcome.label" class="outcome">
               <p class="outcome__value">{{ outcome.value }}</p>
@@ -111,13 +113,13 @@ const hasSidebar = computed(() => skills.value.length > 0 || links.value.length 
 
         <div v-if="isEmpty" class="soon">
           <span class="soon__icon" aria-hidden="true"><IconPen /></span>
-          <p class="soon__text">More about this project — images, details and results — is on its way.</p>
+          <p class="soon__text">{{ t('project.soon') }}</p>
         </div>
 
         <DetailPager
-          aria-label="More projects"
-          :previous="previous && { label: '← Previous project', title: previous.title }"
-          :next="next && { label: 'Next project →', title: next.title }"
+          :aria-label="t('project.more')"
+          :previous="previous && { label: t('project.previous'), title: previous.title }"
+          :next="next && { label: t('project.next'), title: next.title }"
           @previous="$emit('switch', previous.id)"
           @next="$emit('switch', next.id)"
         />
@@ -125,14 +127,14 @@ const hasSidebar = computed(() => skills.value.length > 0 || links.value.length 
 
       <aside v-if="hasSidebar" class="sidebar">
         <div v-if="skills.length" class="side-card side-card--roomy">
-          <h3 class="side-heading">Built with</h3>
+          <h3 class="side-heading">{{ t('project.builtWith') }}</h3>
           <div class="skills">
             <span v-for="(skill, i) in skills" :key="i" class="skill">{{ skill }}</span>
           </div>
         </div>
 
         <div v-if="links.length" class="side-card side-card--tight">
-          <h3 class="side-heading side-heading--links">Links</h3>
+          <h3 class="side-heading side-heading--links">{{ t('project.links') }}</h3>
           <template v-for="(link, i) in links" :key="i">
             <span v-if="isPlaceholderUrl(link.url)" class="link link--placeholder">{{ link.label }} {{ link.url }}</span>
             <a v-else class="link" :href="link.url" target="_blank" rel="noopener">

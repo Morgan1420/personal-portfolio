@@ -1,8 +1,8 @@
 // Project data: one JSON per project in assets/JSONs/projects/ (files starting with "_" are skipped).
-import { experience } from '../assets/JSONs/experience.json'
+import { experienceData, projectsByFile as files } from '../i18n/content.js'
 import { isValidMonth } from '../utils/dates.js'
 
-const files = import.meta.glob('../assets/JSONs/projects/[!_]*.json', { eager: true, import: 'default' })
+const { experience } = experienceData
 
 export const projects = Object.values(files)
 

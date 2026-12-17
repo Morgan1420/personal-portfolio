@@ -1,0 +1,62 @@
+{
+  "_comment": "Texts of src/assets/JSONs/projects/mobile-connection-fgc.json in \"es\". Translate the values only: ids, src and url are there to match items. Empty or missing = English. Lists of paragraphs can have any length and order. Run \"npm run i18n\" after changing the English file.",
+  "title": "Mobile Connection FGC",
+  "tagline": "Una aplicación que registra la conectividad móvil en el tren y la relaciona con las estaciones de FGC.",
+  "summary": "Un proyecto de hackathon que mapea la conectividad móvil de las líneas de tren de FGC, con una aplicación que la registra durante el viaje.",
+  "role": "Desarrollador",
+  "context": "Hackathon UAB The Hack",
+  "overview": [
+    "Queríamos mapear la conectividad móvil de las líneas de tren de FGC en Cataluña.",
+    "Nuestra solución tiene dos partes: una aplicación que los usuarios llevan encima y que registra su conectividad durante el viaje, y un backend que representa los datos en gráficas y los correlaciona entre todos los usuarios y todas las estaciones.",
+    "Lo construimos en el hackathon UAB The Hack en menos de 24 horas, y además lo probamos en condiciones reales en los primeros trenes de la mañana."
+  ],
+  "media": [
+    {
+      "src": "/projects/mobile-connection-fgc/screenshots.png",
+      "alt": "Capturas de pantalla de la aplicación",
+      "caption": "La aplicación"
+    },
+    {
+      "src": "/projects/mobile-connection-fgc/plot1.jpg",
+      "alt": "Gráfica de conectividad 1",
+      "caption": "Gráfica de conectividad UAB → Sabadell"
+    },
+    {
+      "src": "/projects/mobile-connection-fgc/plot2.jpg",
+      "alt": "Gráfica de conectividad 2",
+      "caption": "Gráfica de conectividad Mira-sol → Terrassa"
+    }
+  ],
+  "highlights": [
+    {
+      "label": "Sube",
+      "title": "Súbete a un tren",
+      "text": "Elige tu línea, sube en cualquier estación, márcalo en la aplicación y empieza a grabar."
+    },
+    {
+      "label": "Graba",
+      "title": "Graba el viaje",
+      "text": "La aplicación registra tu conexión a internet durante todo el trayecto."
+    },
+    {
+      "label": "Procesa",
+      "title": "Procesa los datos",
+      "text": "Unos scripts en Python asocian cada grabación con las estaciones por las que ha pasado."
+    },
+    {
+      "label": "Resultados",
+      "title": "Mira los resultados",
+      "text": "Los resultados se muestran en gráficas de la conectividad a lo largo de la línea."
+    }
+  ],
+  "links": [
+    {
+      "url": "https://lnkd.in/p/dM29aN7p",
+      "label": "Publicación de LinkedIn"
+    },
+    {
+      "url": "https://github.com/GeriiGarcia/Mobile_Connection_FGC",
+      "label": "Repositorio de GitHub"
+    }
+  ]
+}

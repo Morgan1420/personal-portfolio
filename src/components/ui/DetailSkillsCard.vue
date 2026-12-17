@@ -2,6 +2,7 @@
 // "Skills gained" card shared by the education and experience sidebars: grouped, each skill once —
 // docs/EDUCATION_POPUP.md §3.8, docs/EXPERIENCE_POPUP.md §3.
 // Chips are the Skills-section entries, so they open the same pop-over (uses, notes).
+import { t } from '../../i18n/index.js'
 import { useEventPopover } from '../../composables/useEventPopover.js'
 
 defineProps({
@@ -14,7 +15,7 @@ const { open, chipHandlers } = useEventPopover()
 
 <template>
   <div v-if="groups.length || emptyText" class="side__card">
-      <h3 class="side__title">Skills gained</h3>
+      <h3 class="side__title">{{ t('detail.skillsGained') }}</h3>
       <div v-for="group in groups" :key="group.label" class="group">
         <span class="group__label">{{ group.label }}</span>
         <div class="group__chips">

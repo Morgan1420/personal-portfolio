@@ -1,4 +1,5 @@
 <script setup>
+import { t } from '../../i18n/index.js'
 import EventChip from './EventChip.vue'
 
 defineProps({
@@ -12,7 +13,7 @@ defineProps({
     <p class="row__label">{{ label }}</p>
     <!-- The fade masks everything inside the strip, focus ring included: the frame draws the ring -->
     <div class="row__frame">
-      <div class="row__strip" role="region" :aria-label="`${label}, scrollable`" tabindex="0" data-event-strip>
+      <div class="row__strip" role="region" :aria-label="t('achievements.scrollable', { label })" tabindex="0" data-event-strip>
         <ul class="row__list">
           <li v-for="item in items" :key="item.id"><EventChip :item="item" /></li>
         </ul>

@@ -1,0 +1,73 @@
+{
+  "_comment": "Texts of src/assets/JSONs/projects/musical-model.json in \"es\". Translate the values only: ids, src and url are there to match items. Empty or missing = English. Lists of paragraphs can have any length and order. Run \"npm run i18n\" after changing the English file.",
+  "title": "Modelo musical",
+  "tagline": "Una red neuronal convolucional, hecha con Matlab, que identifica 13 notas de piano a partir de espectrogramas de clips de audio cortos, entrenada con un conjunto de datos que grabé yo mismo.",
+  "summary": "Una red neuronal convolucional, hecha con Matlab, que identifica 13 notas de piano a partir de espectrogramas de clips de audio cortos, entrenada con un conjunto de datos que grabé yo mismo.",
+  "role": "Desarrollador",
+  "context": "UAB · Sistemas de Instrumentación Inteligente",
+  "overview": [
+    "Construí una red neuronal convolucional (CNN) en Matlab que escucha medio segundo de piano e identifica qué nota es, entre 13 notas del Do3 (el do central) al Do4.",
+    "Las CNN son más conocidas por reconocer imágenes, así que el paso clave fue convertir el sonido en imágenes: transformé cada grabación en un espectrograma y se los pasé a la red.",
+    "Fue el proyecto final de la asignatura de Sistemas de Instrumentación Inteligente, y creé todo el conjunto de datos yo mismo, con 30 grabaciones de cada nota.",
+    "También aprendí por las malas que el Do3 y el C3 no son la misma nota: el Do3 es el do central, que la notación anglosajona llama C4."
+  ],
+  "media": [
+    {
+      "url": "https://youtu.be/5m3q8nBwmb8",
+      "alt": "Vídeo de demostración del modelo en funcionamiento",
+      "caption": "El modelo identificando notas en una demostración en directo"
+    },
+    {
+      "src": "/projects/musical-model/hands.png",
+      "alt": "Montaje usado para grabar el conjunto de datos y probar el modelo",
+      "caption": "Montaje para grabar el conjunto de datos y probar el modelo"
+    },
+    {
+      "src": "/projects/musical-model/output.png",
+      "alt": "La predicción del modelo durante una prueba",
+      "caption": "Salida del modelo en una prueba"
+    }
+  ],
+  "highlights": [
+    {
+      "label": "Datos",
+      "title": "Graba el conjunto de datos",
+      "text": "Con un script de Matlab, grabé 30 clips de medio segundo de cada nota, tocadas en una aplicación de piano en el móvil."
+    },
+    {
+      "label": "Espectrograma",
+      "title": "Convierte el sonido en imágenes",
+      "text": "Cada clip se convierte en un espectrograma, de modo que la red ve cada nota como un patrón visual distinto."
+    },
+    {
+      "label": "Modelo",
+      "title": "Diseña la red",
+      "text": "Dos bloques de convolución (de 16 y 32 filtros) con normalización por lotes, ReLU y max pooling, que terminan en 13 salidas."
+    },
+    {
+      "label": "Entrenar y probar",
+      "title": "Entrena, corrige, prueba",
+      "text": "Los primeros intentos fallaron, así que fui iterando con redes más profundas. Se entrenó con una división 80/20 entre entrenamiento y validación, y se probó en directo con una aplicación de piano."
+    }
+  ],
+  "outcomes": [
+    {
+      "value": "10/10",
+      "label": "Nota final del proyecto"
+    },
+    {
+      "value": "13",
+      "label": "Notas musicales identificadas"
+    }
+  ],
+  "links": [
+    {
+      "url": "/projects/musical-model/SII_Treball_JanMoran_1633686.pdf",
+      "label": "Memoria del proyecto (en catalán)"
+    },
+    {
+      "url": "https://github.com/Morgan1420/CNN_notes_piano",
+      "label": "Repositorio de GitHub"
+    }
+  ]
+}

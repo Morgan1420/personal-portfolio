@@ -24,6 +24,16 @@ The visual language of jan-moran.com. Tokens live in `src/styles/tokens.css`; th
 | `--color-on-accent-soft` | `rgba(246,245,240,.16)` | Translucent tile on green — unused since the work boxes got real logos |
 | `--color-overlay` | `rgba(20,32,25,.45)` | Pop-up backdrop |
 | `--color-overlay-light` | `rgba(20,32,25,.40)` | Language notice backdrop (+ `blur(3px)`) |
+| `--color-nav-glass` / `-solid` / `-line` | `rgba(246,245,240,.58)` / `.94` / `rgba(20,32,25,.10)` | Phone navbar glass, its no-blur fallback, its border |
+| `--color-accent-on-photo` | `#9BE3B4` | Phone hero: "Ricardo" on the photo |
+| `--color-hero-cv-bg` / `--color-hero-cv-border` | `rgba(20,32,25,.25)` / `rgba(246,245,240,.8)` | Phone hero: Download CV over the photo |
+| `--color-line-soft` | `#EEF0EA` | Phone About: lines between education rows |
+| `--gradient-hero-photo` (`-short`) | ink 0 → .55 → .92, from 38% (22% on short phones) | Phone hero legibility gradient |
+| `--hero-photo-focus` | `50% 20%` | Phone hero photo `object-position` |
+| `--color-on-accent-faint` | `rgba(246,245,240,.10)` | Phone Experience: project boxes on the current-role card |
+| `--color-gold-glow` | `rgba(217,174,58,.12)` | Phone Achievements: award cards and won chips on ink |
+| `--color-gold-on-dark` | `#E9C766` | Phone Achievements: gold text on ink |
+| `--color-heart` | `#C2453D` | Phone footer: the ♥ |
 | `--color-media-chip` | `rgba(20,32,25,.6)` | "1 / N" counter on pop-up media |
 | `--color-line` | `#DEE2DA` | Borders, dividers |
 | `--color-line-dashed` | `#A9B3AA` | Dashed timeline gaps |
@@ -125,7 +135,7 @@ A 2px accent bar drawn with `background-image` that grows left→right: `backgro
 ### NavBar ✅
 
 - Sticky, translucent cream (see table), bottom border, inner container `padding: 14px 24px`, `flex-wrap`, space-between.
-- Left: 36×36 accent square (radius 10) with "JM" (Bricolage 16, on-accent) + "Jan Moran Ricardo" (Bricolage 700, 22px, ink).
+- Left: Jan's logo `src/assets/jm-logo.svg` at 36×36 (decorative, `alt=""`; the same file is `public/favicon.svg`) + "Jan Moran Ricardo" (Bricolage 700, 22px, ink).
 - Right (gap 4px 22px, 15px/500): About · Experience · Projects · Achievements · Skills · Gallery (hidden until the section exists) (ink-2, hover underline) · **Contact** (filled pill) · **Language picker**.
 - Order of links = order of sections on the page. If sections change, update the nav.
 
@@ -133,9 +143,9 @@ A 2px accent bar drawn with `background-image` that grows left→right: `backgro
 
 - Trigger: mono 14px/500 code (`EN`), small chevron (down when closed, up when open), no border, ≥44×44 target. Underline shows on hover/focus **and while open**.
 - Menu: 210px wide, white, 1px line border, radius 14, `--shadow-menu`, 6px padding, opens below-right (`top: calc(100% + 10px); right: 0`); when the button is too close to the left edge (wrapped mobile nav) it opens below-left instead.
-- Rows: h 44, radius 10, gap 12: code (mono 13, accent, 24px wide) + native name (Inter 15/500, flex 1) + level on the right (mono 11, muted: "Native", "C1", "A2", "A1"). Selected row bg `--color-tint`; others hover `--color-tint-hover`. No checkmark.
+- Rows: h 44, radius 10, gap 12: code (mono 13, accent, 24px wide) + native name (Inter 15/500, flex 1) + level on the right (mono 11, muted: "Native", "C1", "A2", "A1"; "Native" is `language.native` from the page language's `ui.json`, capitalised — same in the About pop-over badge). Selected row bg `--color-tint`; others hover `--color-tint-hover`. No checkmark.
 - Languages and levels come from `src/assets/JSONs/languages.json` (`docs/LANGUAGES.md`), in this order: EN English · CA Català · ES Español · DE Deutsch · LT Lietuvių.
-- The choice is remembered in `localStorage`; copy is still English-only.
+- Choosing a language switches the site to it (`docs/TRANSLATING.md`): a language with other texts reloads the page at the same scroll position, with `?lang=<id>` in the address. The choice is remembered in `localStorage`.
 - Behaviour: click toggles; choosing closes; **Esc and outside click close** (the prototype lacked outside-click — implement it). Use `aria-haspopup`, `aria-expanded`.
 
 ### Hero ✅
@@ -155,8 +165,8 @@ A 2px accent bar drawn with `background-image` that grows left→right: `backgro
 - Two columns, `align-items: flex-start`, gap 48:
   - Left (`flex: 1.5 1 480px`): H2 "Dual engineer **& entrepreneur**" (the "& entrepreneur" in accent), then two 17px/1.7 paragraphs, ink-2, max 600px.
   - Right (`flex: 1 1 360px`), stacked 12px:
-    - **Education card**: cream on white, radius 20. Header row: "EDUCATION" (mono 12 uppercase muted) + "Dual degree" outline pill (accent). Two rows split by a line: 40×40 accent icon tile (radius 12; antenna icon for Telecom, monitor for Computer) + degree (17/600) + "Universitat Autònoma de Barcelona · 2021 – 2026" (14, muted).
-    - **Languages card**: cream, radius 16. "LANGUAGES" label (96px column) + codes in mono 15, from `languages.json`: **CA ES EN** (Native / C1+: 700 ink) · DE LT (400 muted), separated by a `--color-line-dashed` "·". Each code is a focusable chip (`aria-label="German, A2"`, padding 3px 7px, radius 8; hover/focus tint, keyboard focus adds a 2px accent ring) with a CSS pop-over above it: 224px white card, radius 14, `--shadow-lang-pop`, English name (Bricolage 19) + native name, level badge (Native: accent fill; CEFR: tint), a 6-segment A1–C2 bar and the CEFR note. It shifts to stay 12px inside the viewport, with the arrow still on the chip; a tap shows it, a tap elsewhere hides it. Below a 1px line: pen icon + note (12px muted) "This site is available in every language I speak".
+    - **Education card**: cream on white, radius 20. Header row: "EDUCATION" (mono 12 uppercase muted) + "Dual degree" outline pill (accent). Two rows split by a line: 40×40 accent icon tile (radius 12; antenna icon for Telecom, monitor for Computer) + degree (17/600) + "Universitat Autònoma de Barcelona · 2021 – 2026" (14, muted). The rows are plain text, not links: the education pop-ups look odd opened from here and get redesigned in v3 (the desktop timeline's study lanes still open them).
+    - **Languages card**: cream, radius 16. "LANGUAGES" label (96px column) + codes in mono 15, from `languages.json`: **CA ES EN** (Native / C1+: 700 ink) · DE LT (400 muted), separated by a `--color-line-dashed` "·". Each code is a `<button>` that switches the site to that language (`aria-label="German, A2"`, `aria-pressed` on the current one, padding 3px 7px, radius 8, an invisible 44px-tall hit area; hover/focus tint, keyboard focus adds a 2px accent ring) with a CSS pop-over above it: 224px white card, radius 14, `--shadow-lang-pop`, English name (Bricolage 19) + native name, level badge (Native: accent fill; CEFR: tint), a 6-segment A1–C2 bar and the CEFR note (the pop-over doesn't mention the switching). It shifts to stay 12px inside the viewport, with the arrow still on the chip. Mouse / keyboard: click or Enter switches. Touch: the first tap shows the pop-over, a second tap on the same chip switches, a tap elsewhere hides it. Below a 1px line: pen icon + note (12px muted) "This site is available in every language I speak".
 
 ### 02 Experience ✅
 
@@ -238,10 +248,10 @@ Full spec, data and behaviour in `docs/EDUCATION_POPUP.md`. Same shell as the pr
 
 ### Language notice ✅
 
-Spec in `docs/LANGUAGES.md` §4. Shown when switching to German or Lithuanian (the languages with a `notice` in `languages.json`), once per visit per language, also when a visit starts in one of them.
+Spec in `docs/LANGUAGES.md` §4. Shown when switching to German or Lithuanian (the languages with a `notice` in `languages.json`) — every time, also when a page loads in one of them (a `?lang=` link or the browser language). Closing it always goes back to English, so the navbar never shows DE / LT over the English site.
 
 - Overlay above everything (z 140): `--color-overlay-light` + `blur(3px)`, fades in .2s, click to close.
-- Card `min(460px, 100%)`, cream, radius 24, padding `28px 28px 24px`, `--shadow-modal`, gap 16; enters from `translateY(14px) scale(.96)` (.32s). 48px accent tile with the code · title (Bricolage 24) + "Deutsch · A2" (mono 12, level in a tint pill) · the body in that language (17/1.6) · the English version (14/1.6 muted, top line) · buttons right-aligned, h 46: outline "read in English" (hover ink fill) and accent OK (hover lifts 1px, `--shadow-ok-hover`).
+- Card `min(460px, 100%)`, cream, radius 24, padding `28px 28px 24px`, `--shadow-modal`, gap 16; enters from `translateY(14px) scale(.96)` (.32s). 48px accent tile with the code · title (Bricolage 24) + "Deutsch · A2" (mono 12, level in a tint pill) · the body in that language (17/1.6) · the English version (14/1.6 muted, top line) · one button, right-aligned, h 46, accent: "I understand, back to English" (`language.understood` in `ui.json`; hover lifts 1px, `--shadow-ok-hover`). It, Esc and the backdrop all close the notice and switch the site back to English. The `ok` / `toEnglish` texts in `languages.json` are kept but unused.
 - Texts come from `languages.json` exactly as written — never translated or edited.
 - Focus starts on OK, Tab is trapped, Esc closes, focus returns to the language button. Reduced motion: no animations.
 
@@ -253,6 +263,49 @@ Full spec, data and behaviour in `docs/EXPERIENCE_POPUP.md`. Same shell; opens f
 - **Header:** pills Experience (outline) · type chip · Current (accent, 7px `--color-live-dot` pulsing 1 → .35 over 1.8s). Identity row: the organisation's logo, 96×80 `contain` with no background (72×60 on mobile; no logo → 64px tint tile with the short code), then the role (`--fs-popup-title-beside`), `organization.fullName` and "Website ↗" (44px target). Tagline, then facts Dates · Duration · Organisation · Location.
 - **Body:** media viewer, Overview (box description + `overview[]`), What I did (20px tint check circles), Projects (shared `DetailProjectGrid` with a dates line), prev/next (shared `DetailPager`, "← Previous · CVC" / "EYE · Next →").
 - **Sidebar:** Skills gained (shared `DetailSkillsCard`: From the role / From projects) and At the same time (white, radius 20; rows: mono 10 kind, 14/600 title, 13 muted sub, tint hover). Overlap is strict: sharing only the boundary month doesn't count.
+
+### Phone (≤ 700px) — part 1: navbar, menu, hero, About ✅
+
+Spec `docs/PHONE_PART1.md`; references `docs/design-reference/PhoneHome.dc.html` (navbar, hero, About only) and `PhoneMenu.dc.html`. Same components with `@media (max-width: 700px)` rules — desktop is unchanged (checked pixel for pixel at 1440). `--nav-height` is 60px on phone (sections scroll to just under the bar). Experience and below keep their old responsive behaviour until the next parts.
+
+- **Navbar:** sticky, 60px including its border, frosted glass: `--color-nav-glass` + `blur(16px) saturate(1.4)`, border `--color-nav-glass-line` (`--color-nav-glass-solid` without `backdrop-filter`). Padding `0 12px 0 20px`. Left: 34px logo + "Jan Moran" (Inter 15/600; " Ricardo" hidden), `aria-label="Jan Moran Ricardo, back to top"`. Right: only the menu button — 44px circle, 1.5px ink border, white, two-line icon, `aria-expanded` / `aria-controls="phone-menu"`. Section links, Contact and the language picker are hidden.
+- **Menu** (`layout/PhoneMenu.vue`, z 120 — under the language notice): full-screen cream sheet, `role="dialog"`. Top bar like the navbar with a 44px ink close button (cream ×). Sections (`<nav aria-label="Sections">`): rows ≥ 56px, bottom line, number (mono 12 muted, 22px) + name (Bricolage 700 30/1.1); numbers follow the section labels (no Gallery yet, so Contact is 07); the section in view when it opens is accent (`aria-current="location"`). Bottom: 5 language buttons (grid, gap 6, h 52, radius 12, code mono 14/700 over level mono 10 at 80%; selected = accent fill, `aria-pressed`) and Contact me (accent) / Download CV (ink outline), 2 columns, h 52, pill, 14/600 on one line. Opens with a 200ms fade + 8px slide (none with reduced motion); scroll locked; focus starts on Close, Tab trapped, Esc closes, focus back on the menu button. A section link or Contact closes it and scrolls there; a language closes it and switches (DE / LT show their notice, which returns focus to the menu button); it closes itself above 700px.
+- **Hero:** full screen under the bar — `100svh` (fallback `100vh`), min 560px, `margin-top: -60px`, ink while loading. The photo fills it (`object-fit: cover`, `object-position: var(--hero-photo-focus)` = `50% 20%`, the one value to tweak); phone loads a WebP of the same photo (26 KB instead of 66), desktop keeps its JPEG. `--gradient-hero-photo` over it (`--gradient-hero-photo-short`, starting higher, on phones ≤ 720px tall). Bottom block (padding `0 20px 36px`, gap 24): name 60px, "Jan Moran" cream, "Ricardo" `--color-accent-on-photo`; two buttons, 2 columns, h 52, gap 10, text 14/600 on one line (fits "Descarrega el CV" at 360): Contact me (cream fill, ink → `#contact`) and Download CV (`--color-hero-cv-bg` fill, `--color-hero-cv-border` border, cream). No growing on hover. Eyebrow, summary, socials, divider, backdrop, badge and "Scroll" are hidden on phone only. Text contrast measured on the photo: ≥ 4.8:1 at 360–430 wide (4.48:1 for "Ricardo" on a 568px-tall screen; large text needs 3:1). This hero is experimental — every phone rule is in one `@media` block in `HeroSection.vue`.
+- **About:** padding `48px 20px`, column, gap 18. Label mono 12 uppercase; title 38/1 with "& entrepreneur" on its own line, in ink. Only the first and the last of the desktop paragraphs (`about.paragraphs`), 16/1.65, 12px apart. Education: outlined card (1px line, radius 18), header "EDUCATION · DUAL DEGREE" (mono 11), rows ≥ 64px with a `--color-line-soft` top line: short degree name (16/600) over "UAB · 2021 – 2026" (13 muted); plain rows, no arrow, no pop-up (v3). Languages: cream card, radius 18, padding 16, "LANGUAGES" over one row of equal tiles (h 56, radius 12, code mono 15 over level mono 10): CA ES EN white with a line border, 700 ink, level accent · DE LT transparent, muted; tap shows the same pop-over as desktop (kept on screen), tapping again switches. No "every language I speak" line.
+
+### Phone (≤ 700px) — part 2: Experience ✅
+
+Spec `docs/PHONE_PART2_EXPERIENCE.md`; reference `docs/design-reference/PhoneHome.dc.html` (`<!-- EXPERIENCE`, `.xpc`). On phone `ExperienceSection` mounts `experience/ExperienceCards.vue` instead of the timeline (a `matchMedia` `v-if`: the timeline, its lanes and edge zones aren't on the page at all). Desktop unchanged (checked pixel for pixel at 1440).
+
+- **Section:** padding `48px 20px`, column, gap 18; label mono 12 uppercase; title 38/1. A list of cards, gap 18, newest first, from `experience.json`.
+- **Entry:** dates above the card (mono 12 muted, `formatRange`, "· now" for the current role). Card radius 20, 1px line border, white; accent border when open. **Current role** (`isCurrent`, today inside its dates): accent card, cream text, cream-tint chevron (`--color-on-accent-soft`), divider `--color-on-accent-rule`, project boxes `--color-on-accent-faint` with `--color-on-accent-rule` border. Its logo tile stays white so dark logos stay readable (the reference had a cream tint).
+- **Top part:** full-width `<button aria-expanded aria-controls>`, padding 18, gap 10: 44px logo tile (radius 12, tint, logo `contain` with 6px padding, else the short name in mono 10) · role (Bricolage 700 20/1.1) over organisation (13, 80%) · 28px chevron circle that turns 180° when open · the timeline box's description (14/1.55, 90%). Tapping toggles; one card open at a time; all start folded.
+- **Bottom part:** grid row 0fr → 1fr, .25s (none with reduced motion), `inert` while folded. 1px divider, padding `14px 0 16px`. "PROJECTS · n" (mono 11, 75%), then a swipe row (gap 10, scroll-snap, padding / scroll-padding `0 18px`, no scrollbar) of 168px project buttons — image 16:10 (`projectCover`, else tint), title 14/600, month mono 10 — newest first (`projectsOfRole`), each opening its project pop-up. "View details →" (14/600) bottom right. A transparent button fills the whole bottom part under all that (`z-index 0`; heading and "View details" `pointer-events: none`), so any other tap opens the experience pop-up; in Tab order it comes after the project buttons. No projects → no heading and no row.
+- **No jump:** the tapped card's top stays put — a card folding above it folds at once, then the page is scrolled back by the difference.
+
+### Phone (≤ 700px) — part 3: Projects, Achievements, Skills, no Gallery ✅
+
+Spec `docs/PHONE_PART3.md`; reference `docs/design-reference/PhoneHome.dc.html`. Each section swaps its desktop body for a phone component with `isPhone` (`composables/usePhone.js`, the one shared ≤ 700px flag); headers get phone styles (label mono 12 uppercase, title 38/1, padding `48px 0`, content inset 20px). Desktop unchanged (checked pixel for pixel at 1440 against `HEAD`).
+
+- **Swipe rows:** flex, `overflow-x: auto`, hidden scrollbar, 20px side padding / scroll-padding so the next card peeks in, `tabindex="-1"` (the buttons are the Tab stops). A native swipe never fires a tap.
+- **Marquee rows:** the desktop loop (`useMarquee`: one shared rAF loop, `scrollLeft`, so they can be swiped by hand too) with a new `duration` option (seconds per set). Pause on touch (1.5s after), off-screen, while a pop-up or their chip's sheet is open; with reduced motion one copy only, a plain swipe row. Copies are `aria-hidden`, buttons `tabindex="-1"`.
+- **Projects** (`project/PhoneProjects.vue`): pinned cards in a snapping row (300px, radius 20, cream, 16:9 image, title Bricolage 22, summary 14/1.55, skill chips at the bottom; equal heights); pager dots (active 18×6 accent pill, others 6×6 `--color-line-strong`) following the scroll; "MORE PROJECTS" then the carousel as a marquee (38s a loop, 200px cards, 4:3 image + title 15/600); "More on GitHub ↗" outline pill. Taps → project pop-up (on phone: the "use a computer" notice).
+- **Achievements** (`achievements/PhoneAchievements.vue`): the section is ink on phone, label `--color-accent-on-photo`, subline 15px at 75%. Award cards in a snapping row (290px, padding 20, radius 20, `--color-gold` border, `--color-gold-glow` fill, "★ Winner · 2025" mono 12 `--color-gold-on-dark`, event Bricolage 26, description 14 at 80%). "Also competed in" / "Took part in": label mono 11 at 60%, then one non-wrapping, non-moving swipe line of pill chips (h 44, 13px, `--color-on-accent-rule` border; won = gold border + glow + ★). Every tap opens the shared pop-over.
+- **Skills:** 10 marquee rows (`skills/PhoneSkillRow.vue`, small chips: padding `9px 14px`, 14/500, `margin-right: 8px`; featured = accent), even rows move left, odd right, 34 / 40 / 46s cycling. `phoneSkillRows` in `useSkills.js` deals every skill round-robin, deterministically (91 skills today → 9–10 a row, each once; with fewer skills each would appear twice, shifted so it never shares a column with the row next to it). "Tap a skill to see where I used it." (13 muted) below.
+- **Chip pop-over on phone:** `EventPopover` becomes a bottom sheet (full width, radius `20px 20px 0 0`, max 75vh, scrolls, slides up .22s, 44px close button top-right, no arrow). Same content and closers (button, Esc, tap outside, page scroll); a use inside opens its pop-up (on phone: the notice).
+- **Gallery:** not on the page yet; on phone the numbering is 01–06 — the menu and the Contact label say 06 (`contact.label` with 07 → 06), desktop keeps "07 — Contact".
+
+### Phone (≤ 700px) — part 4: Contact and footer ✅
+
+Spec `docs/PHONE_PART4_CONTACT.md`. Same components with phone `@media` rules; the form's behaviour (validation, Turnstile, `/api/contact`, sent / error screens) is unchanged. Desktop unchanged (whole page checked pixel for pixel at 1440 against `HEAD`).
+
+- **Contact:** cream section (not green), padding `48px 20px`. "06 — Contact" (mono 12 uppercase accent). Heading row: "Let's build / something." (Bricolage 44/.98, "something." accent; 40px under 375px wide so it never wraps) and a 48px round accent `mailto:` button with the mail icon (`contact.emailMe`). Intro text and the big email / LinkedIn buttons hidden (LinkedIn is in the footer).
+- **Form card:** white, 1px line, radius 20, padding 18, gap 14, margin-top 24. Title Bricolage 20; the "Goes straight to my inbox" note hidden. One column; labels 14/600 (hint 13 muted); inputs 48px, radius 12, 1px `--color-line-strong`, cream, **16px** (no iOS zoom); message 4 lines (124px, resizable). `inputmode` / `enterkeyhint` / `autocomplete` set. Turnstile full width (compact under 300px of room, i.e. at 360). Send: full-width pill, h 52, no growing on hover. A focused field the keyboard covers is scrolled back into view (`visualViewport`).
+- **Footer:** cream, top border `--color-line`, padding `28px 20px 36px`, centred column: links (Email · LinkedIn · GitHub · YouTube · CV, 15/500 ink, 44px tall, wrap, gap `4px 18px`, underline on hover / focus) over "© 2026 Jan Moran Ricardo · with ♥ from Barcelona" (13 muted, ♥ `--color-heart`).
+
+### Phone: pop-ups not available yet
+
+The project / education / experience pop-ups aren't designed for phones yet. On phone (≤ 700px) `useDetailModal` shows `layout/PhoneOnlyNotice.vue` instead of opening one — from any button, from a skill / achievement chip, and for `#project/<id>`-style links (the hash is dropped). Centred card like the language notice (cream, radius 24, `--shadow-modal`, max 400px, z 130): 48px tint tile with a laptop icon, the message (`phoneNotice.body`, 17/1.6) and one full-width accent button (`phoneNotice.ok`, h 48, pill). Button, Esc and the backdrop close it; focus starts on the button and returns to what was tapped; page scroll locked. Desktop opens the pop-ups as before.
 
 ### Drafts (🟡 — will be redesigned)
 

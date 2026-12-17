@@ -1,0 +1,126 @@
+{
+  "_comment": "Texts of src/assets/JSONs/experience.json in \"es\". Translate the values only: ids, src and url are there to match items. Empty or missing = English. Lists of paragraphs can have any length and order. Run \"npm run i18n\" after changing the English file.",
+  "experience": [
+    {
+      "id": "cvc",
+      "role": "Desarrollador de IA en prácticas",
+      "type": "Prácticas",
+      "description": "Dentro del Programa Talent Internships del CVC, construí modelos de visión por computador que segmentan nubes en imágenes de satélite, usando TensorFlow.",
+      "tagline": "Mi primera experiencia de principio a fin construyendo un modelo de IA, sobre imágenes de satélite.",
+      "overview": [
+        "Llevé un modelo desde los datos en bruto hasta un prototipo funcional: preparar las imágenes de satélite, diseñar la red, entrenarla y medir dónde fallaba.",
+        "El resultado fue un modelo y un informe que documenta todo el flujo de trabajo, para que otros pudieran ejecutarlo y seguir construyendo sobre él."
+      ],
+      "tasks": [
+        "Preparé imágenes de Sentinel-1 y Sentinel-2, emparejadas con máscaras de nubes de referencia, para entrenar un modelo de segmentación.",
+        "Diseñé, entrené y mejoré de forma iterativa una U-Net en TensorFlow, y aprendí dónde y por qué falla: ríos, lagos y sombras de montaña.",
+        "Documenté todo el flujo de trabajo en un informe para que el equipo pudiera ejecutar el modelo y construir sobre él."
+      ],
+      "media": [
+        {
+          "url": "https://youtu.be/RNXrKuMV064",
+          "alt": "Entrevista al final de las prácticas.",
+          "caption": "Entrevista al final de las prácticas."
+        },
+        {
+          "src": "/projects/cloud-segmentation/fotoOutput1.png",
+          "alt": "Captura de resultados del proyecto",
+          "caption": "Captura de resultados del proyecto"
+        }
+      ]
+    },
+    {
+      "id": "ieec",
+      "role": "Ingeniero junior",
+      "type": "Prácticas",
+      "description": "Dos años de prácticas en proyectos espaciales, junto a mis grados: de una antena de seguimiento de satélites a herramientas SDR y procesamiento de señal.",
+      "tagline": "Construyendo las herramientas que hay detrás de los proyectos de investigación espacial, de antenas a radios definidas por software.",
+      "overview": [
+        "Me incorporé al equipo de investigación SPCOMNAV cuando aún estudiaba y me quedé dos años, trabajando en él a la vez que cursaba mis grados.",
+        "Empecé haciendo interfaces de software para el equipo y después pasé a dos proyectos con hardware: un sistema de antena rotatoria y una herramienta para una nueva radio definida por software (USRP X440). Estos dos últimos se convirtieron en mis trabajos de fin de grado.",
+        "Todo lo que construí buscaba ampliar las capacidades del grupo de investigación. Me reunía cada semana con estudiantes de doctorado e investigadores sénior, gente de otra liga.",
+        "Estoy especialmente agradecido a mi tutor y mentor, José A. López-Salcedo, por su confianza y su apoyo desde el primer día."
+      ],
+      "tasks": [
+        "Construí una herramienta web que permite a todo el equipo ejecutar los scripts de procesamiento de señal de los demás, y la presenté en el Foro del IEEC.",
+        "Diseñé y construí un sistema de antena rotatoria que sigue satélites LEO y recibió señales de ORBCOMM.",
+        "Creé una herramienta que facilita a los investigadores el uso de la nueva SDR USRP X440.",
+        "Aprendí a llevar un proyecto desde la idea hasta la documentación, y convertí dos de ellos en mis trabajos de fin de grado."
+      ],
+      "media": [
+        {
+          "src": "/projects/rotatory-antenna-system/antena_project_foto.png",
+          "alt": "El rotador de la antena sobre una mesa al aire libre, junto a un portátil con su interfaz de control",
+          "caption": "El rotador de la antena durante una prueba"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=BQt4AMmJ8hA",
+          "alt": "La antena siguiendo con éxito el paso de un satélite",
+          "caption": "Una prueba de seguimiento exitosa durante el paso de un satélite"
+        },
+        {
+          "src": "/projects/rotatory-antenna-system/AntennaWorkStation.jpg",
+          "alt": "La estación de trabajo de control de la antena",
+          "caption": "La estación de trabajo"
+        },
+        {
+          "src": "/projects/rotatory-antenna-system/Orbcom_capture.png",
+          "alt": "Señal de ORBCOMM recibida durante un paso",
+          "caption": "Señal de ORBCOMM recibida durante un paso"
+        },
+        {
+          "src": "/projects/usrp-x440-tool/RealCapture.png",
+          "alt": "Montaje para capturar una señal real",
+          "caption": "Montaje de captura — señal real"
+        },
+        {
+          "src": "/projects/usrp-x440-tool/Signal.png",
+          "alt": "Una señal del satélite Iridium capturada con la herramienta",
+          "caption": "Una señal de Iridium, capturada con la herramienta"
+        },
+        {
+          "src": "/projects/signal-processing-ui/GNSSResults.png",
+          "alt": "La página de resultados GNSS de la aplicación web",
+          "caption": "Página de resultados GNSS"
+        }
+      ]
+    },
+    {
+      "id": "eye",
+      "role": "Joven emprendedor",
+      "type": "Programa",
+      "description": "Me incorporé al programa Erasmus para Jóvenes Emprendedores en Kaunas, Lituania, para impulsar BitSpace y afinar mis habilidades emprendedoras.",
+      "tagline": "Meses en Kaunas trabajando con LithuaniaBIO en BSProof, y construyendo BitSpace a la vez.",
+      "overview": [
+        "Erasmus para Jóvenes Emprendedores es un programa europeo que envía a nuevos emprendedores al extranjero para aprender de un emprendedor con experiencia.",
+        "En mi caso, trabajé con LithuaniaBIO y me uní al proyecto BSProof, una app que califica los suplementos según la evidencia científica, construida con tres estudiantes de emprendimiento de Lituania y Azerbaiyán.",
+        "Al mismo tiempo, seguí desarrollando BitSpace: fuera de mi horario de trabajo dediqué mucho tiempo a construir la app y nuestra serie Building BitSpace.",
+        "Terminé el programa con muchos conocimientos y mucha experiencia nuevos, pero la mayor lección se resume en una cita de Alex Hormozi:",
+        "«El emprendimiento es el mejor vehículo de desarrollo personal, porque te obliga a enfrentarte a las debilidades que has estado evitando»."
+      ],
+      "tasks": [
+        "Ayudé a construir BSProof, una app que califica los suplementos según la evidencia científica, trabajando con LithuaniaBIO.",
+        "Conseguimos el segundo puesto en el BioRed Hackathon de Lituania con BSProof.",
+        "Seguí desarrollando la app de BitSpace y nuestra serie Building BitSpace durante el intercambio, acercando el MVP al lanzamiento.",
+        "Aprendí que, para crecer, hay que enfrentarse a las propias debilidades."
+      ],
+      "media": [
+        {
+          "src": "/projects/bs-proof/josegon.jpg",
+          "alt": "Yo en el hackathon",
+          "caption": "Yo en el hackathon"
+        },
+        {
+          "src": "/projects/bitspace/kaunas.png",
+          "alt": "Construyendo BitSpace desde Kaunas, Lituania",
+          "caption": "Construyendo BitSpace desde Kaunas, Lituania"
+        },
+        {
+          "src": "/projects/bs-proof/computermenu.png",
+          "alt": "Página de inicio de la web de BSProof",
+          "caption": "Página de inicio de la web de BSProof"
+        }
+      ]
+    }
+  ]
+}

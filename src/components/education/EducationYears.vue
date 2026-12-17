@@ -1,5 +1,6 @@
 <script setup>
 // "Year by year": one card per academic year, newest in view — docs/EDUCATION_POPUP.md §3.4.
+import { t } from '../../i18n/index.js'
 import { nextTick, onMounted, ref } from 'vue'
 
 defineProps({
@@ -23,8 +24,8 @@ onMounted(async () => {
 
 <template>
   <section class="block">
-    <h3 class="heading">Year by year</h3>
-    <ol ref="scroller" class="years" tabindex="0" aria-label="Year by year, scrollable" data-year-scroller>
+    <h3 class="heading">{{ t('education.yearByYear') }}</h3>
+    <ol ref="scroller" class="years" tabindex="0" :aria-label="t('education.yearsRegion')" data-year-scroller>
       <li v-for="year in years" :key="year.index" class="year" :class="{ 'is-open': openIndex === year.index }">
         <button
           type="button"
@@ -42,7 +43,7 @@ onMounted(async () => {
             <span v-for="subject in year.subjects" :key="subject" class="year__subject">{{ subject }}</span>
           </span>
           <span class="year__peek">
-            <span class="year__peek-label">Also that year</span>
+            <span class="year__peek-label">{{ t('education.alsoThatYear') }}</span>
             <span class="year__arrow" aria-hidden="true">↓</span>
           </span>
         </button>
@@ -69,7 +70,7 @@ onMounted(async () => {
               <span class="also__sub">{{ item.sub }}</span>
             </span>
           </template>
-          <p v-if="!year.items.length" class="also__none">Just the degree this year.</p>
+          <p v-if="!year.items.length" class="also__none">{{ t('education.justTheDegree') }}</p>
         </div>
       </li>
     </ol>

@@ -65,4 +65,10 @@ const isOpen = computed(() => !!button.value && open.value?.chip === button.valu
 .chip:focus-visible {
   outline-offset: 2px; /* stays inside the row, which clips */
 }
+
+/* Phone rows — docs/PHONE_PART3.md §3 */
+.chip--small {
+  padding: 9px 14px;
+  font-size: 14px;
+}
 </style>

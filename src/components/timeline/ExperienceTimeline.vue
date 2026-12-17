@@ -1,7 +1,8 @@
 <script setup>
 // Horizontal, scrollable experience timeline — spec in docs/TIMELINE.md.
+import { t } from '../../i18n/index.js'
 import { computed, nextTick, onBeforeUnmount, onMounted, onUpdated, ref, shallowRef, watch } from 'vue'
-import { experience } from '../../assets/JSONs/experience.json'
+import { experience } from '../../composables/useExperience.js'
 import { education } from '../../composables/useEducation.js'
 import { projects, projectById } from '../../composables/useProjects.js'
 import { buildTimeline, createTextMeasurer } from '../../composables/useTimelineScale.js'
@@ -46,7 +47,7 @@ const lanes = [
     start: entry.start,
     end: entry.end,
     educationId: entry.id,
-    ariaLabel: `Open studies: ${entry.laneLabel.right}`,
+    ariaLabel: t('timeline.openStudies', { name: entry.laneLabel.right }),
   })),
   ...projects
     .filter((p) => p.lane === 'venture')
@@ -57,7 +58,7 @@ const lanes = [
       right: p.laneLabel.right,
       start: p.start,
       end: p.end,
-      ariaLabel: `Open project: ${p.title}`,
+      ariaLabel: t('projects.open', { title: p.title }),
     })),
 ]
 
@@ -186,7 +187,7 @@ onBeforeUnmount(() => {
     :class="{ 'is-dragging': edges.dragging.value }"
     tabindex="0"
     role="region"
-    aria-label="Studies and work experience timeline, scrollable"
+    :aria-label="t('timeline.region')"
     @scroll="onScroll"
     v-on="edges.dragHandlers"
   >

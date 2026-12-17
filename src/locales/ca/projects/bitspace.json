@@ -1,0 +1,118 @@
+{
+  "_comment": "Texts of src/assets/JSONs/projects/bitspace.json in \"ca\". Translate the values only: ids, src and url are there to match items. Empty or missing = English. Lists of paragraphs can have any length and order. Run \"npm run i18n\" after changing the English file.",
+  "title": "BitSpace",
+  "tagline": "El Tamagotchi per al teu benestar digital. Un entorn digital gamificat on et cuides a tu mateix cuidant el teu Bit.",
+  "summary": "BitSpace és una aplicació gamificada pensada per arreglar els teus hàbits digitals. Pensa-hi com un Tamagotchi per al teu benestar digital.",
+  "laneLabel": {
+    "left": "Cofundador · Emprenedor",
+    "right": "BitSpace · Benestar digital"
+  },
+  "role": "Cofundador",
+  "context": "Startup · equip de tres",
+  "overview": [
+    "BitSpace és un projecte emprenedor que desenvolupo amb dos companys d'equip.",
+    "Volem ajudar els joves a millorar la seva relació amb la tecnologia: cuides una mascota virtual, el teu Bit, cuidant els teus propis hàbits digitals.",
+    "Tot va començar com un repte guanyador d'un concurs (iFest) que se'ns va anar de les mans. Des d'aleshores hem participat en dos programes d'acceleració (iFest Acceleration i AI Accelerator), ens han concedit un estand i l'oportunitat de fer un pitch a inversors al 4YFN durant el MWC, i hem sortit un parell de vegades a la ràdio local.",
+    "L'MVP de BitSpace està previst per a Google Play el febrer del 2027. També tenim una sèrie a YouTube on expliquem com el construïm.",
+    "Construir BitSpace m'ha ensenyat a pensar com un emprenedor, a més de com un enginyer."
+  ],
+  "media": [
+    {
+      "url": "https://www.youtube.com/watch?v=_nr1aYtYGeY",
+      "alt": "Primer episodi de la sèrie Building BitSpace",
+      "caption": "Primer episodi de la sèrie Building BitSpace"
+    },
+    {
+      "src": "/projects/bitspace/mwc.jpg",
+      "alt": "L'equip de BitSpace al 4YFN, MWC",
+      "caption": "L'equip de BitSpace al 4YFN, MWC"
+    },
+    {
+      "src": "/projects/bitspace/ifest.jpg",
+      "alt": "L'equip de BitSpace al concurs de reptes iFest",
+      "caption": "L'equip de BitSpace al concurs de reptes iFest"
+    },
+    {
+      "src": "/projects/bitspace/rsv.jpg",
+      "alt": "L'equip de BitSpace a Ràdio Sant Vicenç dels Horts",
+      "caption": "L'equip de BitSpace a Ràdio Sant Vicenç dels Horts"
+    },
+    {
+      "src": "/projects/bitspace/lisbon.jpg",
+      "alt": "L'equip de BitSpace al curs d'acceleració d'iFest a Lisboa",
+      "caption": "L'equip de BitSpace al curs d'acceleració d'iFest a Lisboa"
+    },
+    {
+      "src": "/projects/bitspace/aiaccelerate.jpg",
+      "alt": "Construint BitSpace des de Kaunas, Lituània",
+      "caption": "Construint BitSpace des de Kaunas, Lituània"
+    },
+    {
+      "src": "/projects/bitspace/kaunas.png",
+      "alt": "Construint BitSpace des de Kaunas, Lituània",
+      "caption": "Construint BitSpace des de Kaunas, Lituània"
+    }
+  ],
+  "highlights": [
+    {
+      "label": "iFest",
+      "title": "Guanya l'iFest",
+      "text": "Vam guanyar el concurs de reptes iFest, vam participar en el seu curs d'acceleració a Lisboa i vam decidir que valia la pena apostar per BitSpace."
+    },
+    {
+      "label": "Progrés",
+      "title": "AI Accelerator i MWC",
+      "text": "Vam aprendre els fonaments de l'emprenedoria i vam avançar en la idea i en el negoci que hi ha al darrere."
+    },
+    {
+      "label": "Erasmus",
+      "title": "Construeix l'app",
+      "text": "Cadascun de nosaltres se'n va anar d'Erasmus, i entre tots vam desenvolupar l'aplicació de BitSpace."
+    },
+    {
+      "label": "Llançament",
+      "title": "Llança BitSpace",
+      "text": "BitSpace està previst que es llanci a Google Play el febrer del 2027. Ja veurem fins on ens porta."
+    }
+  ],
+  "outcomes": [
+    {
+      "value": "1r",
+      "label": "Concurs de reptes iFest"
+    },
+    {
+      "value": "3",
+      "label": "Aparicions als mitjans"
+    },
+    {
+      "value": "2.000€",
+      "label": "en premis"
+    },
+    {
+      "value": "2",
+      "label": "Programes d'acceleració"
+    },
+    {
+      "value": "4YFN",
+      "label": "Hi vam fer un pitch i vam tenir un estand"
+    },
+    {
+      "value": "6 mesos",
+      "label": "d'Erasmus a Lituània"
+    }
+  ],
+  "links": [
+    {
+      "url": "https://bitspace.es",
+      "label": "Web"
+    },
+    {
+      "url": "https://www.youtube.com/@BitSpaceDigitalWellbeing",
+      "label": "Canal de YouTube"
+    },
+    {
+      "url": "https://www.linkedin.com/company/bitspace-digital-wellbeing",
+      "label": "Pàgina de LinkedIn"
+    }
+  ]
+}

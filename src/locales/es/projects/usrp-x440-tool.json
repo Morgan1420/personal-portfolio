@@ -1,0 +1,88 @@
+{
+  "_comment": "Texts of src/assets/JSONs/projects/usrp-x440-tool.json in \"es\". Translate the values only: ids, src and url are there to match items. Empty or missing = English. Lists of paragraphs can have any length and order. Run \"npm run i18n\" after changing the English file.",
+  "title": "USRP X440 Tool",
+  "tagline": "Una herramienta que reduce la captura de señales con la USRP X440 —una SDR de muestreo directo— a unas pocas entradas sencillas.",
+  "summary": "Una herramienta en Python con una interfaz sencilla que facilita a los investigadores el uso de la SDR USRP X440 de Ettus, de muestreo directo.",
+  "role": "Ingeniero junior",
+  "context": "IEEC · equipo de investigación SPCOMNAV",
+  "overview": [
+    "La USRP X440 es una radio definida por software (SDR) basada en una arquitectura de muestreo directo: digitaliza las señales directamente en su radiofrecuencia, sin etapa de frecuencia intermedia. Eso la hace muy potente, pero también difícil de configurar para cada captura.",
+    "El principal reto fue entender cómo funciona el muestreo directo. El conversor muestrea, a propósito, muy por debajo del doble de la frecuencia portadora y se apoya en el aliasing: cada señal aparece como una réplica a una frecuencia más baja, y qué réplica obtienes depende de la zona de Nyquist en la que cae la señal.",
+    "El objetivo era ocultar todo eso: los investigadores describen la señal que quieren grabar y la herramienta calcula todo lo que necesita el dispositivo.",
+    "La solución es una herramienta en Python con una interfaz sencilla. A partir de la frecuencia central y el ancho de banda de la señal, encuentra la zona de Nyquist y la banda de captura, carga la imagen de FPGA adecuada en el dispositivo y ejecuta la captura.",
+    "También fue mi trabajo de fin de grado de Ingeniería Informática en la UAB: una estación de seguimiento de megaconstelaciones de satélites LEO construida sobre un dispositivo RFSoC programable de alta velocidad. En la galería hay una señal de Iridium capturada con la estación."
+  ],
+  "media": [
+    {
+      "src": "/projects/usrp-x440-tool/RealCapture.png",
+      "alt": "Montaje para capturar una señal real",
+      "caption": "Montaje de captura — señal real"
+    },
+    {
+      "src": "/projects/usrp-x440-tool/atificialsignal.png",
+      "alt": "Montaje para capturar una señal generada artificialmente",
+      "caption": "Montaje de captura — señal de prueba generada"
+    },
+    {
+      "src": "/projects/usrp-x440-tool/pipeline.png",
+      "alt": "Diagrama de la arquitectura de captura de la USRP X440",
+      "caption": "La arquitectura de captura de la USRP X440"
+    },
+    {
+      "src": "/projects/usrp-x440-tool/Signal.png",
+      "alt": "Una señal del satélite Iridium capturada con la herramienta",
+      "caption": "Una señal de Iridium, capturada con la herramienta"
+    },
+    {
+      "src": "/projects/usrp-x440-tool/UI_main.png",
+      "alt": "Interfaz — entrada de la señal deseada y de las distintas opciones de captura.",
+      "caption": "Interfaz — entrada de la señal deseada y de las distintas opciones de captura."
+    },
+    {
+      "src": "/projects/usrp-x440-tool/UI_hardware_set.png",
+      "alt": "Interfaz — pantalla de configuración del hardware",
+      "caption": "Interfaz — pantalla de configuración del hardware"
+    },
+    {
+      "src": "/projects/usrp-x440-tool/UI_partialoptions.png",
+      "alt": "Interfaz — representación de las bandas de captura",
+      "caption": "Interfaz — representación de las bandas de captura"
+    }
+  ],
+  "highlights": [
+    {
+      "label": "Señal",
+      "title": "Elige la señal",
+      "text": "Introduce la frecuencia central y el ancho de banda de la señal que quieres capturar."
+    },
+    {
+      "label": "Bandas",
+      "title": "Calcula las bandas",
+      "text": "Averigua en qué zona de Nyquist cae la señal y, por tanto, qué banda de captura debe usar la USRP X440."
+    },
+    {
+      "label": "FPGA",
+      "title": "Carga la imagen adecuada",
+      "text": "Cambia la imagen de la FPGA de la USRP X440 para que coincida con la banda de captura."
+    },
+    {
+      "label": "Captura",
+      "title": "Captura la señal",
+      "text": "Ejecuta la captura y graba la señal directamente en RF."
+    }
+  ],
+  "links": [
+    {
+      "url": "/projects/usrp-x440-tool/TFG-GEI_Desenvolupament-duna-estació-de-seguiment-de-megaconstel-lacions-de-satèl-lits-LEO-mitjançant-un-dispositiu-RFSoC-programable-dalta-velocitat_JanMoranRicardo.pdf",
+      "label": "Trabajo de fin de grado — memoria (en catalán)"
+    },
+    {
+      "url": "/projects/usrp-x440-tool/TFG_GEI_Presentació.pdf",
+      "label": "Trabajo de fin de grado — presentación (en catalán)"
+    },
+    {
+      "url": "https://github.com/Morgan1420/USRP_X440_wizard",
+      "label": "Repositorio de GitHub"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "_comment": "Texts of src/assets/JSONs/projects/bsproof.json in \"es\". Translate the values only: ids, src and url are there to match items. Empty or missing = English. Lists of paragraphs can have any length and order. Run \"npm run i18n\" after changing the English file.",
+  "title": "BSProof",
+  "tagline": "Una aplicación que califica lo bien que funciona un suplemento, a partir de la evidencia científica.",
+  "summary": "Una aplicación que califica los suplementos según la evidencia científica, para poner orden en el ruido y la confusión a la hora de comprarlos.",
+  "role": "Co-desarrollador",
+  "context": "Erasmus para Jóvenes Emprendedores",
+  "overview": [
+    "Los suplementos están por todas partes, y también la confusión sobre cuáles funcionan de verdad. BSProof es una aplicación que califica los suplementos, como la vitamina D o el magnesio, según la evidencia científica que hay detrás.",
+    "Haces una foto de la etiqueta de un suplemento y un algoritmo revisa la investigación que hay sobre él, califica lo bien que funciona y te presenta el resultado de forma clara y estructurada.",
+    "Ayudé a construirla con tres estudiantes de emprendimiento de Lituania y Azerbaiyán, dentro del programa Erasmus para Jóvenes Emprendedores.",
+    "Me enseñó cómo es desarrollar y lanzar una aplicación desde el punto de vista de un emprendedor, que es exactamente lo que ahora hago con BitSpace."
+  ],
+  "media": [
+    {
+      "src": "/projects/bs-proof/computermenu.png",
+      "alt": "Página de inicio de la web de BSProof",
+      "caption": "Página de inicio de la web de BSProof"
+    },
+    {
+      "src": "/projects/bs-proof/screenshots.png",
+      "alt": "Algunas pantallas de la aplicación",
+      "caption": "Algunas pantallas de la aplicación BSProof"
+    },
+    {
+      "src": "/projects/bs-proof/josegon.jpg",
+      "alt": "Yo en el hackathon",
+      "caption": "Yo en el hackathon"
+    }
+  ],
+  "highlights": [
+    {
+      "label": "Escanea",
+      "title": "Escanea el suplemento",
+      "text": "El usuario hace una foto de la etiqueta del suplemento y la aplicación extrae sus ingredientes."
+    },
+    {
+      "label": "Lee",
+      "title": "Lee la literatura",
+      "text": "El algoritmo busca artículos y estudios sobre el suplemento y extrae sus resultados."
+    },
+    {
+      "label": "Califica",
+      "title": "Califica la evidencia",
+      "text": "Cada resultado se califica según su desenlace, su certeza y la credibilidad del estudio que hay detrás."
+    },
+    {
+      "label": "Presenta",
+      "title": "Presenta el veredicto",
+      "text": "Los datos se filtran hasta llegar a una respuesta clara, para que el usuario sepa si es probable que el suplemento funcione."
+    }
+  ],
+  "outcomes": [
+    {
+      "value": "2.º puesto",
+      "label": "Hackathon BioRed, Lituania"
+    }
+  ],
+  "links": [
+    {
+      "url": "https://bs-proof-dashboard.vercel.app/",
+      "label": "Aplicación web de BSProof"
+    },
+    {
+      "url": "https://github.com/IceFrosst/BS-PROOF",
+      "label": "Repositorio de GitHub"
+    }
+  ]
+}

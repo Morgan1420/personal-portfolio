@@ -1,0 +1,84 @@
+{
+  "_comment": "Texts of src/assets/JSONs/projects/sumo-robot.json in \"es\". Translate the values only: ids, src and url are there to match items. Empty or missing = English. Lists of paragraphs can have any length and order. Run \"npm run i18n\" after changing the English file.",
+  "title": "Sumo Robot",
+  "tagline": "Un robot autónomo construido para librar combates de sumo en la competición AESSBOT26, diseñado de principio a fin, del hardware al software.",
+  "summary": "Un robot de sumo que mi hermano y yo diseñamos y construimos desde cero para la competición AESSBOT26.",
+  "role": "Maker",
+  "context": "AESSBOT26",
+  "overview": [
+    "Mi hermano y yo nos apuntamos a la competición de robots de sumo AESSBOT26 para poner a prueba nuestras habilidades en diseño de sistemas embebidos autónomos.",
+    "Construimos el robot desde cero, del diseño 3D al algoritmo de lucha. El principal reto fue cumplir todas las normas de la competición sin perder competitividad.",
+    "Fuimos esperando hacerlo mal, así que ganar 3 de nuestros 4 combates fue una sorpresa. Eso sí, en la batalla final, todos contra todos, perdimos de forma bastante espectacular.",
+    "Lo que más disfruté no fue luchar, sino construir el robot con mi hermano. Fue nuestro primer proyecto juntos y disfruté cada segundo."
+  ],
+  "media": [
+    {
+      "src": "/projects/sumo-robot/robbie.jpg",
+      "alt": "La Cucaracha, nuestro robot de sumo",
+      "caption": "La Cucaracha, nuestro robot de sumo"
+    },
+    {
+      "url": "https://youtube.com/shorts/15IZqgunTEk?feature=share",
+      "alt": "La Cucaracha contra PipInstallIA",
+      "caption": "La Cucaracha contra PipInstallIA"
+    },
+    {
+      "url": "https://youtube.com/shorts/lEoz69q3Gwo?feature=share",
+      "alt": "La Cucaracha contra ASHFU",
+      "caption": "La Cucaracha contra ASHFU"
+    },
+    {
+      "url": "https://youtube.com/shorts/URLZ7TAVjys?feature=share",
+      "alt": "La Cucaracha contra Payo Industries",
+      "caption": "La Cucaracha contra Payo Industries"
+    },
+    {
+      "url": "https://youtube.com/shorts/P-AKG43XgLk?feature=share",
+      "alt": "La Cucaracha contra Bobobot",
+      "caption": "La Cucaracha contra Bobobot"
+    },
+    {
+      "src": "/projects/sumo-robot/robbie_manssoldant.jpg",
+      "alt": "Montando los componentes del robot",
+      "caption": "Montando el robot"
+    },
+    {
+      "src": "/projects/sumo-robot/robie_push.jpg",
+      "alt": "La Cucaracha empujando a PipInstallIA",
+      "caption": "La Cucaracha empujando a PipInstallIA"
+    }
+  ],
+  "highlights": [
+    {
+      "label": "Rastreo",
+      "title": "Busca al oponente",
+      "text": "En cuanto empieza el combate, el robot gira lo más rápido que puede para buscar a su oponente."
+    },
+    {
+      "label": "Fijación",
+      "title": "Fija el objetivo",
+      "text": "Detecta al oponente y lo fija como objetivo con sensores de ultrasonidos."
+    },
+    {
+      "label": "Embestida",
+      "title": "Sácalo del ring",
+      "text": "Una vez fijado el objetivo, el robot embiste al oponente a toda velocidad hasta sacarlo del ring."
+    }
+  ],
+  "outcomes": [
+    {
+      "value": "3/4",
+      "label": "Combates ganados"
+    }
+  ],
+  "links": [
+    {
+      "url": "https://lnkd.in/p/dTBa8iR2",
+      "label": "Publicación de LinkedIn"
+    },
+    {
+      "url": "https://github.com/Morgan1420/Robbie",
+      "label": "Repositorio de GitHub"
+    }
+  ]
+}

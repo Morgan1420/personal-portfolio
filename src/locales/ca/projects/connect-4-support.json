@@ -1,0 +1,64 @@
+{
+  "_comment": "Texts of src/assets/JSONs/projects/connect-4-support.json in \"ca\". Translate the values only: ids, src and url are there to match items. Empty or missing = English. Lists of paragraphs can have any length and order. Run \"npm run i18n\" after changing the English file.",
+  "title": "Estructura Connecta-4",
+  "tagline": "Una estructura automatitzada que deixa caure les fitxes del Connecta 4 al tauler per tu, perquè no ho hagis de fer tu.",
+  "summary": "Un projecte universitari on quatre persones vam construir una estructura automatitzada que deixa caure les fitxes del Connecta 4 per tu, controlada per una placa de microcontrolador NXP FRDM-MCXA153.",
+  "role": "Co-maker",
+  "context": "Projecte universitari",
+  "overview": [
+    "Un projecte universitari se'ns va anar una mica de les mans: juntament amb tres companys de classe, vaig prototipar una estructura 3D que selecciona les fitxes del Connecta 4 i les deixa caure al tauler.",
+    "L'objectiu de l'assignatura era aprendre com es comuniquen els microcontroladors amb el món, fent servir protocols de comunicació i perifèrics (UART, I2C, SPI, GPIO) en una placa NXP FRDM-MCXA153.",
+    "El que més em va quedar és la quantitat de coses que es poden aprendre en sistemes encastats, i que vull continuar fent projectes com aquest."
+  ],
+  "media": [
+    {
+      "url": "https://youtu.be/3RhGnsiJbT8",
+      "alt": "L'estructura del Connecta 4 deixant caure fitxes",
+      "caption": "Una prova de l'estructura"
+    },
+    {
+      "src": "/projects/connect4/connecta.webp",
+      "alt": "Foto de l'estructura del Connecta 4",
+      "caption": "Foto de l'estructura del Connecta 4"
+    },
+    {
+      "src": "/projects/connect4/diagram.png",
+      "alt": "Diagrama de funcionament de l'estructura del Connecta 4",
+      "caption": "Diagrama de funcionament de l'estructura"
+    }
+  ],
+  "highlights": [
+    {
+      "label": "Llegeix",
+      "title": "Llegeix l'entrada de l'usuari",
+      "text": "Des d'un panell de botons, els jugadors poden moure la columna, deixar caure una fitxa o reiniciar la partida."
+    },
+    {
+      "label": "Mou",
+      "title": "Mou el braç",
+      "text": "Un motor pas a pas mou el braç al llarg del tauler, i un microinterruptor impedeix que se'n surti dels límits."
+    },
+    {
+      "label": "Deixa caure",
+      "title": "Selecciona i deixa caure la fitxa",
+      "text": "Un petit servo agafa la fitxa del jugador que toca i la deixa caure al braç."
+    },
+    {
+      "label": "Controla",
+      "title": "Executa la lògica del joc",
+      "text": "Porta el compte de a qui li toca i de l'estat de la partida, perquè els jugadors no ho hagin de fer."
+    }
+  ],
+  "outcomes": [
+    {
+      "value": "10/10",
+      "label": "Nota final del projecte"
+    }
+  ],
+  "links": [
+    {
+      "url": "https://github.com/aleixJ/Connect_4_frdmmcxa153",
+      "label": "Repositori de GitHub"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 <script setup>
 // Carousel item — PROJECTS_SECTION.md §4. Click, tabindex and aria-hidden fall through to the button.
+import { t } from '../../i18n/index.js'
 import { computed } from 'vue'
 import { projectCover } from '../../composables/useProjects.js'
 import ProjectSkillChips from './ProjectSkillChips.vue'
@@ -13,7 +14,7 @@ const cover = computed(() => projectCover(props.project))
 </script>
 
 <template>
-  <button type="button" class="item" :aria-label="`Open project: ${project.title}`">
+  <button type="button" class="item" :aria-label="t('projects.open', { title: project.title })">
     <span class="item__image" :class="`item__image--${placeholder % 3}`">
       <img
         v-if="cover"
@@ -24,7 +25,7 @@ const cover = computed(() => projectCover(props.project))
         loading="lazy"
       />
       <span v-else class="item__placeholder">
-        <span>[Image]</span>
+        <span>{{ t('projects.imagePlaceholderShort') }}</span>
         <span class="item__placeholder-title">{{ project.title }}</span>
       </span>
     </span>
@@ -32,7 +33,7 @@ const cover = computed(() => projectCover(props.project))
       <span class="item__info-inner">
         <span class="item__title">{{ project.title }}</span>
         <ProjectSkillChips :skills="project.skills" />
-        <span class="item__view">View project <span aria-hidden="true">→</span></span>
+        <span class="item__view">{{ t('projects.view') }} <span aria-hidden="true">→</span></span>
       </span>
     </span>
   </button>

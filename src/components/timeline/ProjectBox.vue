@@ -1,5 +1,6 @@
 <script setup>
 // Project of an open work box. Slides out from behind it; click → detail pop-up.
+import { t } from '../../i18n/index.js'
 defineProps({
   project: { type: Object, required: true }, // { title, duration, durationSpace, x, w }
   slide: { type: Object, required: true },
@@ -12,7 +13,7 @@ defineProps({
     type="button"
     class="project tl-clickable"
     :style="{ left: `${project.x}px`, width: `${project.w}px` }"
-    :aria-label="`Open project: ${project.title} (${project.duration})`"
+    :aria-label="t('timeline.openProjectDuration', { title: project.title, duration: project.duration })"
   >
     <span :ref="slide.t" class="project__name" :style="{ maxWidth: `calc(100% - ${project.durationSpace}px)` }">
       {{ project.title }}

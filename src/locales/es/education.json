@@ -1,0 +1,121 @@
+{
+  "_comment": "Texts of src/assets/JSONs/education.json in \"es\". Translate the values only: ids, src and url are there to match items. Empty or missing = English. Lists of paragraphs can have any length and order. Run \"npm run i18n\" after changing the English file.",
+  "education": [
+    {
+      "id": "telecom",
+      "degree": "Ingeniería de Telecomunicaciones",
+      "fullName": "Grado en Ingeniería Electrónica de Telecomunicaciones",
+      "type": "Grado",
+      "laneLabel": {
+        "left": "Estudiante de ingeniería",
+        "right": "Ingeniería de Telecomunicaciones · UAB"
+      },
+      "tagline": "Siempre me pregunté qué hacía un ingeniero de telecomunicaciones. Ahora me pregunto qué no hace.",
+      "media": [
+        {
+          "src": "/education/orla.jpg",
+          "alt": "La orla de graduación de 2026 de la escuela de ingeniería",
+          "caption": "La orla de nuestra promoción"
+        },
+        {
+          "src": "/education/aa.jpg",
+          "alt": "Foto de graduación",
+          "caption": "Foto de graduación"
+        },
+        {
+          "src": "/education/Lab.png",
+          "alt": "Trabajando en el laboratorio de la universidad",
+          "caption": "Trabajando en el laboratorio"
+        }
+      ],
+      "overview": [
+        "Estudiar telecomunicaciones ha sido un proceso duro pero gratificante.",
+        "Recuerdo pensar al principio que lo entendía todo: sí, claro, las ecuaciones de Maxwell tenían sentido, los números complejos no eran tan complejos y sumar impedancias era simplemente sumar.",
+        "Pero llegan segundo y tercero y lo básico empieza a acumularse de verdad. Cuesta encajar las ecuaciones de Maxwell en la teoría de líneas de transmisión, ver dónde se esconden los números complejos dentro de un transceptor QSFP y entender el condensador de un integrador.",
+        "Por suerte, si dibujas suficientes líneas, todos los puntos acaban conectándose y empieza a asomar la belleza que hay detrás de la transformada de Fourier.",
+        "Lo que más disfruté fue el diseño de circuitos: hacer filtros y moduladores, y quemar amplificadores operacionales en el laboratorio.",
+        "Cerré el grado con un trabajo de fin de grado sobre una antena de seguimiento de satélites, que puso en práctica la mayor parte de lo que había aprendido.",
+        "Estudiar telecomunicaciones ha sido una de las mejores decisiones de mi vida."
+      ],
+      "years": [
+        {
+          "line": "Aprendiendo lo básico: Fourier, Maxwell y diseño de circuitos.",
+          "subjects": []
+        },
+        {
+          "line": "Intentando entender la teoría de líneas de transmisión y qué hace que algo sea una señal.",
+          "subjects": []
+        },
+        {
+          "line": "Trabajando con procesamiento de señal y los primeros circuitos con aplicaciones reales.",
+          "subjects": []
+        },
+        {
+          "line": "Diseñé toda la cadena electrónica de una radio: generadores de señal, mezcladores, filtros, todo lo que se puede encontrar en una radio.",
+          "subjects": []
+        },
+        {
+          "line": "Trabajé en mi trabajo de fin de grado y aprendí sobre microelectrónica e IA.",
+          "subjects": []
+        }
+      ]
+    },
+    {
+      "id": "computer",
+      "degree": "Ingeniería Informática",
+      "fullName": "Grado en Ingeniería Informática",
+      "type": "Grado",
+      "laneLabel": {
+        "left": "Estudiante de ingeniería",
+        "right": "Ingeniería Informática · UAB"
+      },
+      "tagline": "La IA ha sacudido el sector, pero siempre estuve destinado a ser ingeniero informático.",
+      "media": [
+        {
+          "src": "/education/orla.jpg",
+          "alt": "La orla de graduación de 2026 de la escuela de ingeniería",
+          "caption": "La orla de nuestra promoción"
+        },
+        {
+          "src": "/education/aa.jpg",
+          "alt": "Foto de graduación",
+          "caption": "Foto de graduación"
+        },
+        {
+          "src": "/education/Lab.png",
+          "alt": "Trabajando en el laboratorio de la universidad",
+          "caption": "Trabajando en el laboratorio"
+        }
+      ],
+      "overview": [
+        "La ingeniería informática siempre ha sido mi fuerte y, como ya sabía programar antes de llegar a la universidad, el primer curso fue solo un calentamiento.",
+        "Después todo se complicó un poco, aunque no fue menos divertido. Disfruté pensando en la lógica detrás de los algoritmos de búsqueda y entendiendo cómo se entrena una IA.",
+        "También disfruté mucho con la optimización de código y la paralelización con OpenMP, MPI y CUDA. Incluso me gustó el desarrollo web, aunque nunca ha sido mi pasión.",
+        "Aun así, creo que lo que quiero es ir hacia el diseño de sistemas embebidos, algo que cobra mucho sentido cuando ves mis proyectos y el otro grado que estudié.",
+        "Siempre disfrutaré de la ingeniería informática, sobre todo de programar, aunque la IA le haya quitado parte de la gracia."
+      ],
+      "years": [
+        {
+          "line": "Aprendí los conceptos clave de lo que trata la ingeniería informática.",
+          "subjects": []
+        },
+        {
+          "line": "Consolidé mis habilidades de programación y aprendí qué hace que un ordenador sea un ordenador.",
+          "subjects": []
+        },
+        {
+          "line": "Trabajé con frontends, backends y bases de datos.",
+          "subjects": []
+        },
+        {
+          "line": "Aprendí sobre optimización de código, paralelización y sistemas embebidos.",
+          "subjects": []
+        },
+        {
+          "line": "Hice mi trabajo de fin de grado y varios modelos de IA.",
+          "subjects": []
+        }
+      ]
+    }
+  ]
+}

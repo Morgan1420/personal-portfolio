@@ -1,0 +1,64 @@
+{
+  "_comment": "Texts of src/assets/JSONs/projects/menshen.json in \"es\". Translate the values only: ids, src and url are there to match items. Empty or missing = English. Lists of paragraphs can have any length and order. Run \"npm run i18n\" after changing the English file.",
+  "title": "Menshen Machine",
+  "tagline": "Un plan para unir en una sola red los sensores de máquina compartidos por el proveedor y los propios de la fábrica.",
+  "summary": "Un plan para reunir los sensores que los proveedores de maquinaria comparten con una fábrica y los que la fábrica añade por su cuenta. Hecho para Menshen Iber en el Innovation Day, donde ganó el primer premio.",
+  "role": "Co-diseñador",
+  "context": "Innovation Day",
+  "overview": [
+    "Las máquinas de una fábrica suelen incluir sensores a los que pueden acceder tanto la fábrica como el proveedor de la máquina. Aunque también es habitual que las fábricas añadan sus propios sensores.",
+    "Nos pidieron unir ambos grupos de sensores, teniendo en cuenta la privacidad, el almacenamiento de datos y la futura integración de un modelo que prediga las averías de las máquinas con el tiempo.",
+    "Lo desarrollamos para el Innovation Day en Molins de Rei, para la empresa Menshen Iber. Lo presentamos lo mejor que supimos y ganamos el primer premio."
+  ],
+  "media": [
+    {
+      "src": "/projects/menshen/winners.jpg",
+      "alt": "El equipo con el premio del Innovation Day",
+      "caption": "Nuestro equipo en la ceremonia de entrega de premios del Innovation Day"
+    },
+    {
+      "src": "/projects/menshen/diagram.png",
+      "alt": "Primeros bocetos del diagrama de la red",
+      "caption": "Primeros bocetos del diagrama de la red"
+    },
+    {
+      "src": "/projects/menshen/working.jpg",
+      "alt": "Haciendo una lluvia de ideas",
+      "caption": "Lluvia de ideas"
+    }
+  ],
+  "highlights": [
+    {
+      "label": "Visita",
+      "title": "Visita la planta",
+      "text": "Visitamos la planta de Menshen Iber en Molins de Rei para ver sus máquinas y sus necesidades."
+    },
+    {
+      "label": "Entrevista",
+      "title": "Pregunta a los expertos",
+      "text": "Preguntamos a profesores con experiencia cómo abordarían el problema."
+    },
+    {
+      "label": "Conecta",
+      "title": "Conecta las máquinas",
+      "text": "Un diseño de red que conecta todas las máquinas a un único servidor, construido en torno a los requisitos de la empresa."
+    },
+    {
+      "label": "Predice",
+      "title": "Prepara la predicción",
+      "text": "Planificamos la recogida de datos para un modelo que predice cuándo hay que sustituir los componentes."
+    }
+  ],
+  "outcomes": [
+    {
+      "value": "1.er puesto",
+      "label": "Mejor proyecto de innovación de la comunidad universitaria, Innovation Day 2024"
+    }
+  ],
+  "links": [
+    {
+      "url": "https://lnkd.in/p/dtQetz-i",
+      "label": "Publicación de LinkedIn"
+    }
+  ]
+}

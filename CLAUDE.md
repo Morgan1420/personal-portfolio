@@ -26,6 +26,7 @@ npm run dev       # local dev server
 npm run build     # production build — must pass before saying a task is done
 npm run preview   # serve the built output
 npm run dev:worker  # built site + /api/contact Worker on :8787 (needs .dev.vars, see docs/CONTACT_SETUP.md)
+npm run i18n      # sync src/locales/<lang>/ with the English files and report what's untranslated
 ```
 
 Never run `wrangler deploy`, `wrangler secret …` or anything that logs into Cloudflare: Workers Builds deploys `main`. `npx wrangler deploy --dry-run` is fine for checking the config.
@@ -40,11 +41,13 @@ Never run `wrangler deploy`, `wrangler secret …` or anything that logs into Cl
 | Education pop-up (data, behaviour) | `docs/EDUCATION_POPUP.md` |
 | Experience pop-up (data schema, behaviour) | `docs/EXPERIENCE_POPUP.md` |
 | Projects section | `docs/PROJECTS_SECTION.md` |
+| Phone layout | part 1 (navbar, menu, hero, About) `docs/PHONE_PART1.md`; part 2 (Experience) `docs/PHONE_PART2_EXPERIENCE.md`; part 3 (Projects, Achievements, Skills) `docs/PHONE_PART3.md`; part 4 (Contact, footer) `docs/PHONE_PART4_CONTACT.md`; refs `docs/design-reference/PhoneHome.dc.html`, `PhoneMenu.dc.html` |
 | Content data | `src/assets/JSONs/experience.json` (work boxes + experience pop-ups), `src/assets/JSONs/education.json` (degrees: timeline lanes, About, education pop-ups), `src/assets/JSONs/projects/<id>.json` (one per project), `src/assets/JSONs/achievements.json`, `src/assets/JSONs/skills.json`, `src/assets/JSONs/languages.json` |
 | Achievements section | `docs/ACHIEVEMENTS_SECTION.md` |
 | Skills section | `docs/SKILLS_SECTION.md` |
 | Contact section + footer | `docs/CONTACT_SECTION.md`; backend setup and checklist `docs/CONTACT_SETUP.md` |
 | Languages (menu levels, About pop-overs, DE/LT notice) | `docs/LANGUAGES.md`; data `src/assets/JSONs/languages.json` (notice texts are Jan's — never translate or edit them) |
+| Translations (CA, ES) | `docs/TRANSLATING.md`; interface text `src/locales/<lang>/ui.json`, content texts `src/locales/<lang>/<same path as the English JSON>` |
 | Project assets | `public/projects/<id>/` — no heavy videos: they go on YouTube |
 | Achievement photos | `public/achievements/` |
 | Open questions | `docs/TODO.md` |
@@ -62,7 +65,8 @@ The design was iterated in a visual prototype first. `docs/design-reference/port
 - Icons: small inline-SVG Vue components (stroke icons, `currentColor`, `aria-hidden="true"`). For GitHub / LinkedIn / YouTube use the official brand marks (e.g. from Simple Icons), not hand-drawn imitations.
 - Fonts: Google Fonts — Bricolage Grotesque (500, 700), Inter (400, 500, 600), JetBrains Mono (400, 500, 700). Load once in `index.html` with `preconnect`.
 - Content comes from the JSON files — don't hard-code experience/project/education text in components.
-- No new dependencies without asking. Likely future additions (ask first): `vue-i18n` for the language picker.
+- No new dependencies without asking.
+- **No hard-coded interface text.** Every visible or aria text goes through `t('key')` from `src/i18n/index.js`, with the English in `src/locales/en/ui.json` (then `npm run i18n`). Dates via `formatMonth` / `formatRange` / `formatDuration` in `utils/dates.js`. Content JSONs are read through `src/i18n/content.js`, never imported directly.
 
 ### Target structure
 
@@ -74,9 +78,9 @@ src/
     tokens.css                # design tokens (CSS custom properties)
     base.css                  # reset, body, typography defaults, focus styles, reduced motion
   assets/
-    images/  JSONs/  CV_Jan-Moran.pdf  hero.png
+    images/  JSONs/  CV_JanMoran_En.pdf  CV_JanMoran_Ca.pdf  hero.png
   components/
-    layout/    NavBar.vue  LanguagePicker.vue  LanguageNotice.vue  SiteFooter.vue
+    layout/    NavBar.vue  PhoneMenu.vue  PhoneOnlyNotice.vue  LanguagePicker.vue  LanguageNotice.vue  SiteFooter.vue
     about/     LanguageChips.vue
     sections/  HeroSection.vue  AboutSection.vue  ExperienceSection.vue
                ProjectsSection.vue  AchievementsSection.vue  SkillsSection.vue
@@ -84,14 +88,21 @@ src/
     timeline/  ExperienceTimeline.vue  TimelineLane.vue  WorkBox.vue
                ProjectBox.vue  TimelineAxis.vue  EdgeScrollZone.vue
     project/   ProjectDetail.vue  ProjectMedia.vue  YouTubeLite.vue  ProjectMiniTimeline.vue
-               PinnedProjectCard.vue  ProjectCarousel.vue  ProjectCarouselItem.vue  ProjectSkillChips.vue
+               PinnedProjectCard.vue  ProjectCarousel.vue  ProjectCarouselItem.vue  ProjectSkillChips.vue  PhoneProjects.vue
     education/ EducationDetail.vue  EducationYears.vue  EducationInternships.vue  EducationSidequests.vue
-    experience/ ExperienceDetail.vue
-    achievements/  AwardCard.vue  EventRow.vue  EventChip.vue  EventPopover.vue
-    skills/    SkillMarqueeRow.vue  SkillChip.vue
+    experience/ ExperienceDetail.vue  ExperienceCards.vue
+    achievements/  AwardCard.vue  EventRow.vue  EventChip.vue  EventPopover.vue  PhoneAchievements.vue
+    skills/    SkillMarqueeRow.vue  SkillChip.vue  PhoneSkillRow.vue
     contact/   ContactForm.vue  TurnstileWidget.vue
     ui/        BaseButton.vue  IconButton.vue  SectionHeader.vue  DetailModal.vue  DetailHeader.vue  DetailFacts.vue
                DetailProjectGrid.vue  DetailSkillsCard.vue  DetailPager.vue  icons/
+  i18n/
+    index.js                  # page language (?lang → saved → browser → en), t(), <html lang>, page title
+    content.js  overlay.js    # content JSONs with the page language's texts laid over the English
+    cv.js                     # the CV in the page language, if it exists
+  locales/
+    en/ui.json                # English interface text (the source)
+    ca/  es/                  # ui.json + text-only twins of the content JSONs, written by Jan
   composables/
     useTimelineScale.js       # dates → x positions (pure, unit-testable)
     useSlidingLabels.js       # keeps box labels on screen while scrolling
@@ -104,7 +115,8 @@ src/
     useEventPopover.js        # the pop-over shared by the achievement and skill chips
     useSkills.js              # merges every skills source: aliases, uses, rows
     useMarquee.js             # shared auto-scroll loop: skills rows + projects carousel
-    useLanguage.js            # languages.json, chosen language (localStorage), DE/LT notice (once per visit)
+    usePhone.js               # the shared ≤ 700px phone flag (same breakpoint as the CSS)
+    useLanguage.js            # languages.json, chosen language (localStorage), DE/LT notice (every time; closing goes back to English)
   utils/                      # dates.js (shared with the timeline), media.js, sendContact.js
 worker/                       # Cloudflare Worker: index.js (routes /api/*, else static assets), contact.js
 wrangler.jsonc                # Worker config: assets, run_worker_first, SEND_EMAIL binding
@@ -116,8 +128,13 @@ This is a guide, not a contract — keep it simple and don't over-split.
 
 | # | Section | Status | Notes |
 |---|---|---|---|
-| — | NavBar | ✅ Final | Language picker with levels; choice remembered, English copy for now |
-| — | Languages | ✅ Final | Menu levels, About language pop-overs, DE/LT notice. See `docs/LANGUAGES.md` |
+| — | NavBar | ✅ Final | Language picker with levels |
+| — | Languages | ✅ Final | Menu levels, About language chips (switch the language), DE/LT notice. See `docs/LANGUAGES.md` |
+| — | Phone part 1 | ✅ Final | Navbar + menu, photo hero, About (≤ 700px). See `docs/PHONE_PART1.md`, DESIGN.md "Phone" |
+| — | Phone part 2 | ✅ Final | Experience as foldable cards (≤ 700px). See `docs/PHONE_PART2_EXPERIENCE.md` |
+| — | Phone part 3 | ✅ Final | Projects, Achievements, Skills; no Gallery on phone (≤ 700px). See `docs/PHONE_PART3.md` |
+| — | Phone part 4 | ✅ Final | Contact + footer (≤ 700px). See `docs/PHONE_PART4_CONTACT.md`. **The phone version is done** (pop-ups: "use a computer" notice until v3) |
+| — | Translations | 🟡 Set up | CA / ES files exist, texts still English until Jan writes them. See `docs/TRANSLATING.md` |
 | — | Hero | ✅ Final | Full-screen, stable hover animations |
 | 01 | About | ✅ Final | |
 | 02 | Experience timeline | ✅ Final | See `docs/TIMELINE.md` |
@@ -135,8 +152,8 @@ Port ✅ sections faithfully. For 🟡/⬜ sections, build a simple version that
 ## Content rules
 
 - Never invent facts, numbers, dates or quotes. Missing content is a visible placeholder in square brackets, e.g. `[Project image]`, `[Dates]`.
-- The language picker shows CA / EN / ES / LT / DE. Copy is English-only for now; Jan will write every translation himself (no machine translation).
-- The CV download links to `src/assets/CV_Jan-Moran.pdf` (`download` attribute).
+- The language picker shows EN / CA / ES / DE / LT. Catalan and Spanish are translated by Jan in `src/locales/` (never machine-translate, never write translations for him); German and Lithuanian show the English site with their notice.
+- The CV download links to `src/assets/CV_JanMoran_<Lang>.pdf` (`Ca`, `Es`…) when it exists, else `src/assets/CV_JanMoran_En.pdf` (`src/i18n/cv.js`).
 
 ## Accessibility & quality bar (every change)
 

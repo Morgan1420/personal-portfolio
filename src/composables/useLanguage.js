@@ -1,11 +1,11 @@
 // Languages: one list for the navbar menu and the About box, the chosen language,
-// and the "my German / Lithuanian is limited" notice — docs/LANGUAGES.md.
-// Copy is English-only for now: the choice is remembered but doesn't translate anything yet.
+// and the "my German / Lithuanian is limited" notice — docs/LANGUAGES.md, docs/TRANSLATING.md.
+// The page is built in one language per load: switching to a language with other texts reloads it.
 import { readonly, ref } from 'vue'
-import data from '../assets/JSONs/languages.json'
+import { languagesData as data } from '../i18n/content.js'
+import { STORAGE_KEY, initialLanguage, isTranslated, locale, readStorage as read, t, writeStorage as write } from '../i18n/index.js'
 
-const STORAGE_KEY = 'lang'
-const NOTICE_KEY = (id) => `lang-notice:${id}`
+const SCROLL_KEY = 'lang-scroll'
 const CEFR = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
 
 /** Menu order (EN, CA, ES, DE, LT). */
@@ -19,6 +19,13 @@ export const aboutLanguages = (data.aboutOrder ?? []).map(languageById).filter(B
 export const cefrNote = (level) => data.cefrNotes?.[level] ?? ''
 export const cefrLevels = CEFR
 
+/** The level as shown: "Native" in the page's language (language.native, capitalised), CEFR levels as they are. */
+export function levelLabel(level) {
+  if (level !== 'Native') return level
+  const word = t('language.native')
+  return word.charAt(0).toLocaleUpperCase() + word.slice(1)
+}
+
 /** Native or C1+ counts as a strong language (bold in About). */
 export const isStrong = (level) => level === 'Native' || level === 'C1' || level === 'C2'
 
@@ -31,56 +38,69 @@ export const noticeEnglish = (lang) =>
     .replaceAll('{language}', lang.en)
     .replaceAll('{level}', lang.level)
 
-// ---- Storage (private browsing can throw) ----
-function read(storage, key) {
-  try {
-    return storage.getItem(key)
-  } catch {
-    return null
-  }
-}
-
-function write(storage, key, value) {
-  try {
-    storage.setItem(key, value)
-  } catch {
-    // not remembered: harmless
-  }
-}
-
 // ---- State ----
-const saved = read(localStorage, STORAGE_KEY)
-const current = ref(languageById(saved) ? saved : 'en')
+const current = ref(initialLanguage)
 const notice = ref(null) // the language whose notice is open
 let returnFocusTo = null
 
-/** Opens the notice for this language if it has one and it hasn't been shown this visit. */
+/** Opens the notice for this language if it has one — every time (closing it goes back to English). */
 function maybeShowNotice(id, focusTarget) {
   const lang = languageById(id)
-  if (!lang?.notice || read(sessionStorage, NOTICE_KEY(id))) return
-  write(sessionStorage, NOTICE_KEY(id), '1')
+  if (!lang?.notice) return
   returnFocusTo = focusTarget ?? null
   notice.value = lang
 }
 
+/** The address with ?lang=<id> (none for English), keeping the path and any #pop-up. */
+function urlFor(id) {
+  const url = new URL(window.location.href)
+  if (id === 'en') url.searchParams.delete('lang')
+  else url.searchParams.set('lang', id)
+  return url.href
+}
+
 function setLanguage(id, { returnFocus } = {}) {
   if (!languageById(id)) return
-  current.value = id
   write(localStorage, STORAGE_KEY, id)
+  const pageLanguage = isTranslated(id) ? id : 'en'
+  if (pageLanguage !== locale) {
+    // Other texts: load the page again in that language, at the same place. Its notice shows on load.
+    write(sessionStorage, SCROLL_KEY, String(Math.round(window.scrollY)))
+    window.location.replace(urlFor(id))
+    return
+  }
+  current.value = id
+  window.history.replaceState(window.history.state, '', urlFor(id))
   maybeShowNotice(id, returnFocus)
 }
 
-/** Closes the notice; toEnglish also switches the site to English. Focus goes back to the language button. */
-function closeNotice({ toEnglish = false } = {}) {
+/** After a language switch: back to where the visitor was. Call once the page has laid out. */
+function restoreScroll() {
+  const y = Number(read(sessionStorage, SCROLL_KEY))
+  if (!y) return
+  try {
+    sessionStorage.removeItem(SCROLL_KEY)
+  } catch {
+    // nothing to clean up
+  }
+  window.scrollTo({ top: y, behavior: 'instant' })
+}
+
+/**
+ * Closes the notice and goes back to English — its one button, Esc and the backdrop all do this
+ * (German / Lithuanian aren't translated yet). Focus goes back to the language button.
+ */
+function closeNotice() {
   if (!notice.value) return
   notice.value = null
-  if (toEnglish) setLanguage('en')
-  const target = returnFocusTo ?? document.querySelector('[data-language-trigger]')
+  setLanguage('en')
+  // The desktop language button or, on phone, the menu button: whichever is shown
+  const target = returnFocusTo ?? [...document.querySelectorAll('[data-language-trigger]')].find((el) => el.offsetParent !== null)
   returnFocusTo = null
   target?.focus()
 }
 
-/** On page load: a saved DE / LT shows its notice too (once per visit). */
+/** On page load: a DE / LT page (?lang= link, browser language) shows its notice too. */
 let started = false
 function startLanguage() {
   if (started) return
@@ -106,5 +126,6 @@ export function useLanguage() {
     setLanguage,
     closeNotice,
     startLanguage,
+    restoreScroll,
   }
 }

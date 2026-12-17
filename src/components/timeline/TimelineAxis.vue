@@ -1,5 +1,6 @@
 <script setup>
 // Axis line, ticks + date labels, duration pills, gap labels and the "Future" marker.
+import { t } from '../../i18n/index.js'
 defineProps({
   lines: { type: Array, required: true }, // { x, w, kind: 'idle' | 'work' | 'future' }
   ticks: { type: Array, required: true }, // { x, label, align: 'start' | 'center' | 'end', project? }
@@ -39,7 +40,7 @@ defineProps({
       {{ gap.label }}
     </span>
 
-    <div class="future" :style="{ left: `${futureX}px` }">Future →</div>
+    <div class="future" :style="{ left: `${futureX}px` }">{{ t('timeline.future') }} →</div>
   </div>
 </template>
 

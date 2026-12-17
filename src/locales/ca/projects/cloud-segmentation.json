@@ -1,0 +1,81 @@
+{
+  "_comment": "Texts of src/assets/JSONs/projects/cloud-segmentation.json in \"ca\". Translate the values only: ids, src and url are there to match items. Empty or missing = English. Lists of paragraphs can have any length and order. Run \"npm run i18n\" after changing the English file.",
+  "title": "Segmentació de núvols",
+  "tagline": "Un model de visió per computador que cartografia núvols prims, mitjans i gruixuts en imatges de satèl·lit, píxel a píxel.",
+  "summary": "Un model de visió per computador U-Net que segmenta els tipus de núvols en imatges de satèl·lit de Sentinel-1 i Sentinel-2.",
+  "role": "Desenvolupador d'IA en pràctiques",
+  "context": "CVC · Programa Talent Internships",
+  "overview": [
+    "Vaig dissenyar, prototipar i provar un model de visió per computador que etiqueta cada píxel d'una imatge de satèl·lit com a cel clar, núvol (prim, mitjà o gruixut) o ombra de núvol. Funciona amb dades reals d'observació de la Terra de Sentinel-2 (multiespectral) i Sentinel-1 (radar).",
+    "Va ser la primera vegada que construïa un model d'IA de cap a peus: preparar les dades, dissenyar la xarxa, entrenar-la i mesurar com de bé funciona.",
+    "El model té límits clars. Li van costar els rius, els llacs, els núvols de contaminació, les ombres de les muntanyes i, sobretot, els camps de conreu. Descobrir per què fallava em va ensenyar tant com els resultats."
+  ],
+  "media": [
+    {
+      "src": "/projects/cloud-segmentation/fotoOutput1.png",
+      "alt": "Imatge de satèl·lit, màscara de núvols de referència i predicció del model, una al costat de l'altra",
+      "caption": "Mostra 1 — RGB · referència · predicció"
+    },
+    {
+      "src": "/projects/cloud-segmentation/fotoOutput2.png",
+      "alt": "Imatge de satèl·lit, màscara de núvols de referència i predicció del model, una al costat de l'altra",
+      "caption": "Mostra 2 — RGB · referència · predicció"
+    },
+    {
+      "src": "/projects/cloud-segmentation/fotoOutput3.png",
+      "alt": "Imatge de satèl·lit, màscara de núvols de referència i predicció del model, una al costat de l'altra",
+      "caption": "Mostra 3 — RGB · referència · predicció"
+    },
+    {
+      "src": "/projects/cloud-segmentation/fotoOutput4.png",
+      "alt": "Imatge de satèl·lit, màscara de núvols de referència i predicció del model, una al costat de l'altra",
+      "caption": "Mostra 4 — RGB · referència · predicció"
+    },
+    {
+      "src": "/projects/cloud-segmentation/fotoOutput5.png",
+      "alt": "Imatge de satèl·lit, màscara de núvols de referència i predicció del model, una al costat de l'altra",
+      "caption": "Mostra 5 — RGB · referència · predicció"
+    },
+    {
+      "src": "/projects/cloud-segmentation/Model_field_error.png",
+      "alt": "Imatge de satèl·lit, màscara de núvols de referència i predicció del model, una al costat de l'altra",
+      "caption": "Mostra 6 — RGB · referència · predicció - Error de predicció del model en un camp"
+    }
+  ],
+  "highlights": [
+    {
+      "label": "Dades",
+      "title": "Prepara les dades",
+      "text": "Imatges de satèl·lit reals de Sentinel-2 (multiespectral) i Sentinel-1 (radar), aparellades amb màscares de núvols de referència."
+    },
+    {
+      "label": "Model",
+      "title": "Dissenya la xarxa",
+      "text": "Una xarxa neuronal convolucional (CNN) amb arquitectura U-Net, pensada per a la segmentació píxel a píxel."
+    },
+    {
+      "label": "Entrenament",
+      "title": "Entrena i avalua",
+      "text": "Vaig entrenar el model i en vaig millorar les prediccions de manera iterativa, comparant-les amb la referència."
+    },
+    {
+      "label": "Traspàs",
+      "title": "Documenta-ho",
+      "text": "Vaig documentar tot el flux de treball perquè altres puguin executar el model i continuar-hi."
+    }
+  ],
+  "links": [
+    {
+      "url": "/projects/cloud-segmentation/Jans_Report.pdf",
+      "label": "Memòria del projecte"
+    },
+    {
+      "url": "/projects/cloud-segmentation/My_experience_as_an_intern_of_the_Rosa_Sensat_internship.pdf",
+      "label": "La meva experiència com a becari"
+    },
+    {
+      "url": "https://lnkd.in/p/dV7qfUCF",
+      "label": "Publicació de LinkedIn"
+    }
+  ]
+}

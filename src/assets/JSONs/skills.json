@@ -24,8 +24,7 @@
     { "name": "3D design", "aliases": ["3D modelling", "3D modeling"] },
     { "name": "Hardware design & prototyping", "note": "From projects like the antenna rotator, the sumo robot and Connect 4 Support." },
     { "name": "Arduino" },
-    { "name": "ESP32", "note": "[Which project or course?]" },
-    { "name": "Ethical hacking", "note": "[Where did you learn it?]" },
+    { "name": "Ethical hacking", "note": "UAB the Hack" },
 
     { "name": "Electronics", "note": "Telecommunications Engineering, UAB." },
     { "name": "Analog electronics", "note": "Telecommunications Engineering, UAB." },

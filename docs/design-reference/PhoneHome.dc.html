@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Portfolio — phone proposal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F5F0}
+a{color:#1E4D3A}a:hover{color:#142019}
+.swipe{scrollbar-width:none}
+.swipe::-webkit-scrollbar{display:none}
+.mq{display:flex;width:max-content;animation-name:mq;animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mq-wrap:active .mq,.mq-wrap:hover .mq{animation-play-state:paused}
+@media (prefers-reduced-motion: reduce){.mq{animation:none}}
+.xpc-chev{transition:transform .25s ease}
+.xpc[data-open="y"] .xpc-chev{transform:rotate(180deg)}
+@media (prefers-reduced-motion: reduce){.xpc-chev{transition:none}}
+</style>
+</helmet>
+<div style="width: 390px; box-sizing: border-box; background: #F6F5F0; color: #142019; font-family: 'Inter', sans-serif; overflow-x: clip">
+
+  <!-- NAVBAR: sticky, 60px, frosted glass: whatever slides under it (the hero photo first) is blurred -->
+  <header style="position: sticky; top: 0; z-index: 5; height: 60px; box-sizing: border-box; padding: 0 12px 0 20px; display: flex; align-items: center; justify-content: space-between; background: rgba(246,245,240,0.58); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); border-bottom: 1px solid rgba(20,32,25,0.10)">
+    <a href="#top" aria-label="Jan Moran Ricardo, back to top" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: #142019; text-decoration: none; font-weight: 600; font-size: 15px">
+      <span style="display: inline-flex; width: 34px; height: 34px; border-radius: 10px; background: {{accent}}; color: #F6F5F0; align-items: center; justify-content: center; font-size: 15px">JM</span>
+      Jan Moran
+    </a>
+    <div style="display: flex; align-items: center; gap: 4px">
+      <button type="button" aria-label="Open menu" style="width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid #142019; background: #FFFFFF; color: #142019; display: inline-flex; align-items: center; justify-content: center">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16"></path><path d="M4 16h16"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO: full-bleed photo, name + two buttons on top (portrait, tagline, summary and socials removed for now) -->
+  <section id="top" style="position: relative; height: 844px; margin-top: -60px; overflow: hidden; background: #142019; color: #F6F5F0">
+    <img src="/_blob/ae45393dfab2e56f2e53cc53bdb3a3dd" alt="Jan Moran pitching on stage at iFest" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {{heroFocus}}">
+    <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(20,32,25,0) 38%, rgba(20,32,25,0.55) 62%, rgba(20,32,25,0.92) 100%)"></div>
+    <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 0 20px 36px; display: flex; flex-direction: column; gap: 24px">
+      <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 60px; line-height: 0.95; letter-spacing: -0.03em; color: #F6F5F0">Jan Moran<br><span style="color: #9BE3B4">Ricardo</span></h1>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
+        <a href="#contact" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border-radius: 999px; background: #F6F5F0; color: #142019; text-decoration: none; font-weight: 600; font-size: 16px">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>Contact me</a>
+        <a href="#" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border-radius: 999px; border: 1.5px solid rgba(246,245,240,0.8); background: rgba(20,32,25,0.25); color: #F6F5F0; text-decoration: none; font-weight: 600; font-size: 16px">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="m7 10 5 5 5-5"></path><path d="M5 20h14"></path></svg>Download CV</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section style="padding: 48px 20px; background: #FFFFFF; display: flex; flex-direction: column; gap: 18px">
+    <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: {{accent}}; letter-spacing: 0.06em; text-transform: uppercase">01 — About me</p>
+    <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 38px; line-height: 1; letter-spacing: -0.02em">Dual engineer<br>&amp; entrepreneur</h2>
+    <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #3E4A42">[Short phone version of the About text — who you are, what you build and what drives you, in three or four lines. About as long as the first paragraph on desktop, around 50 words.]</p>
+    <div style="margin-top: 6px; border: 1px solid #DEE2DA; border-radius: 18px; overflow: hidden">
+      <p style="margin: 0; padding: 14px 16px 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #4A564E; letter-spacing: 0.06em; text-transform: uppercase">Education · Dual degree</p>
+      <sc-for list="{{degrees}}" as="d" hint-placeholder-count="2">
+        <button type="button" style="width: 100%; margin: 0; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 16px; border: none; border-top: 1px solid #EEF0EA; background: transparent; color: #142019; font: inherit; text-align: left">
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 16px">{{d.name}}</span><span style="font-size: 13px; color: #4A564E">UAB · 2021 – 2026</span></span>
+          <span aria-hidden="true" style="color: {{accent}}; font-weight: 700">→</span>
+        </button>
+      </sc-for>
+    </div>
+    <div style="background: #F6F5F0; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+      <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #4A564E; letter-spacing: 0.06em; text-transform: uppercase">Languages</p>
+      <div style="display: flex; align-items: stretch; gap: 6px">
+        <sc-for list="{{langsMain}}" as="lg" hint-placeholder-count="3">
+          <button type="button" style="flex: 1; margin: 0; min-height: 56px; padding: 6px 0; border-radius: 12px; border: 1px solid #DEE2DA; background: #FFFFFF; color: #142019; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font: inherit"><span style="font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700">{{lg.code}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: {{accent}}">{{lg.level}}</span></button>
+        </sc-for>
+        <span aria-hidden="true" style="align-self: center; padding: 0 2px; color: #A9B3AA; font-weight: 700">·</span>
+        <sc-for list="{{langsMore}}" as="lg" hint-placeholder-count="2">
+          <button type="button" style="flex: 1; margin: 0; min-height: 56px; padding: 6px 0; border-radius: 12px; border: 1px solid transparent; background: transparent; color: #4A564E; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font: inherit"><span style="font-family: 'JetBrains Mono', monospace; font-size: 15px">{{lg.code}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px">{{lg.level}}</span></button>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE: one card per role, newest on top. Tap the top part to unfold/fold;
+       unfolded, the part below the line shows the role's projects and opens the experience pop-up -->
+  <section style="padding: 48px 20px; display: flex; flex-direction: column; gap: 18px">
+    <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: {{accent}}; letter-spacing: 0.06em; text-transform: uppercase">02 — Experience</p>
+    <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 38px; line-height: 1; letter-spacing: -0.02em">Where I've worked</h2>
+    <div style="display: flex; flex-direction: column; gap: 18px; margin-top: 4px">
+      <sc-for list="{{jobs}}" as="j" hint-placeholder-count="3">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A564E">{{j.dates}}</span>
+          <div class="xpc" data-open="{{j.openFlag}}" style="border-radius: 20px; border: 1px solid {{j.border}}; background: {{j.bg}}; color: {{j.fg}}; overflow: hidden">
+            <!-- top part: folds / unfolds -->
+            <button type="button" aria-expanded="{{j.open}}" onClick="{{j.toggle}}" style="width: 100%; margin: 0; padding: 18px; border: none; background: transparent; color: inherit; font: inherit; text-align: left; display: flex; flex-direction: column; gap: 10px; cursor: pointer">
+              <span style="display: flex; align-items: center; gap: 12px; width: 100%">
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 44px; height: 44px; border-radius: 12px; background: {{j.logoBg}}; color: {{j.logoFg}}; display: inline-flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 10px">Logo</span>
+                <span style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0">
+                  <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; line-height: 1.1">{{j.role}}</span>
+                  <span style="font-size: 13px; opacity: 0.8">{{j.org}}</span>
+                </span>
+                <span aria-hidden="true" class="xpc-chev" style="flex: 0 0 auto; display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; border-radius: 50%; background: {{j.logoBg}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span>
+              </span>
+              <span style="font-size: 14px; line-height: 1.55; opacity: 0.9">{{j.desc}}</span>
+            </button>
+            <!-- bottom part (unfolded): projects row + View details; tapping anywhere but a project opens the experience pop-up -->
+            <sc-if value="{{j.open}}" hint-placeholder-val="{{ false }}">
+              <div style="position: relative; border-top: 1px solid {{j.line}}; padding: 14px 0 16px">
+                <button type="button" aria-label="{{j.aria}}" style="position: absolute; inset: 0; z-index: 0; margin: 0; padding: 0; border: none; background: transparent; cursor: pointer"></button>
+                <span style="position: relative; z-index: 1; display: block; padding: 0 18px 10px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.75; pointer-events: none">Projects · {{j.count}}</span>
+                <div class="swipe" style="position: relative; z-index: 1; display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 18px; scroll-padding: 0 18px; width: fit-content; max-width: 100%; box-sizing: border-box">
+                  <sc-for list="{{j.projects}}" as="pj" hint-placeholder-count="2">
+                    <button type="button" aria-label="{{pj.aria}}" style="flex: 0 0 168px; scroll-snap-align: start; margin: 0; padding: 0; border-radius: 14px; border: 1px solid {{j.pBorder}}; background: {{j.pBg}}; color: {{j.fg}}; font: inherit; text-align: left; overflow: hidden; display: flex; flex-direction: column; cursor: pointer">
+                      <span style="display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 10; background: {{j.imgBg}}; color: {{j.imgFg}}; font-family: 'JetBrains Mono', monospace; font-size: 10px">[Image]</span>
+                      <span style="padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 4px">
+                        <span style="font-weight: 600; font-size: 14px; line-height: 1.25">{{pj.t}}</span>
+                        <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; opacity: 0.75">{{pj.d}}</span>
+                      </span>
+                    </button>
+                  </sc-for>
+                </div>
+                <span style="position: relative; z-index: 1; display: flex; justify-content: flex-end; padding: 14px 18px 0; font-size: 14px; font-weight: 600; pointer-events: none">View details →</span>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- PROJECTS: pinned cards in a swipe row, then an auto-scrolling carousel -->
+  <section style="padding: 48px 0; background: #FFFFFF; display: flex; flex-direction: column; gap: 18px">
+    <div style="padding: 0 20px; display: flex; flex-direction: column; gap: 14px">
+      <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: {{accent}}; letter-spacing: 0.06em; text-transform: uppercase">03 — Projects</p>
+      <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 38px; line-height: 1; letter-spacing: -0.02em">Things I've built</h2>
+    </div>
+    <div class="swipe" style="display: flex; align-items: stretch; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 20px 2px; scroll-padding: 0 20px">
+      <sc-for list="{{pinned}}" as="p" hint-placeholder-count="3">
+        <button type="button" style="flex: 0 0 300px; scroll-snap-align: start; margin: 0; padding: 0; border-radius: 20px; border: 1px solid #DEE2DA; background: #F6F5F0; color: #142019; font: inherit; text-align: left; overflow: hidden; display: flex; flex-direction: column">
+          <span style="display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; background: {{p.bg}}; color: #F6F5F0; font-family: 'JetBrains Mono', monospace; font-size: 12px">[Project image]</span>
+          <span style="flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+            <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.1">{{p.title}}</span>
+            <span style="font-size: 14px; line-height: 1.55; color: #3E4A42">{{p.summary}}</span>
+            <span style="margin-top: auto; padding-top: 4px; display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{p.skills}}" as="sk" hint-placeholder-count="3"><span style="padding: 3px 9px; border-radius: 999px; background: #E6EEE8; color: {{accent}}; font-family: 'JetBrains Mono', monospace; font-size: 11px">{{sk.s}}</span></sc-for></span>
+          </span>
+        </button>
+      </sc-for>
+    </div>
+    <div aria-hidden="true" style="display: flex; justify-content: center; gap: 6px">
+      <span style="width: 18px; height: 6px; border-radius: 3px; background: {{accent}}"></span>
+      <span style="width: 6px; height: 6px; border-radius: 3px; background: #C9D0C7"></span>
+      <span style="width: 6px; height: 6px; border-radius: 3px; background: #C9D0C7"></span>
+    </div>
+    <p style="margin: 8px 20px 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #4A564E; letter-spacing: 0.06em; text-transform: uppercase">More projects</p>
+    <div class="mq-wrap" style="overflow: hidden">
+      <div class="mq" style="animation-duration: 38s">
+        <sc-for list="{{more}}" as="c" hint-placeholder-count="8">
+          <button type="button" style="flex: 0 0 200px; margin: 0 12px 0 0; padding: 0; border-radius: 18px; border: 1px solid #DEE2DA; background: #F6F5F0; color: #142019; font: inherit; text-align: left; overflow: hidden; display: flex; flex-direction: column">
+            <span style="display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; background: #E6EEE8; color: {{accent}}; font-family: 'JetBrains Mono', monospace; font-size: 11px">[Image]</span>
+            <span style="padding: 12px 14px 14px; font-weight: 600; font-size: 15px">{{c.t}}</span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+    <a href="#" style="align-self: center; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1.5px solid #142019; color: #142019; text-decoration: none; font-weight: 600; font-size: 15px">More on GitHub ↗</a>
+  </section>
+
+  <!-- ACHIEVEMENTS (dark) -->
+  <section style="padding: 48px 0; background: #142019; color: #F6F5F0; display: flex; flex-direction: column; gap: 18px">
+    <div style="padding: 0 20px; display: flex; flex-direction: column; gap: 14px">
+      <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9BE3B4; letter-spacing: 0.06em; text-transform: uppercase">04 — Achievements</p>
+      <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 38px; line-height: 1; letter-spacing: -0.02em">Awards &amp; hackathons</h2>
+      <p style="margin: 0; font-size: 15px; color: rgba(246,245,240,0.75)">Not every lesson is on the map.</p>
+    </div>
+    <div class="swipe" style="display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 20px; scroll-padding: 0 20px">
+      <sc-for list="{{awards}}" as="aw" hint-placeholder-count="3">
+        <button type="button" style="flex: 0 0 290px; scroll-snap-align: start; margin: 0; padding: 20px; border-radius: 20px; border: 1px solid #D9AE3A; background: rgba(217,174,58,0.10); color: #F6F5F0; font: inherit; text-align: left; display: flex; flex-direction: column; gap: 10px">
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E9C766">★ {{aw.kicker}}</span>
+          <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 26px">{{aw.event}}</span>
+          <span style="font-size: 14px; line-height: 1.5; color: rgba(246,245,240,0.8)">{{aw.description}}</span>
+        </button>
+      </sc-for>
+    </div>
+    <div style="padding-top: 4px; display: flex; flex-direction: column; gap: 16px">
+      <sc-for list="{{achRows}}" as="row" hint-placeholder-count="2">
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <span style="padding: 0 20px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(246,245,240,0.6)">{{row.label}}</span>
+          <div class="swipe" style="display: flex; gap: 8px; overflow-x: auto; padding: 0 20px">
+            <sc-for list="{{row.items}}" as="ev" hint-placeholder-count="3">
+              <button type="button" style="flex: 0 0 auto; margin: 0; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid {{ev.border}}; background: {{ev.bg}}; color: #F6F5F0; font: inherit; font-size: 13px; white-space: nowrap">{{ev.t}}</button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- SKILLS: 10 marquee rows, alternating direction like desktop -->
+  <section style="padding: 48px 0; display: flex; flex-direction: column; gap: 18px">
+    <div style="padding: 0 20px; display: flex; flex-direction: column; gap: 14px">
+      <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: {{accent}}; letter-spacing: 0.06em; text-transform: uppercase">05 — Skills</p>
+      <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 38px; line-height: 1; letter-spacing: -0.02em">What I work with</h2>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <sc-for list="{{skillRows}}" as="r" hint-placeholder-count="10">
+        <div class="mq-wrap" style="overflow: hidden">
+          <div class="mq" style="animation-duration: {{r.dur}}; animation-direction: {{r.dir}}">
+            <sc-for list="{{r.items}}" as="s" hint-placeholder-count="10">
+              <span style="flex: 0 0 auto; margin-right: 8px; padding: 9px 14px; border-radius: 999px; border: 1px solid {{s.border}}; background: {{s.bg}}; color: {{s.fg}}; font-size: 14px; font-weight: 500; white-space: nowrap">{{s.n}}</span>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <p style="margin: 0; padding: 0 20px; font-size: 13px; color: #4A564E">Tap a skill to see where I used it.</p>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="padding: 48px 20px; display: flex; flex-direction: column; gap: 16px">
+    <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: {{accent}}; letter-spacing: 0.06em; text-transform: uppercase">06 — Contact</p>
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 0.98; letter-spacing: -0.02em">Let's build<br><span style="color: {{accent}}">something.</span></h2>
+      <div style="flex: 0 0 auto; display: flex; flex-direction: column; gap: 8px">
+        <a href="mailto:jan.moran.r@gmail.com" aria-label="Email me: jan.moran.r@gmail.com" style="width: 48px; height: 48px; border-radius: 50%; background: {{accent}}; color: #F6F5F0; display: inline-flex; align-items: center; justify-content: center">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+        </a>
+      </div>
+    </div>
+    <form style="margin-top: 8px; padding: 18px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DEE2DA; display: flex; flex-direction: column; gap: 14px">
+      <p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px">Or write to me right here</p>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Concept<input type="text" style="min-height: 48px; box-sizing: border-box; border-radius: 12px; border: 1px solid #C9D0C7; padding: 0 14px; font: inherit; font-size: 16px; font-weight: 400; background: #F6F5F0"></label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Email <span style="font-weight: 400; color: #4A564E; font-size: 13px">optional — if you'd like a reply</span><input type="email" style="min-height: 48px; box-sizing: border-box; border-radius: 12px; border: 1px solid #C9D0C7; padding: 0 14px; font: inherit; font-size: 16px; font-weight: 400; background: #F6F5F0"></label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Message<textarea rows="4" style="box-sizing: border-box; border-radius: 12px; border: 1px solid #C9D0C7; padding: 12px 14px; font: inherit; font-size: 16px; font-weight: 400; background: #F6F5F0; resize: vertical"></textarea></label>
+      <span style="display: flex; align-items: center; justify-content: center; min-height: 64px; border-radius: 12px; border: 1px dashed #A9B3AA; color: #4A564E; font-family: 'JetBrains Mono', monospace; font-size: 11px">[Cloudflare Turnstile check]</span>
+      <button type="button" style="min-height: 52px; border-radius: 999px; border: none; background: {{accent}}; color: #F6F5F0; font: inherit; font-size: 16px; font-weight: 600">Send message</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="padding: 28px 20px 36px; border-top: 1px solid #DEE2DA; display: flex; flex-direction: column; align-items: center; gap: 16px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px">
+      <sc-for list="{{footLinks}}" as="fl" hint-placeholder-count="5"><a href="#" style="display: inline-flex; align-items: center; min-height: 44px; color: #142019; font-size: 15px; font-weight: 500; text-decoration: none">{{fl.t}}</a></sc-for>
+    </div>
+    <p style="margin: 0; font-size: 13px; color: #4A564E; text-align: center">© 2026 Jan Moran Ricardo · with <span style="color: #C2453D">♥</span> from Barcelona</p>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#1E4D3A"},"heroFocus":{"editor":"text","default":"50% 20%"},"$preview":{"width":390,"height":5980}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#1E4D3A';
+    const lv = (code, level) => ({ code, level });
+    const openJob = this.state.openJob === undefined ? 1 : this.state.openJob;
+    const jobs = [
+      { dates: 'Jul 2026 – Jan 2027 · now', role: 'Young Entrepreneur', org: 'Erasmus for Young Entrepreneurs', desc: 'I joined Erasmus for Young Entrepreneurs to sharpen my entrepreneurial skills and push BitSpace forward.', projects: [['BSProof', 'Jul 2026 – now']], current: true },
+      { dates: 'Sep 2024 – Jul 2026', role: 'Engineering Intern', org: 'IEEC · Institut d’Estudis Espacials de Catalunya', desc: 'Alongside my degrees, I worked with a university research team at IEEC, building the tools and systems behind their projects.', projects: [['USRP X440 Tool', 'Feb 2026'], ['Rotatory Antenna System', 'Sep 2025'], ['Signal Processing UI', 'Sep 2024']] },
+      { dates: 'Feb 2024 – Jun 2024', role: 'Computer Vision Intern', org: 'CVC · Computer Vision Center', desc: 'A four-month internship within the Rosa Sensat programme, learning how computer-vision and AI models work — and how to build them.', projects: [['Cloud Segmentation', 'Feb 2024']] }
+    ].map((j, i) => {
+      const open = openJob === i, cur = !!j.current;
+      return {
+        ...j,
+        open, openFlag: open ? 'y' : 'n',
+        toggle: () => this.setState({ openJob: open ? null : i }),
+        aria: 'Open experience details: ' + j.role,
+        count: j.projects.length,
+        projects: j.projects.map(([t, d]) => ({ t, d, aria: 'Open project: ' + t })),
+        bg: cur ? accent : '#FFFFFF', fg: cur ? '#F6F5F0' : '#142019', border: cur ? accent : (open ? accent : '#DEE2DA'),
+        logoBg: cur ? 'rgba(246,245,240,0.16)' : '#E6EEE8', logoFg: cur ? '#F6F5F0' : accent,
+        line: cur ? 'rgba(246,245,240,0.25)' : '#DEE2DA',
+        pBg: cur ? 'rgba(246,245,240,0.10)' : '#F6F5F0', pBorder: cur ? 'rgba(246,245,240,0.25)' : '#DEE2DA',
+        imgBg: cur ? 'rgba(246,245,240,0.16)' : '#E6EEE8', imgFg: cur ? '#F6F5F0' : accent
+      };
+    });
+    const chip = (t) => { const won = t.includes('★'); return { t, border: won ? '#D9AE3A' : 'rgba(246,245,240,0.25)', bg: won ? 'rgba(217,174,58,0.12)' : 'transparent' }; };
+    const pinBg = ['#1E4D3A', '#2F5E4B', '#3F6E5B'];
+    const pinned = [
+      { title: 'Rotatory Antenna System', summary: 'End to end: 3D-modelled hardware, part selection, motor firmware, C code that reads TLE data and propagates orbits with SGP4, and a PHP web interface to control it all.', skills: ['C', 'Embedded firmware', '3D modelling'] },
+      { title: 'USRP X440 Tool', summary: 'A web interface and Python backend that make Ettus’ direct-sampling USRP X440 SDR easy for researchers to use.', skills: ['SDR', 'USRP X440', 'Direct sampling'] },
+      { title: 'Signal Processing UI', summary: 'A single web interface that lets the research team use each other’s signal-processing scripts without installing anything.', skills: ['Vue', 'Web development', 'Linux'] }
+    ].map((p, k) => ({ ...p, bg: pinBg[k], skills: p.skills.map((s) => ({ s })) }));
+    const feat = new Set(['GNU/Linux', 'Git & GitHub', 'C / C++', 'Python', 'Web development', 'Public pitching', 'Entrepreneurship']);
+    const ALL = ['C / C++', 'SDR', 'Signal processing', 'Embedded systems', 'PCB fabrication & soldering', 'Python', 'Computer vision', 'TensorFlow',
+      'GNU/Linux', 'Antenna systems', 'Web development', 'Vue', 'Git & GitHub', 'Public pitching', 'Entrepreneurship', '3D modelling', 'Deep learning',
+      'Ethical hacking', 'Model training', 'React Native', 'TLE · SGP4', 'Direct sampling', 'Transmission-line theory', 'Electronics', 'PHP',
+      'Signal capture', 'USRP X440', 'CNN · U-Net', 'Machine learning', 'MATLAB'];
+    // 10 rows of 6 different skills each (every skill shows twice across the block); each row's list is doubled for a seamless loop
+    const skillRows = Array.from({ length: 10 }, (_, i) => {
+      const names = Array.from({ length: 6 }, (_, k) => ALL[(i * 6 + k * 7 + Math.floor(i / 5) * 3) % ALL.length]);
+      const items = names.concat(names).map((n) => ({ n, bg: feat.has(n) ? accent : '#FFFFFF', fg: feat.has(n) ? '#F6F5F0' : '#142019', border: feat.has(n) ? accent : '#DEE2DA' }));
+      return { items, dir: i % 2 ? 'reverse' : 'normal', dur: (34 + (i % 3) * 6) + 's' };
+    });
+    return {
+      accent,
+      heroFocus: this.props.heroFocus ?? '50% 20%',
+      socials: [{ label: 'GitHub', short: 'GH' }, { label: 'LinkedIn', short: 'in' }, { label: 'YouTube', short: 'YT' }],
+      degrees: [{ name: 'Telecommunications Engineering' }, { name: 'Computer Engineering' }],
+      langsMain: [lv('CA', 'Native'), lv('ES', 'Native'), lv('EN', 'C1')],
+      langsMore: [lv('DE', 'A2'), lv('LT', 'A1')],
+      jobs, pinned,
+      more: ['Cloud Segmentation', 'BSProof', 'BitSpace', 'Project 4', 'Project 5', 'Project 6'].concat(['Cloud Segmentation', 'BSProof', 'BitSpace', 'Project 4', 'Project 5', 'Project 6']).map((t) => ({ t })),
+      awards: [
+        { kicker: 'Winner · 2025', event: 'iFest', description: '[What you built and what you won — one line]' },
+        { kicker: 'Winner · 2025', event: 'HackEPS Lleida', description: '[What you built and what you won — one line]' },
+        { kicker: 'Winner · 2024', event: 'Innovation Day', description: '[What you built and what you won — one line]' }
+      ],
+      achRows: [
+        { label: 'Also competed in', items: ['HackUPC ’22–’26', 'AESSBot UPC ’26', 'UAB the Hack ’24–’25', 'HP CodeWars ’19 ★'].map(chip) },
+        { label: 'Took part in', items: ['Erasmus for Young Entrepreneurs ’26–’27', '[Acceleration program]', '[Bootcamp]'].map(chip) }
+      ],
+      skillRows,
+      footLinks: ['Email', 'LinkedIn', 'GitHub', 'YouTube', 'CV'].map((t) => ({ t }))
+    };
+  }
+}
+</script>
+</body>
+</html>

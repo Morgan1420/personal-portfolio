@@ -1,5 +1,6 @@
 <script setup>
 // Header + body for one experience — docs/EXPERIENCE_POPUP.md §2–§3.
+import { t } from '../../i18n/index.js'
 import { computed } from 'vue'
 import {
   alongside,
@@ -9,7 +10,7 @@ import {
   projectsOfRole,
   skillGroupsOfRole,
 } from '../../composables/useExperience.js'
-import { currentMonthIndex, formatDuration, formatMonth, toMonthIndex } from '../../utils/dates.js'
+import { currentMonthIndex, formatDuration, formatRange, toMonthIndex } from '../../utils/dates.js'
 import { isMediaPlaceholder, isValidMedia } from '../../utils/media.js'
 import ProjectMedia from '../project/ProjectMedia.vue'
 import DetailFacts from '../ui/DetailFacts.vue'
@@ -35,11 +36,11 @@ const facts = computed(() => {
   const from = toMonthIndex(start)
   const to = end ? toMonthIndex(end) : currentMonthIndex()
   const result = [
-    { label: 'Dates', value: `${formatMonth(from)} – ${end ? formatMonth(to) : 'Present'}` },
-    { label: 'Duration', value: formatDuration(Math.max(1, to - from)) },
-    { label: 'Organisation', value: org.value.short },
+    { label: t('detail.dates'), value: formatRange(from, end ? to : null) },
+    { label: t('detail.duration'), value: formatDuration(Math.max(1, to - from)) },
+    { label: t('experienceDetail.organisation'), value: org.value.short },
   ]
-  if (filled(location)) result.push({ label: 'Location', value: location })
+  if (filled(location)) result.push({ label: t('experienceDetail.location'), value: location })
   return result
 })
 
@@ -66,13 +67,13 @@ function openAlong(item, event) {
 </script>
 
 <template>
-  <DetailHeader kind="Experience" :title="job.role" :tagline="job.tagline || ''" @close="emit('close')">
+  <DetailHeader :kind="t('experienceDetail.kind')" :title="job.role" :tagline="job.tagline || ''" @close="emit('close')">
     <template #pills>
-      <span class="pill pill--kind">Experience</span>
+      <span class="pill pill--kind">{{ t('experienceDetail.kind') }}</span>
       <span v-if="filled(job.type)" class="pill pill--chip">{{ job.type }}</span>
       <span v-if="current" class="pill pill--current">
         <span class="pill__dot" aria-hidden="true"></span>
-        Current
+        {{ t('experienceDetail.current') }}
       </span>
     </template>
 
@@ -87,7 +88,7 @@ function openAlong(item, event) {
       <p class="org">
         <span>{{ org.fullName || org.name }}</span>
         <a v-if="org.url" class="org__site" :href="org.url" target="_blank" rel="noopener">
-          Website <span aria-hidden="true">↗</span>
+          {{ t('detail.website') }} <span aria-hidden="true">↗</span>
         </a>
       </p>
     </template>
@@ -101,12 +102,12 @@ function openAlong(item, event) {
         <ProjectMedia v-if="media.length" :key="job.id" :items="media" />
 
         <section v-if="overview.length" class="block block--overview">
-          <h3 class="heading">Overview</h3>
+          <h3 class="heading">{{ t('detail.overview') }}</h3>
           <p v-for="(paragraph, i) in overview" :key="i" class="overview__text">{{ paragraph }}</p>
         </section>
 
         <section v-if="tasks.length" class="block">
-          <h3 class="heading">What I did</h3>
+          <h3 class="heading">{{ t('experienceDetail.whatIDid') }}</h3>
           <ul class="tasks">
             <li v-for="(task, i) in tasks" :key="i" class="task">
               <span class="task__check" aria-hidden="true"><IconCheck /></span>
@@ -123,9 +124,9 @@ function openAlong(item, event) {
         />
 
         <DetailPager
-          aria-label="More experience"
-          :previous="previous && { label: `← Previous · ${previous.organization.short}`, title: previous.role }"
-          :next="next && { label: `${next.organization.short} · Next →`, title: next.role }"
+          :aria-label="t('experienceDetail.more')"
+          :previous="previous && { label: t('experienceDetail.previous', { org: previous.organization.short }), title: previous.role }"
+          :next="next && { label: t('experienceDetail.next', { org: next.organization.short }), title: next.role }"
           @previous="emit('switch-experience', previous.id)"
           @next="emit('switch-experience', next.id)"
         />
@@ -135,7 +136,7 @@ function openAlong(item, event) {
         <DetailSkillsCard :groups="skillGroups" />
 
         <div v-if="along.length" class="along">
-          <h3 class="along__title">At the same time</h3>
+          <h3 class="along__title">{{ t('experienceDetail.alongside') }}</h3>
           <button
             v-for="item in along"
             :key="`${item.kind}-${item.title}`"

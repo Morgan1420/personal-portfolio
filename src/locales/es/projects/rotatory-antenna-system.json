@@ -1,0 +1,89 @@
+{
+  "_comment": "Texts of src/assets/JSONs/projects/rotatory-antenna-system.json in \"es\". Translate the values only: ids, src and url are there to match items. Empty or missing = English. Lists of paragraphs can have any length and order. Run \"npm run i18n\" after changing the English file.",
+  "title": "Sistema de antena rotatoria",
+  "tagline": "Una estación de antena que sigue satélites LEO por el cielo en tiempo real y recibe sus señales, construida de principio a fin, del hardware al software.",
+  "summary": "De principio a fin: hardware modelado en 3D, selección de componentes, firmware de los motores, código en C que lee datos TLE y propaga órbitas con SGP4, y una interfaz en PHP para controlarlo todo.",
+  "role": "Ingeniero junior",
+  "context": "IEEC · Trabajo de fin de grado",
+  "overview": [
+    "Diseñé y construí una estructura rotatoria modular que apunta distintos tipos de antenas directivas hacia satélites en órbita terrestre baja (LEO) y los sigue por el cielo en tiempo real.",
+    "Hasta entonces, el equipo capturaba señales con antenas apuntando en vertical, al cenit, lo que limitaba cuánto de cada paso se podía registrar. Una antena de seguimiento se mantiene sobre el objetivo durante todo el paso, de modo que el equipo puede registrar más de cada señal.",
+    "El trabajo abarcó todas las capas del sistema: el diseño mecánico y las piezas, el firmware de los motores, el software en C que predice dónde estará cada satélite y la interfaz que los investigadores usan para controlarlo.",
+    "El sistema siguió satélites en tiempo real y recibió señales de ORBCOMM. También fue mi trabajo de fin de grado de Ingeniería Electrónica de Telecomunicaciones en la UAB."
+  ],
+  "media": [
+    {
+      "src": "/projects/rotatory-antenna-system/antena_project_foto.png",
+      "alt": "El rotador de la antena sobre una mesa al aire libre, junto a un portátil con su interfaz de control"
+    },
+    {
+      "src": "/projects/rotatory-antenna-system/AntennaWorkStation.jpg",
+      "alt": "La estación de trabajo de control de la antena",
+      "caption": "La estación de trabajo"
+    },
+    {
+      "src": "/projects/rotatory-antenna-system/AntennaCaptureStation2.jpg",
+      "alt": "La estación de captura, lado norte",
+      "caption": "Estación de captura — norte"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=BQt4AMmJ8hA",
+      "alt": "La antena siguiendo con éxito el paso de un satélite",
+      "caption": "Una prueba de seguimiento exitosa durante el paso de un satélite"
+    },
+    {
+      "src": "/projects/rotatory-antenna-system/palurdo.jpg",
+      "alt": "Haciendo una demostración en directo de la antena al aire libre",
+      "caption": "Hacer demos en directo es difícil (y hace frío)"
+    },
+    {
+      "src": "/projects/rotatory-antenna-system/Orbcom_capture.png",
+      "alt": "Señal de ORBCOMM recibida durante un paso",
+      "caption": "Señal de ORBCOMM recibida durante un paso"
+    }
+  ],
+  "highlights": [
+    {
+      "label": "Hardware",
+      "title": "Mecánica y piezas",
+      "text": "Modelé en 3D la estructura rotatoria y elegí los motores, los controladores y los componentes."
+    },
+    {
+      "label": "Firmware",
+      "title": "Control de los motores",
+      "text": "Firmware que convierte las órdenes de apuntamiento en un movimiento preciso de los motores."
+    },
+    {
+      "label": "Órbitas",
+      "title": "Seguimiento de satélites",
+      "text": "Código en C que lee datos TLE y propaga cada órbita con SGP4 para saber exactamente hacia dónde apuntar."
+    },
+    {
+      "label": "Interfaz",
+      "title": "Panel de control web",
+      "text": "Un panel web en PHP para elegir un satélite, iniciar el seguimiento y monitorizar el sistema."
+    }
+  ],
+  "links": [
+    {
+      "url": "https://github.com/Morgan1420/Self-Adjusting-Antenna-for-LEO-Satellites",
+      "label": "Repositorio de GitHub"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=BQt4AMmJ8hA",
+      "label": "Vídeo en YouTube"
+    },
+    {
+      "url": "https://lnkd.in/p/dQEwnQMa",
+      "label": "Publicación de LinkedIn"
+    },
+    {
+      "url": "/projects/rotatory-antenna-system/TFG_GEET_JanMoranRicardo_Informe_Final.pdf",
+      "label": "Trabajo de fin de grado — memoria"
+    },
+    {
+      "url": "/projects/rotatory-antenna-system/TFG_GEET_Presentació.pdf",
+      "label": "Trabajo de fin de grado — presentación"
+    }
+  ]
+}

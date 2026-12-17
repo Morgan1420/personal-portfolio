@@ -1,6 +1,8 @@
 // Shared state for the project / education / experience pop-up: open, switch, close, and the
 // #project/<id> · #education/<id> · #experience/<id> history. Closing is two-phase: close() flags it,
 // DetailModal animates, then calls finishClose().
+// On phone (≤ 700px) the pop-ups aren't designed yet: opening one shows a "use a computer" notice instead
+// (PhoneOnlyNotice.vue), for buttons and #project/<id>-style links alike.
 import { readonly, ref } from 'vue'
 import { educationById } from './useEducation.js'
 import { experienceById, projectById } from './useProjects.js'
@@ -18,6 +20,22 @@ let origin = null // rect of the clicked element; null = no FLIP (direct link, o
 let returnFocusTo = null
 let pushedEntry = false // true: our history entry is on the stack, so closing goes back
 let ignoreNextPop = false
+
+const phoneQuery = window.matchMedia('(max-width: 700px)')
+const phoneNotice = ref(null) // { trigger } while the notice is shown
+
+/** On phone: show the notice instead of a pop-up. Returns true if it did. */
+function blockOnPhone(focus) {
+  if (!phoneQuery.matches) return false
+  phoneNotice.value = { trigger: focus?.trigger ?? document.activeElement }
+  return true
+}
+
+function closePhoneNotice() {
+  const trigger = phoneNotice.value?.trigger
+  phoneNotice.value = null
+  if (trigger?.isConnected && trigger !== document.body) trigger.focus({ preventScroll: true })
+}
 
 const exists = (kind, id) => !!KINDS[kind]?.exists(id)
 const hashOf = (kind, id) => `${KINDS[kind].prefix}${encodeURIComponent(id)}`
@@ -65,6 +83,7 @@ function open(kind, id, focus) {
     switchDetail(kind, id)
     return
   }
+  if (blockOnPhone(focus)) return
   window.history.pushState({ detailModal: true }, '', hashOf(kind, id))
   pushedEntry = true
   show({ kind, id }, focus)
@@ -105,6 +124,12 @@ function finishClose() {
 function openFromHash() {
   const entry = fromHash()
   if (!entry) return
+  if (phoneQuery.matches) {
+    // A shared or remembered #project/<id> link on a phone: drop the hash, show the notice
+    window.history.replaceState(null, '', window.location.pathname + window.location.search)
+    blockOnPhone()
+    return
+  }
   pushedEntry = window.history.state?.detailModal === true
   show(entry)
   origin = null
@@ -157,6 +182,8 @@ export function useDetailModal() {
     switchToExperience,
     close,
     finishClose,
+    phoneNotice: readonly(phoneNotice),
+    closePhoneNotice,
     startHistorySync,
     stopHistorySync,
   }

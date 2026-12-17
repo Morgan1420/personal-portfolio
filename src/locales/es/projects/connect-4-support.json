@@ -1,0 +1,64 @@
+{
+  "_comment": "Texts of src/assets/JSONs/projects/connect-4-support.json in \"es\". Translate the values only: ids, src and url are there to match items. Empty or missing = English. Lists of paragraphs can have any length and order. Run \"npm run i18n\" after changing the English file.",
+  "title": "Connect 4 Support",
+  "tagline": "Una estructura automatizada que deja caer las fichas del Conecta 4 en el tablero por ti, para que no tengas que hacerlo tú.",
+  "summary": "Un proyecto universitario en el que cuatro personas construimos una estructura automatizada que deja caer las fichas del Conecta 4 por ti, controlada por una placa de microcontrolador NXP FRDM-MCXA153.",
+  "role": "Co-maker",
+  "context": "Proyecto universitario",
+  "overview": [
+    "Un proyecto universitario se nos fue un poco de las manos: junto con tres compañeros de clase, prototipé una estructura 3D que selecciona las fichas del Conecta 4 y las deja caer en el tablero.",
+    "El objetivo de la asignatura era aprender cómo se comunican los microcontroladores con el mundo, usando protocolos de comunicación y periféricos (UART, I2C, SPI, GPIO) en una placa NXP FRDM-MCXA153.",
+    "Lo que más me llevo es la cantidad de cosas que hay por aprender en sistemas embebidos, y que quiero seguir haciendo proyectos como este."
+  ],
+  "media": [
+    {
+      "url": "https://youtu.be/3RhGnsiJbT8",
+      "alt": "La estructura del Conecta 4 dejando caer fichas",
+      "caption": "Una prueba de la estructura"
+    },
+    {
+      "src": "/projects/connect4/connecta.webp",
+      "alt": "Foto de la estructura del Conecta 4",
+      "caption": "Foto de la estructura del Conecta 4"
+    },
+    {
+      "src": "/projects/connect4/diagram.png",
+      "alt": "Diagrama de funcionamiento de la estructura del Conecta 4",
+      "caption": "Diagrama de funcionamiento de la estructura"
+    }
+  ],
+  "highlights": [
+    {
+      "label": "Lee",
+      "title": "Lee la entrada del usuario",
+      "text": "Desde un panel de botones, los jugadores pueden mover la columna, dejar caer una ficha o reiniciar la partida."
+    },
+    {
+      "label": "Mueve",
+      "title": "Mueve el brazo",
+      "text": "Un motor paso a paso mueve el brazo a lo largo del tablero, y un microinterruptor impide que se salga de sus límites."
+    },
+    {
+      "label": "Suelta",
+      "title": "Selecciona y suelta la ficha",
+      "text": "Un pequeño servo coge la ficha del jugador al que le toca y la deja caer en el brazo."
+    },
+    {
+      "label": "Controla",
+      "title": "Ejecuta la lógica del juego",
+      "text": "Lleva la cuenta de a quién le toca y del estado de la partida, para que los jugadores no tengan que hacerlo."
+    }
+  ],
+  "outcomes": [
+    {
+      "value": "10/10",
+      "label": "Nota final del proyecto"
+    }
+  ],
+  "links": [
+    {
+      "url": "https://github.com/aleixJ/Connect_4_frdmmcxa153",
+      "label": "Repositorio de GitHub"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "_comment": "Texts of src/assets/JSONs/projects/rotatory-antenna-system.json in \"ca\". Translate the values only: ids, src and url are there to match items. Empty or missing = English. Lists of paragraphs can have any length and order. Run \"npm run i18n\" after changing the English file.",
+  "title": "Antena rotatòria",
+  "tagline": "Una estació d'antena que segueix satèl·lits LEO pel cel en temps real i en rep els senyals, construïda de dalt a baix, del maquinari al programari.",
+  "summary": "De dalt a baix: maquinari modelat en 3D, selecció de components, programari dels motors, codi en C que llegeix dades TLE i propaga òrbites amb SGP4, i una interfície en PHP per controlar-ho tot.",
+  "role": "Enginyer júnior",
+  "context": "IEEC · Treball de fi de grau",
+  "overview": [
+    "Vaig dissenyar i construir una estructura rotatòria modular que apunta diferents tipus d'antenes directives cap a satèl·lits en òrbita terrestre baixa (LEO) i els segueix pel cel en temps real.",
+    "Fins aleshores, l'equip capturava senyals amb antenes apuntant en vertical, al zenit, cosa que limitava quant de cada pas es podia enregistrar. Una antena de seguiment es manté sobre l'objectiu durant tot el pas, de manera que l'equip pot enregistrar més de cada senyal.",
+    "La feina va cobrir totes les capes del sistema: el disseny mecànic i les peces, el firmware dels motors, el programari en C que prediu on serà cada satèl·lit i la interfície que els investigadors fan servir per controlar-ho.",
+    "El sistema va seguir satèl·lits en temps real i va rebre senyals d'ORBCOMM. També va ser el meu treball de fi de grau d'Enginyeria Electrònica de Telecomunicacions a la UAB."
+  ],
+  "media": [
+    {
+      "src": "/projects/rotatory-antenna-system/antena_project_foto.png",
+      "alt": "El rotador de l'antena sobre una taula a l'aire lliure, al costat d'un portàtil amb la seva interfície de control"
+    },
+    {
+      "src": "/projects/rotatory-antenna-system/AntennaWorkStation.jpg",
+      "alt": "L'estació de treball de control de l'antena",
+      "caption": "L'estació de treball"
+    },
+    {
+      "src": "/projects/rotatory-antenna-system/AntennaCaptureStation2.jpg",
+      "alt": "L'estació de captura, cara nord",
+      "caption": "Estació de captura — nord"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=BQt4AMmJ8hA",
+      "alt": "L'antena seguint amb èxit el pas d'un satèl·lit",
+      "caption": "Una prova de seguiment reeixida durant el pas d'un satèl·lit"
+    },
+    {
+      "src": "/projects/rotatory-antenna-system/palurdo.jpg",
+      "alt": "Fent una demostració en directe de l'antena a l'aire lliure",
+      "caption": "Fer demostracions en directe és difícil (i fa fred)"
+    },
+    {
+      "src": "/projects/rotatory-antenna-system/Orbcom_capture.png",
+      "alt": "Senyal d'ORBCOMM rebut durant un pas",
+      "caption": "Senyal d'ORBCOMM rebut durant un pas"
+    }
+  ],
+  "highlights": [
+    {
+      "label": "Maquinari",
+      "title": "Mecànica i peces",
+      "text": "Vaig modelar en 3D l'estructura rotatòria i vaig triar els motors, els controladors i els components."
+    },
+    {
+      "label": "Firmware",
+      "title": "Control dels motors",
+      "text": "Firmware que converteix les ordres d'apuntament en un moviment precís dels motors."
+    },
+    {
+      "label": "Òrbites",
+      "title": "Seguiment de satèl·lits",
+      "text": "Codi en C que llegeix dades TLE i propaga cada òrbita amb SGP4 per saber exactament cap a on apuntar."
+    },
+    {
+      "label": "Interfície",
+      "title": "Panell de control web",
+      "text": "Un panell web en PHP per triar un satèl·lit, iniciar el seguiment i monitorar el sistema."
+    }
+  ],
+  "links": [
+    {
+      "url": "https://github.com/Morgan1420/Self-Adjusting-Antenna-for-LEO-Satellites",
+      "label": "Repositori de GitHub"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=BQt4AMmJ8hA",
+      "label": "Vídeo a YouTube"
+    },
+    {
+      "url": "https://lnkd.in/p/dQEwnQMa",
+      "label": "Publicació de LinkedIn"
+    },
+    {
+      "url": "/projects/rotatory-antenna-system/TFG_GEET_JanMoranRicardo_Informe_Final.pdf",
+      "label": "Treball de fi de grau — memòria"
+    },
+    {
+      "url": "/projects/rotatory-antenna-system/TFG_GEET_Presentació.pdf",
+      "label": "Treball de fi de grau — presentació"
+    }
+  ]
+}

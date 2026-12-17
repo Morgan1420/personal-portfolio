@@ -1,0 +1,81 @@
+{
+  "_comment": "Texts of src/assets/JSONs/projects/cloud-segmentation.json in \"es\". Translate the values only: ids, src and url are there to match items. Empty or missing = English. Lists of paragraphs can have any length and order. Run \"npm run i18n\" after changing the English file.",
+  "title": "Segmentación de nubes",
+  "tagline": "Un modelo de visión por computador que cartografía nubes finas, medias y gruesas en imágenes de satélite, píxel a píxel.",
+  "summary": "Un modelo de visión por computador U-Net que segmenta los tipos de nubes en imágenes de satélite de Sentinel-1 y Sentinel-2.",
+  "role": "Desarrollador de IA en prácticas",
+  "context": "CVC · Programa Talent Internships",
+  "overview": [
+    "Diseñé, prototipé y probé un modelo de visión por computador que etiqueta cada píxel de una imagen de satélite como cielo despejado, nube (fina, media o gruesa) o sombra de nube. Funciona con datos reales de observación de la Tierra de Sentinel-2 (multiespectral) y Sentinel-1 (radar).",
+    "Fue la primera vez que construía un modelo de IA de principio a fin: preparar los datos, diseñar la red, entrenarla y medir lo bien que funciona.",
+    "El modelo tiene límites claros. Le costaron los ríos, los lagos, las nubes de contaminación, las sombras de las montañas y, sobre todo, los campos de cultivo. Descubrir por qué fallaba me enseñó tanto como los resultados."
+  ],
+  "media": [
+    {
+      "src": "/projects/cloud-segmentation/fotoOutput1.png",
+      "alt": "Imagen de satélite, máscara de nubes de referencia y predicción del modelo, una al lado de la otra",
+      "caption": "Muestra 1 — RGB · referencia · predicción"
+    },
+    {
+      "src": "/projects/cloud-segmentation/fotoOutput2.png",
+      "alt": "Imagen de satélite, máscara de nubes de referencia y predicción del modelo, una al lado de la otra",
+      "caption": "Muestra 2 — RGB · referencia · predicción"
+    },
+    {
+      "src": "/projects/cloud-segmentation/fotoOutput3.png",
+      "alt": "Imagen de satélite, máscara de nubes de referencia y predicción del modelo, una al lado de la otra",
+      "caption": "Muestra 3 — RGB · referencia · predicción"
+    },
+    {
+      "src": "/projects/cloud-segmentation/fotoOutput4.png",
+      "alt": "Imagen de satélite, máscara de nubes de referencia y predicción del modelo, una al lado de la otra",
+      "caption": "Muestra 4 — RGB · referencia · predicción"
+    },
+    {
+      "src": "/projects/cloud-segmentation/fotoOutput5.png",
+      "alt": "Imagen de satélite, máscara de nubes de referencia y predicción del modelo, una al lado de la otra",
+      "caption": "Muestra 5 — RGB · referencia · predicción"
+    },
+    {
+      "src": "/projects/cloud-segmentation/Model_field_error.png",
+      "alt": "Imagen de satélite, máscara de nubes de referencia y predicción del modelo, una al lado de la otra",
+      "caption": "Muestra 6 — RGB · referencia · predicción - Error de predicción del modelo en un campo"
+    }
+  ],
+  "highlights": [
+    {
+      "label": "Datos",
+      "title": "Prepara los datos",
+      "text": "Imágenes de satélite reales de Sentinel-2 (multiespectral) y Sentinel-1 (radar), emparejadas con máscaras de nubes de referencia."
+    },
+    {
+      "label": "Modelo",
+      "title": "Diseña la red",
+      "text": "Una red neuronal convolucional (CNN) con arquitectura U-Net, pensada para la segmentación píxel a píxel."
+    },
+    {
+      "label": "Entrenamiento",
+      "title": "Entrena y evalúa",
+      "text": "Entrené el modelo y mejoré sus predicciones de forma iterativa, comparándolas con la referencia."
+    },
+    {
+      "label": "Traspaso",
+      "title": "Documéntalo",
+      "text": "Documenté todo el flujo de trabajo para que otros puedan ejecutar el modelo y seguir construyendo sobre él."
+    }
+  ],
+  "links": [
+    {
+      "url": "/projects/cloud-segmentation/Jans_Report.pdf",
+      "label": "Memoria del proyecto"
+    },
+    {
+      "url": "/projects/cloud-segmentation/My_experience_as_an_intern_of_the_Rosa_Sensat_internship.pdf",
+      "label": "Mi experiencia como becario"
+    },
+    {
+      "url": "https://lnkd.in/p/dV7qfUCF",
+      "label": "Publicación de LinkedIn"
+    }
+  ]
+}

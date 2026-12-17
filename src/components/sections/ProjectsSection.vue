@@ -1,8 +1,11 @@
 <script setup>
+import { t } from '../../i18n/index.js'
 import { carouselProjects, pinnedProjects } from '../../composables/useProjects.js'
 import { useDetailModal } from '../../composables/useDetailModal.js'
 import PinnedProjectCard from '../project/PinnedProjectCard.vue'
 import ProjectCarousel from '../project/ProjectCarousel.vue'
+import PhoneProjects from '../project/PhoneProjects.vue'
+import { isPhone } from '../../composables/usePhone.js'
 import IconArrowUpRight from '../ui/icons/IconArrowUpRight.vue'
 
 const { openProject } = useDetailModal()
@@ -15,16 +18,16 @@ function open(project, event) {
 <template>
   <section id="projects" class="projects" aria-labelledby="projects-title">
     <div class="container projects__inner">
-      <p class="section-label projects__label">03 — Projects</p>
+      <p class="section-label projects__label">{{ t('projects.label') }}</p>
       <div class="projects__header">
-        <h2 id="projects-title" class="projects__title">Things I've built</h2>
-        <a class="projects__github" href="https://github.com/Morgan1420" target="_blank" rel="noopener noreferrer">
-          More on GitHub
+        <h2 id="projects-title" class="projects__title">{{ t('projects.title') }}</h2>
+        <a v-if="!isPhone" class="projects__github" href="https://github.com/Morgan1420" target="_blank" rel="noopener noreferrer">
+          {{ t('projects.github') }}
           <IconArrowUpRight />
         </a>
       </div>
 
-      <div v-if="pinnedProjects.length" class="projects__pinned">
+      <div v-if="pinnedProjects.length && !isPhone" class="projects__pinned">
         <PinnedProjectCard
           v-for="(project, i) in pinnedProjects"
           :key="project.id"
@@ -35,7 +38,9 @@ function open(project, event) {
       </div>
     </div>
 
-    <ProjectCarousel v-if="carouselProjects.length" :projects="carouselProjects" />
+    <!-- Phone (≤ 700px): swipe row + marquee — docs/PHONE_PART3.md §1 -->
+    <PhoneProjects v-if="isPhone" />
+    <ProjectCarousel v-else-if="carouselProjects.length" :projects="carouselProjects" />
   </section>
 </template>
 
@@ -85,5 +90,33 @@ function open(project, event) {
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 20px;
   align-items: start;
+}
+
+/* ---- Phone (≤ 700px) — docs/PHONE_PART3.md §1 ---- */
+@media (max-width: 700px) {
+  .projects {
+    padding: 48px 0;
+  }
+
+  .projects__inner {
+    padding: 0 20px;
+    margin-bottom: 18px;
+  }
+
+  .projects__label {
+    margin-bottom: 14px;
+    font-size: var(--fs-label-sm);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .projects__header {
+    margin-bottom: 0;
+  }
+
+  .projects__title {
+    font-size: 38px;
+    line-height: 1;
+  }
 }
 </style>

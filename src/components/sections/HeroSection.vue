@@ -1,6 +1,10 @@
 <script setup>
+import { t } from '../../i18n/index.js'
+// Phone (≤ 700px): full-screen photo hero under the frosted navbar — docs/PHONE_PART1.md §3.
+// Experimental: every phone rule is in the @media block at the end, so it can be dropped to go back.
 import portrait from '../../assets/images/Persona/iFest_parlant_de_cara.jpeg'
-import cvFile from '../../assets/CV_Jan-Moran.pdf'
+import portraitWebp from '../../assets/images/Persona/iFest_parlant_de_cara.webp'
+import { cvFile, cvName } from '../../i18n/cv.js'
 import IconMail from '../ui/icons/IconMail.vue'
 import IconDownload from '../ui/icons/IconDownload.vue'
 import IconArrowDown from '../ui/icons/IconArrowDown.vue'
@@ -20,23 +24,23 @@ const socials = [
     <div class="hero__text">
       <p class="hero__eyebrow">
         <span class="hero__rule" aria-hidden="true"></span>
-        Telecom &amp; Computer Engineer · Entrepreneur
+        {{ t('hero.eyebrow') }}
       </p>
       <h1 id="hero-title" class="hero__title">
         Jan Moran<br /><span class="hero__accent">Ricardo</span>
       </h1>
       <p class="hero__lead">
-        Two years working on space projects, from satellite-tracking antennas to SDR tools and computer vision models. Co-founder of BitSpace.
+        {{ t('hero.lead') }}
       </p>
 
       <div class="hero__actions">
-        <a href="mailto:jan.moran.r@gmail.com" class="hero-btn hero-btn--filled">
+        <a href="#contact" class="hero-btn hero-btn--filled">
           <IconMail :size="18" />
-          Contact me
+          {{ t('hero.contact') }}
         </a>
-        <a :href="cvFile" download="CV_Jan-Moran.pdf" class="hero-btn hero-btn--outline">
+        <a :href="cvFile" :download="cvName" class="hero-btn hero-btn--outline">
           <IconDownload :size="18" />
-          Download CV
+          {{ t('hero.cv') }}
         </a>
         <span class="hero__divider" aria-hidden="true"></span>
         <a
@@ -55,15 +59,28 @@ const socials = [
 
     <div class="hero__media">
       <div class="hero__backdrop" aria-hidden="true"></div>
-      <img :src="portrait" alt="Portrait of Jan Moran" class="hero__photo" width="773" height="962" />
+      <picture>
+        <!-- Same photo and crop; the lighter WebP only on phone, so desktop keeps its JPEG as before -->
+        <source media="(max-width: 700px)" type="image/webp" :srcset="portraitWebp" />
+        <img
+          :src="portrait"
+          :alt="t('hero.portraitAlt')"
+          class="hero__photo"
+          width="773"
+          height="962"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </picture>
+      <span class="hero__shade" aria-hidden="true"></span>
       <p class="hero__badge">
         <span class="hero__status" aria-hidden="true"></span>
-        Pitching at iFest 2025
+        {{ t('hero.badge') }}
       </p>
     </div>
 
     <a href="#about" class="hero__scroll">
-      Scroll
+      {{ t('hero.scroll') }}
       <IconArrowDown :size="16" />
     </a>
   </section>
@@ -286,5 +303,149 @@ const socials = [
 .hero__scroll:hover,
 .hero__scroll:focus-visible {
   color: var(--color-accent);
+}
+
+/* Phone only: legibility gradient over the photo */
+.hero__shade {
+  display: none;
+}
+
+/* ---- Phone (≤ 700px): full-screen photo, name + two buttons — docs/PHONE_PART1.md §3 ----
+   Eyebrow, summary, socials, the portrait card's backdrop, the badge and "Scroll" are hidden here
+   only; they stay in the markup and on desktop. */
+@media (max-width: 700px) {
+  .hero {
+    max-width: none;
+    height: 100vh;
+    height: 100svh;
+    min-height: 560px;
+    margin-top: -60px; /* slides under the frosted navbar */
+    padding: 0;
+    display: block;
+    overflow: hidden;
+    background: var(--color-ink);
+    color: var(--color-bg);
+  }
+
+  .hero__media {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    min-width: 0;
+  }
+
+  .hero__photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: var(--hero-photo-focus);
+    border-radius: 0;
+    background: var(--color-ink);
+  }
+
+  .hero__shade {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: var(--gradient-hero-photo);
+  }
+
+  .hero__eyebrow,
+  .hero__lead,
+  .hero__divider,
+  .hero-social,
+  .hero__backdrop,
+  .hero__badge,
+  .hero__scroll {
+    display: none;
+  }
+
+  .hero__text {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    padding: 0 20px 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .hero__title {
+    font-size: 60px;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    color: var(--color-bg);
+  }
+
+  .hero__accent {
+    color: var(--color-accent-on-photo);
+  }
+
+  .hero__actions {
+    margin-top: 0;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  /* Same size at rest and on hover / focus (no growing in a 2-column grid) */
+  .hero-btn,
+  .hero-btn:hover,
+  .hero-btn:focus-visible {
+    min-height: 52px;
+    padding: 0 8px;
+    gap: 6px;
+    font-size: 14px;
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  .hero-btn--filled {
+    background: var(--color-bg);
+    border-color: var(--color-bg);
+    color: var(--color-ink);
+  }
+
+  .hero-btn--outline {
+    background: var(--color-hero-cv-bg);
+    border-color: var(--color-hero-cv-border);
+    color: var(--color-bg);
+  }
+
+  .hero-btn:hover,
+  .hero-btn:focus-visible {
+    box-shadow: none;
+  }
+
+  .hero-btn--filled:hover,
+  .hero-btn--filled:focus-visible {
+    background: var(--color-surface);
+    border-color: var(--color-surface);
+    color: var(--color-ink);
+  }
+
+  .hero-btn--outline:hover,
+  .hero-btn--outline:focus-visible {
+    background: var(--color-bg);
+    border-color: var(--color-bg);
+    color: var(--color-ink);
+  }
+
+  .hero-btn:focus-visible {
+    outline-color: var(--color-bg);
+  }
+}
+
+/* Short phones: the name sits higher in the photo, so the gradient starts higher (text stays ≥ 4.5:1) */
+@media (max-width: 700px) and (max-height: 720px) {
+  .hero__shade {
+    background: var(--gradient-hero-photo-short);
+  }
 }
 </style>

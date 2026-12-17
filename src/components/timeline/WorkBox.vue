@@ -1,6 +1,7 @@
 <script setup>
 // One job on the work lane. Hover/focus listeners fall through from ExperienceTimeline.
 // The whole box is a button that opens the experience pop-up; the logo link sits above it.
+import { t } from '../../i18n/index.js'
 defineProps({
   job: { type: Object, required: true }, // { id, x, w, org, orgShort, orgName, logo, url, role, description, current }
   open: { type: Boolean, default: false },
@@ -33,7 +34,7 @@ function onClick(event) {
     <button
       type="button"
       class="work__hit"
-      :aria-label="`Open experience: ${job.role}, ${job.orgShort}`"
+      :aria-label="t('timeline.openExperience', { role: job.role, org: job.orgShort })"
       @pointerdown="onPress"
       @click="onClick"
     ></button>
@@ -42,7 +43,7 @@ function onClick(event) {
       <h3 class="work__role">{{ job.role }}</h3>
       <p class="work__desc">{{ job.description }}</p>
     </div>
-    <span class="work__hint" aria-hidden="true">View details →</span>
+    <span class="work__hint" aria-hidden="true">{{ t('timeline.viewDetails') }} →</span>
     <a
       v-if="job.url"
       :ref="slide.l"
@@ -50,13 +51,13 @@ function onClick(event) {
       :href="job.url"
       target="_blank"
       rel="noopener noreferrer"
-      :aria-label="`${job.orgName} website (opens in a new tab)`"
+      :aria-label="t('timeline.website', { org: job.orgName })"
     >
       <img v-if="job.logo" :src="job.logo" alt="" class="work__logo-img" />
       <span v-else aria-hidden="true">[Logo]</span>
     </a>
     <div v-else :ref="slide.l" class="work__logo">
-      <img v-if="job.logo" :src="job.logo" :alt="`${job.orgName} logo`" class="work__logo-img" />
+      <img v-if="job.logo" :src="job.logo" :alt="t('timeline.logo', { org: job.orgName })" class="work__logo-img" />
       <span v-else aria-hidden="true">[Logo]</span>
     </div>
   </article>

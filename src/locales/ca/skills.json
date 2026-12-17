@@ -1,0 +1,113 @@
+{
+  "_comment": "Texts of src/assets/JSONs/skills.json in \"ca\". Translate the values only: ids, src and url are there to match items. Empty or missing = English. Lists of paragraphs can have any length and order. Run \"npm run i18n\" after changing the English file.",
+  "skills": [
+    {
+      "name": "MATLAB",
+      "note": "Utilitzat durant les dues carreres i per a la CNN del Musical Model."
+    },
+    {
+      "name": "React Native",
+      "note": "Utilitzat per construir l'app de BitSpace."
+    },
+    {
+      "name": "Hardware design & prototyping",
+      "note": "De projectes com el rotor d'antena, el robot de sumo i el Connect 4 Support."
+    },
+    {
+      "name": "ESP32",
+      "note": "[A quin projecte o assignatura?]"
+    },
+    {
+      "name": "Ethical hacking",
+      "note": "[On ho vas aprendre?]"
+    },
+    {
+      "name": "Electronics",
+      "note": "Enginyeria de Telecomunicacions, UAB."
+    },
+    {
+      "name": "Analog electronics",
+      "note": "Enginyeria de Telecomunicacions, UAB."
+    },
+    {
+      "name": "Circuit design",
+      "note": "Enginyeria de Telecomunicacions, UAB."
+    },
+    {
+      "name": "Filter design",
+      "note": "Enginyeria de Telecomunicacions, UAB."
+    },
+    {
+      "name": "Op-amp circuits",
+      "note": "Enginyeria de Telecomunicacions, UAB."
+    },
+    {
+      "name": "Modulation",
+      "note": "Enginyeria de Telecomunicacions, UAB."
+    },
+    {
+      "name": "RF electronics",
+      "note": "Enginyeria de Telecomunicacions, UAB."
+    },
+    {
+      "name": "Microelectronics",
+      "note": "Enginyeria de Telecomunicacions, UAB."
+    },
+    {
+      "name": "Transmission-line theory",
+      "note": "Enginyeria de Telecomunicacions, UAB."
+    },
+    {
+      "name": "Electromagnetism",
+      "note": "Enginyeria de Telecomunicacions, UAB."
+    },
+    {
+      "name": "Fourier analysis",
+      "note": "Enginyeria de Telecomunicacions, UAB."
+    },
+    {
+      "name": "Algorithms",
+      "note": "Enginyeria Informàtica, UAB."
+    },
+    {
+      "name": "Computer architecture",
+      "note": "Enginyeria Informàtica, UAB."
+    },
+    {
+      "name": "Parallel programming",
+      "note": "Enginyeria Informàtica, UAB."
+    },
+    {
+      "name": "Code optimisation",
+      "note": "Enginyeria Informàtica, UAB."
+    },
+    {
+      "name": "OpenMP",
+      "note": "Enginyeria Informàtica, UAB."
+    },
+    {
+      "name": "MPI",
+      "note": "Enginyeria Informàtica, UAB."
+    },
+    {
+      "name": "CUDA (basic)",
+      "note": "Enginyeria Informàtica, UAB."
+    },
+    {
+      "name": "Databases",
+      "note": "Enginyeria Informàtica, UAB."
+    },
+    {
+      "name": "Neural networks",
+      "note": "Enginyeria Informàtica i Enginyeria de Telecomunicacions, UAB."
+    },
+    {
+      "name": "Artificial intelligence",
+      "note": "Enginyeria Informàtica, UAB."
+    },
+    {
+      "name": "MVP launching",
+      "note": "Llançament de BitSpace."
+    }
+  ]
+}

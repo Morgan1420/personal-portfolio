@@ -1,0 +1,117 @@
+{
+  "_comment": "Texts of src/assets/JSONs/projects/bitspace.json in \"es\". Translate the values only: ids, src and url are there to match items. Empty or missing = English. Lists of paragraphs can have any length and order. Run \"npm run i18n\" after changing the English file.",
+  "title": "BitSpace",
+  "tagline": "El Tamagotchi para tu bienestar digital. Un entorno digital gamificado donde te cuidas a ti mismo cuidando a tu Bit.",
+  "summary": "BitSpace es una aplicación gamificada pensada para arreglar tus hábitos digitales. Piensa en ella como un Tamagotchi para tu bienestar digital.",
+  "laneLabel": {
+    "left": "Cofundador · Emprendedor",
+    "right": "BitSpace · Bienestar digital"
+  },
+  "role": "Cofundador",
+  "context": "Startup · equipo de tres",
+  "overview": [
+    "BitSpace es un proyecto emprendedor que desarrollo con dos compañeros de equipo. Queremos ayudar a los jóvenes a mejorar su relación con la tecnología: cuidas a una mascota virtual, tu Bit, cuidando tus propios hábitos digitales.",
+    "Empezó como un reto ganador de un concurso que se nos fue de las manos. Desde entonces hemos participado en dos programas de aceleración (iFest Acceleration y AI Accelerator), nos han concedido un stand y la oportunidad de hacer un pitch ante inversores en el 4YFN durante el MWC, y hemos salido un par de veces en la radio local.",
+    "El MVP de BitSpace está previsto para Google Play en febrero de 2027. También tenemos una serie en YouTube donde explicamos cómo lo construimos.",
+    "Construir BitSpace me ha enseñado a pensar como un emprendedor, además de como un ingeniero."
+  ],
+  "media": [
+    {
+      "url": "https://www.youtube.com/watch?v=_nr1aYtYGeY",
+      "alt": "Primer episodio de la serie Building BitSpace",
+      "caption": "Primer episodio de la serie Building BitSpace"
+    },
+    {
+      "src": "/projects/bitspace/mwc.jpg",
+      "alt": "El equipo de BitSpace en el 4YFN, MWC",
+      "caption": "El equipo de BitSpace en el 4YFN, MWC"
+    },
+    {
+      "src": "/projects/bitspace/ifest.jpg",
+      "alt": "El equipo de BitSpace en el concurso de retos iFest",
+      "caption": "El equipo de BitSpace en el concurso de retos iFest"
+    },
+    {
+      "src": "/projects/bitspace/rsv.jpg",
+      "alt": "El equipo de BitSpace en Ràdio Sant Vicenç dels Horts",
+      "caption": "El equipo de BitSpace en Ràdio Sant Vicenç dels Horts"
+    },
+    {
+      "src": "/projects/bitspace/lisbon.jpg",
+      "alt": "El equipo de BitSpace en el curso de aceleración de iFest en Lisboa",
+      "caption": "El equipo de BitSpace en el curso de aceleración de iFest en Lisboa"
+    },
+    {
+      "src": "/projects/bitspace/aiaccelerate.jpg",
+      "alt": "Construyendo BitSpace desde Kaunas, Lituania",
+      "caption": "Construyendo BitSpace desde Kaunas, Lituania"
+    },
+    {
+      "src": "/projects/bitspace/kaunas.png",
+      "alt": "Construyendo BitSpace desde Kaunas, Lituania",
+      "caption": "Construyendo BitSpace desde Kaunas, Lituania"
+    }
+  ],
+  "highlights": [
+    {
+      "label": "iFest",
+      "title": "Gana el iFest",
+      "text": "Ganamos el concurso de retos iFest, participamos en su curso de aceleración en Lisboa y decidimos que merecía la pena apostar por BitSpace."
+    },
+    {
+      "label": "Progreso",
+      "title": "AI Accelerator y MWC",
+      "text": "Aprendimos los fundamentos del emprendimiento y avanzamos en la idea y en el negocio que hay detrás."
+    },
+    {
+      "label": "Erasmus",
+      "title": "Construye la app",
+      "text": "Cada uno de nosotros se fue de Erasmus, y entre todos desarrollamos la aplicación de BitSpace."
+    },
+    {
+      "label": "Lanzamiento",
+      "title": "Lanza BitSpace",
+      "text": "BitSpace está previsto que se lance en Google Play en febrero de 2027. Ya veremos hasta dónde nos lleva."
+    }
+  ],
+  "outcomes": [
+    {
+      "value": "1.º",
+      "label": "Concurso de retos iFest"
+    },
+    {
+      "value": "3",
+      "label": "Apariciones en medios"
+    },
+    {
+      "value": "2.000€",
+      "label": "en premios"
+    },
+    {
+      "value": "2",
+      "label": "Programas de aceleración"
+    },
+    {
+      "value": "4YFN",
+      "label": "Hicimos un pitch y tuvimos un stand"
+    },
+    {
+      "value": "6 meses",
+      "label": "de Erasmus en Lituania"
+    }
+  ],
+  "links": [
+    {
+      "url": "https://bitspace.es",
+      "label": "Web"
+    },
+    {
+      "url": "https://www.youtube.com/@BitSpaceDigitalWellbeing",
+      "label": "Canal de YouTube"
+    },
+    {
+      "url": "https://www.linkedin.com/company/bitspace-digital-wellbeing",
+      "label": "Página de LinkedIn"
+    }
+  ]
+}

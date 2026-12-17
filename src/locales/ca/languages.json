@@ -1,0 +1,34 @@
+{
+  "_comment": "Texts of src/assets/JSONs/languages.json in \"ca\". Translate the values only: ids, src and url are there to match items. Empty or missing = English. Lists of paragraphs can have any length and order. Run \"npm run i18n\" after changing the English file.",
+  "languages": [
+    {
+      "id": "en",
+      "en": "Anglès"
+    },
+    {
+      "id": "ca",
+      "en": "Català"
+    },
+    {
+      "id": "es",
+      "en": "Castellà"
+    },
+    {
+      "id": "de",
+      "en": "Alemany"
+    },
+    {
+      "id": "lt",
+      "en": "Lituà"
+    }
+  ],
+  "cefrNotes": {
+    "A1": "Principiant",
+    "A2": "Elemental",
+    "B1": "Intermedi",
+    "B2": "Intermedi alt",
+    "C1": "Avançat",
+    "C2": "Competent",
+    "Native": "Llengua materna"
+  }
+}

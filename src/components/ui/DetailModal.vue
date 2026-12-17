@@ -1,6 +1,7 @@
 <script setup>
 // Pop-up shell: overlay, card, scroll lock, focus trap, Esc/Back, FLIP open/close, mobile sheet.
 // See docs/PROJECT_POPUP.md §3, §5–§7.
+import { t } from '../../i18n/index.js'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useDetailModal } from '../../composables/useDetailModal.js'
 import { useEventPopover } from '../../composables/useEventPopover.js'
@@ -218,7 +219,7 @@ onBeforeUnmount(() => {
         type="button"
         class="modal__backdrop"
         tabindex="-1"
-        aria-label="Close pop-up"
+        :aria-label="t('detail.closePopup')"
         @click="close"
       ></button>
       <div

@@ -1,0 +1,88 @@
+{
+  "_comment": "Texts of src/assets/JSONs/projects/usrp-x440-tool.json in \"ca\". Translate the values only: ids, src and url are there to match items. Empty or missing = English. Lists of paragraphs can have any length and order. Run \"npm run i18n\" after changing the English file.",
+  "title": "USRP X440 Tool",
+  "tagline": "Una eina que redueix la captura de senyals amb la USRP X440 a unes poques entrades senzilles.",
+  "summary": "Una eina en Python amb una interfície senzilla que facilita als investigadors l'ús de la SDR USRP X440 d'Ettus, de mostreig directe.",
+  "role": "Enginyer júnior",
+  "context": "IEEC · SPCOMNAV",
+  "overview": [
+    "La USRP X440 és una ràdio definida per programari (SDR) basada en una arquitectura de mostreig directe: digitalitza els senyals directament a la seva radiofreqüència, sense etapa de freqüència intermèdia. Això la fa molt potent, però també difícil de configurar per a cada captura.",
+    "El repte principal va ser entendre com funciona el mostreig directe. El convertidor mostreja, a propòsit, molt per sota del doble de la freqüència portadora i s'aprofita de l'aliàsing: cada senyal apareix com una rèplica a una freqüència més baixa, i quina rèplica obtens depèn de la zona de Nyquist on cau el senyal.",
+    "L'objectiu era amagar-ho tot: els investigadors descriuen el senyal que volen enregistrar i l'eina calcula tot el que necessita el dispositiu.",
+    "La solució és una eina en Python amb una interfície senzilla. A partir de la freqüència central i l'amplada de banda del senyal, troba la zona de Nyquist i la banda de captura, carrega la imatge de FPGA adequada al dispositiu i executa la captura.",
+    "També va ser el meu treball de fi de grau d'Enginyeria Informàtica a la UAB: una estació de seguiment de megaconstel·lacions de satèl·lits LEO construïda sobre un dispositiu RFSoC programable d'alta velocitat. A la galeria hi ha un senyal d'Iridium capturat amb l'estació."
+  ],
+  "media": [
+    {
+      "src": "/projects/usrp-x440-tool/RealCapture.png",
+      "alt": "Muntatge per capturar un senyal real",
+      "caption": "Muntatge de captura — senyal real"
+    },
+    {
+      "src": "/projects/usrp-x440-tool/atificialsignal.png",
+      "alt": "Muntatge per capturar un senyal generat artificialment",
+      "caption": "Muntatge de captura — senyal de prova generat"
+    },
+    {
+      "src": "/projects/usrp-x440-tool/pipeline.png",
+      "alt": "Diagrama de l'arquitectura de captura de la USRP X440",
+      "caption": "L'arquitectura de captura de la USRP X440"
+    },
+    {
+      "src": "/projects/usrp-x440-tool/Signal.png",
+      "alt": "Un senyal del satèl·lit Iridium capturat amb l'eina",
+      "caption": "Un senyal d'Iridium, capturat amb l'eina"
+    },
+    {
+      "src": "/projects/usrp-x440-tool/UI_main.png",
+      "alt": "Interfície — entrada del senyal desitjat i de les diferents opcions de captura.",
+      "caption": "Interfície — entrada del senyal desitjat i de les diferents opcions de captura."
+    },
+    {
+      "src": "/projects/usrp-x440-tool/UI_hardware_set.png",
+      "alt": "Interfície — pantalla de configuració del maquinari",
+      "caption": "Interfície — pantalla de configuració del maquinari"
+    },
+    {
+      "src": "/projects/usrp-x440-tool/UI_partialoptions.png",
+      "alt": "Interfície — representació de les bandes de captura",
+      "caption": "Interfície — representació de les bandes de captura"
+    }
+  ],
+  "highlights": [
+    {
+      "label": "Senyal",
+      "title": "Tria el senyal",
+      "text": "Introdueix la freqüència central i l'amplada de banda del senyal que vols capturar."
+    },
+    {
+      "label": "Bandes",
+      "title": "Calcula les bandes",
+      "text": "Troba en quina zona de Nyquist cau el senyal i, per tant, quina banda de captura ha d'usar la USRP X440."
+    },
+    {
+      "label": "FPGA",
+      "title": "Carrega la imatge adequada",
+      "text": "Canvia la imatge de la FPGA de la USRP X440 perquè coincideixi amb la banda de captura."
+    },
+    {
+      "label": "Captura",
+      "title": "Captura el senyal",
+      "text": "Executa la captura i enregistra el senyal directament en RF."
+    }
+  ],
+  "links": [
+    {
+      "url": "/projects/usrp-x440-tool/TFG-GEI_Desenvolupament-duna-estació-de-seguiment-de-megaconstel-lacions-de-satèl-lits-LEO-mitjançant-un-dispositiu-RFSoC-programable-dalta-velocitat_JanMoranRicardo.pdf",
+      "label": "Treball de fi de grau — memòria (en català)"
+    },
+    {
+      "url": "/projects/usrp-x440-tool/TFG_GEI_Presentació.pdf",
+      "label": "Treball de fi de grau — presentació (en català)"
+    },
+    {
+      "url": "https://github.com/Morgan1420/USRP_X440_wizard",
+      "label": "Repositori de GitHub"
+    }
+  ]
+}

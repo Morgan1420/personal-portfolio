@@ -1,0 +1,73 @@
+{
+  "_comment": "Texts of src/assets/JSONs/projects/musical-model.json in \"ca\". Translate the values only: ids, src and url are there to match items. Empty or missing = English. Lists of paragraphs can have any length and order. Run \"npm run i18n\" after changing the English file.",
+  "title": "Model musical",
+  "tagline": "Una xarxa neuronal convolucional, feta amb Matlab, que identifica 13 notes de piano a partir d'espectrogrames de clips d'àudio curts, entrenada amb un conjunt de dades que vaig gravar jo mateix.",
+  "summary": "Una xarxa neuronal convolucional, feta amb Matlab, que identifica 13 notes de piano a partir d'espectrogrames de clips d'àudio curts, entrenada amb un conjunt de dades que vaig gravar jo mateix.",
+  "role": "Desenvolupador",
+  "context": "UAB · Sistemes d'Instrumentació Intel·ligent",
+  "overview": [
+    "Vaig construir una xarxa neuronal convolucional (CNN) en Matlab que escolta mig segon de piano i identifica quina nota és, entre 13 notes del Do3 (el do central) al Do4.",
+    "Les CNN són més conegudes per reconèixer imatges, així que el pas clau va ser convertir el so en imatges: vaig transformar cada gravació en un espectrograma i els vaig passar a la xarxa.",
+    "Va ser el projecte final de l'assignatura de Sistemes d'Instrumentació Intel·ligent, i vaig crear tot el conjunt de dades jo mateix, amb 30 gravacions de cada nota.",
+    "També vaig aprendre a les males que el Do3 i el C3 no són la mateixa nota: el Do3 és el do central, que la notació anglosaxona anomena C4."
+  ],
+  "media": [
+    {
+      "url": "https://youtu.be/5m3q8nBwmb8",
+      "alt": "Vídeo de demostració del model en funcionament",
+      "caption": "El model identificant notes en una demostració en directe"
+    },
+    {
+      "src": "/projects/musical-model/hands.png",
+      "alt": "Muntatge usat per gravar el conjunt de dades i provar el model",
+      "caption": "Muntatge per gravar el conjunt de dades i provar el model"
+    },
+    {
+      "src": "/projects/musical-model/output.png",
+      "alt": "La predicció del model durant una prova",
+      "caption": "Sortida del model en una prova"
+    }
+  ],
+  "highlights": [
+    {
+      "label": "Dades",
+      "title": "Grava el conjunt de dades",
+      "text": "Amb un script de Matlab, vaig gravar 30 clips de mig segon de cada nota, tocades en una aplicació de piano al mòbil."
+    },
+    {
+      "label": "Espectrograma",
+      "title": "Converteix el so en imatges",
+      "text": "Cada clip esdevé un espectrograma, de manera que la xarxa veu cada nota com un patró visual diferent."
+    },
+    {
+      "label": "Model",
+      "title": "Dissenya la xarxa",
+      "text": "Dos blocs de convolució (de 16 i 32 filtres) amb normalització per lots, ReLU i max pooling, que acaben en 13 sortides."
+    },
+    {
+      "label": "Entrenar i provar",
+      "title": "Entrena, corregeix, prova",
+      "text": "Els primers intents van fallar, així que vaig iterar amb xarxes més profundes. Es va entrenar amb una divisió 80/20 entre entrenament i validació, i es va provar en directe amb una aplicació de piano."
+    }
+  ],
+  "outcomes": [
+    {
+      "value": "10/10",
+      "label": "Nota final del projecte"
+    },
+    {
+      "value": "13",
+      "label": "Notes musicals identificades"
+    }
+  ],
+  "links": [
+    {
+      "url": "/projects/musical-model/SII_Treball_JanMoran_1633686.pdf",
+      "label": "Memòria del projecte (en català)"
+    },
+    {
+      "url": "https://github.com/Morgan1420/CNN_notes_piano",
+      "label": "Repositori de GitHub"
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "_comment": "Interface text in \"es\". Same keys as en/ui.json; translate the values. {name} placeholders stay as they are.",
+  "meta": {
+    "title": "Jan Moran Ricardo — Ingeniero de Telecomunicaciones e Informático",
+    "description": "Portfolio de Jan Moran Ricardo, ingeniero de Telecomunicaciones e Informático y emprendedor."
+  },
+  "dates": {
+    "months": [
+      "Ene",
+      "Feb",
+      "Mar",
+      "Abr",
+      "May",
+      "Jun",
+      "Jul",
+      "Ago",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dic"
+    ],
+    "present": "Actualidad",
+    "long": {
+      "years": {
+        "one": "{n} año",
+        "other": "{n} años"
+      },
+      "months": {
+        "one": "{n} mes",
+        "other": "{n} meses"
+      },
+      "underMonth": "< 1 mes"
+    },
+    "short": {
+      "years": {
+        "one": "{n} año",
+        "other": "{n} años"
+      },
+      "months": {
+        "one": "{n} mes",
+        "other": "{n} meses"
+      },
+      "underMonth": "< 1 mes"
+    }
+  },
+  "nav": {
+    "label": "Principal",
+    "about": "Sobre mí",
+    "experience": "Experiencia",
+    "projects": "Proyectos",
+    "achievements": "Logros",
+    "skills": "Habilidades",
+    "contact": "Contacto",
+    "home": "Jan Moran Ricardo, back to top",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "sections": "Sections"
+  },
+  "language": {
+    "button": "Idioma: {name}",
+    "menu": "Elegir idioma",
+    "option": "{name} ({english}), {level}",
+    "native": "nativo",
+    "chip": "{name}, {level}",
+    "understood": "Entendido, volver al inglés",
+    "closeNotice": "Cerrar aviso",
+    "group": "Language"
+  },
+  "hero": {
+    "eyebrow": "Ingeniero de Telecomunicaciones e Informático · Emprendedor",
+    "lead": "Dos años trabajando en proyectos espaciales, desde antenas de seguimiento de satélites hasta herramientas SDR y modelos de visión por computador. Cofundador de BitSpace.",
+    "contact": "Contacta conmigo",
+    "cv": "Descargar CV",
+    "portraitAlt": "Retrato de Jan Moran",
+    "badge": "Haciendo el pitch en iFest 2025",
+    "scroll": "Desliza"
+  },
+  "about": {
+    "label": "01 — Sobre mí",
+    "title": "Doble ingeniero",
+    "titleAccent": "y emprendedor",
+    "paragraphs": [
+      "Trabajé dos años en proyectos relacionados con el espacio en el IEEC, desde una antena rotatoria que sigue satélites LEO hasta una herramienta que facilita el uso de una nueva SDR de muestreo directo.",
+      "Además de la ingeniería, soy cofundador de BitSpace, una app que ayuda a los jóvenes a mejorar sus hábitos digitales. Este proyecto me ha enseñado a pensar como un emprendedor además de como un ingeniero.",
+      "Quiero participar en proyectos de ingeniería que hagan el mundo un poquito mejor."
+    ],
+    "education": "Formación",
+    "dualDegree": "Doble grado",
+    "languages": "Idiomas",
+    "languagesNote": "Esta web está disponible en todos los idiomas que hablo"
+  },
+  "experience": {
+    "label": "02 — Experiencia",
+    "title": "Dónde he trabajado",
+    "now": "now",
+    "projectsCount": "Projects · {n}",
+    "openDetails": "Open experience details: {role}"
+  },
+  "projects": {
+    "label": "03 — Proyectos",
+    "title": "Cosas que he construido",
+    "github": "Más en GitHub",
+    "carousel": "Más proyectos, desplazable",
+    "more": "More projects",
+    "open": "Abrir proyecto: {title}",
+    "view": "Ver proyecto",
+    "imagePlaceholder": "[Imagen del proyecto]",
+    "imagePlaceholderShort": "[Imagen]"
+  },
+  "achievements": {
+    "label": "04 — Logros",
+    "title": "Premios y hackathons",
+    "note": "No todas las lecciones están en el mapa.",
+    "competed": "También competí en",
+    "tookPart": "Participé en",
+    "scrollable": "{label}, desplazable",
+    "winner": "Ganador",
+    "website": "Visitar web",
+    "photoFrom": "Foto de {event}",
+    "contest": "Concurso",
+    "programme": "Programa",
+    "award": "Premio",
+    "editions": "{n} ediciones"
+  },
+  "skills": {
+    "label": "05 — Habilidades",
+    "title": "Con qué trabajo",
+    "region": "Habilidades",
+    "core": "Habilidad principal",
+    "skill": "Habilidad",
+    "usedIn": "Usada en {parts}",
+    "projects": {
+      "one": "{n} proyecto",
+      "other": "{n} proyectos"
+    },
+    "roles": {
+      "one": "{n} rol",
+      "other": "{n} roles"
+    },
+    "degrees": {
+      "one": "{n} grado",
+      "other": "{n} grados"
+    },
+    "notLinked": "Aún sin vincular a ningún proyecto",
+    "tapHint": "Tap a skill to see where I used it.",
+    "personal": "Personal"
+  },
+  "contact": {
+    "label": "07 — Contacto",
+    "title": "Construyamos",
+    "titleLine2": "algo.",
+    "lead": "Ofertas de trabajo, proyectos, colaboraciones, equipos de hackathon o simplemente una buena idea: mi bandeja de entrada está abierta.",
+    "linkedin": "Escríbeme por LinkedIn",
+    "emailMe": "Email me: {email}"
+  },
+  "form": {
+    "title": "O escríbeme aquí mismo",
+    "note": "Llega directo a mi bandeja de entrada · Suelo responder en unos días",
+    "concept": "Asunto",
+    "conceptPlaceholder": "Oferta de trabajo, idea de proyecto, colaboración…",
+    "email": "Correo electrónico",
+    "emailHint": "(opcional, si quieres que te responda)",
+    "emailPlaceholder": "tu@ejemplo.com",
+    "message": "Mensaje",
+    "messagePlaceholder": "Cuéntame qué tienes en mente…",
+    "privacy": "Tu correo es opcional y solo se usa para responderte.",
+    "send": "Enviar mensaje",
+    "sending": "Enviando…",
+    "errorConcept": "Ponle un título corto.",
+    "errorEmail": "Ese correo no parece correcto, o déjalo vacío.",
+    "errorMessage": "Un poco más de detalle, por favor (mínimo 10 caracteres).",
+    "checkFailed": "No se ha podido cargar la comprobación de seguridad, así que ahora mismo no se puede enviar el formulario. Escríbeme por favor a",
+    "checkMissing": "Completa primero la comprobación de seguridad.",
+    "failed": "Algo ha salido mal: tu mensaje no se ha enviado. Inténtalo de nuevo o escríbeme a",
+    "sent": "¡Mensaje enviado!",
+    "sentReply": "Gracias por escribirme. Te responderé a {email} lo antes posible.",
+    "sentNoReply": "Gracias por escribir: ya está en mi bandeja de entrada. No has dejado ningún correo, así que no podré responderte, pero leeré cada palabra.",
+    "recap": "Lo que has enviado",
+    "again": "Enviar otro mensaje"
+  },
+  "footer": {
+    "madeWith": "con",
+    "love": "amor",
+    "from": "desde Barcelona",
+    "elsewhere": "En otros sitios",
+    "email": "Correo"
+  },
+  "timeline": {
+    "region": "Cronología de estudios y experiencia laboral, desplazable",
+    "back": "Desplazar la cronología hacia atrás",
+    "forward": "Desplazar la cronología hacia delante",
+    "future": "Futuro",
+    "openStudies": "Abrir estudios: {name}",
+    "openExperience": "Abrir experiencia: {role}, {org}",
+    "openProjectDuration": "Abrir proyecto: {title} ({duration})",
+    "viewDetails": "Ver detalles",
+    "website": "Web de {org} (se abre en una pestaña nueva)",
+    "logo": "Logotipo de {org}"
+  },
+  "phoneNotice": {
+    "body": "Sorry, this isn't available on phones yet. Please open the site on a laptop or computer to see the details.",
+    "ok": "Got it"
+  },
+  "detail": {
+    "close": "Cerrar",
+    "closePopup": "Cerrar ventana emergente",
+    "overview": "Resumen",
+    "dates": "Fechas",
+    "duration": "Duración",
+    "soFar": "{duration} hasta ahora",
+    "projects": "Proyectos",
+    "skillsGained": "Habilidades adquiridas",
+    "website": "Web",
+    "image": "Imagen {n}",
+    "video": "Vídeo {n}",
+    "photo": "Foto",
+    "playVideo": "Reproducir vídeo"
+  },
+  "project": {
+    "kind": "Proyecto",
+    "role": "Mi rol",
+    "context": "Contexto",
+    "howItWorks": "Cómo funciona",
+    "outcome": "Resultado",
+    "soon": "Pronto habrá más sobre este proyecto: imágenes, detalles y resultados.",
+    "more": "Más proyectos",
+    "previous": "← Proyecto anterior",
+    "next": "Proyecto siguiente →",
+    "builtWith": "Hecho con",
+    "links": "Enlaces"
+  },
+  "experienceDetail": {
+    "kind": "Experiencia",
+    "current": "Actual",
+    "organisation": "Organización",
+    "location": "Ubicación",
+    "whatIDid": "Qué hice",
+    "more": "Más experiencia",
+    "previous": "← Anterior · {org}",
+    "next": "{org} · Siguiente →",
+    "alongside": "Al mismo tiempo",
+    "studies": "Estudios",
+    "venture": "Emprendimiento",
+    "dualDegree": "doble grado",
+    "fromRole": "Del puesto",
+    "fromProjects": "De los proyectos"
+  },
+  "education": {
+    "kind": "Formación",
+    "dualDegree": "Doble grado",
+    "pair": "Cursado junto con {degree} →",
+    "thesis": "Trabajo de fin de grado",
+    "view": "Ver",
+    "institution": "Institución",
+    "grade": "Nota final",
+    "credits": "Créditos",
+    "skillsPlaceholder": "[Habilidades de este grado]",
+    "yearByYear": "Año a año",
+    "yearsRegion": "Año a año, desplazable",
+    "year": "Curso {n}",
+    "alsoThatYear": "También ese año",
+    "justTheDegree": "Solo el grado este año.",
+    "thesisShort": "TFG",
+    "project": "Proyecto",
+    "internships": "Prácticas",
+    "sidequests": "Misiones secundarias",
+    "fromDegree": "Del grado",
+    "fromThesis": "De mi TFG",
+    "fromProjects": "De los proyectos",
+    "fromInternships": "De las prácticas"
+  }
+}
