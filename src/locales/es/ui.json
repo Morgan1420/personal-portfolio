@@ -102,6 +102,7 @@
     "title": "Cosas que he construido",
     "github": "Más en GitHub",
     "carousel": "Más proyectos, desplazable",
+    "more": "More projects",
     "open": "Abrir proyecto: {title}",
     "view": "Ver proyecto",
     "imagePlaceholder": "[Imagen del proyecto]",
@@ -142,6 +143,7 @@
       "other": "{n} grados"
     },
     "notLinked": "Aún sin vincular a ningún proyecto",
+    "tapHint": "Tap a skill to see where I used it.",
     "personal": "Personal"
   },
   "contact": {
@@ -149,7 +151,8 @@
     "title": "Construyamos",
     "titleLine2": "algo.",
     "lead": "Ofertas de trabajo, proyectos, colaboraciones, equipos de hackathon o simplemente una buena idea: mi bandeja de entrada está abierta.",
-    "linkedin": "Escríbeme por LinkedIn"
+    "linkedin": "Escríbeme por LinkedIn",
+    "emailMe": "Email me: {email}"
   },
   "form": {
     "title": "O escríbeme aquí mismo",

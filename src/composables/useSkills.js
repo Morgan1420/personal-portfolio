@@ -99,6 +99,32 @@ export function skillByName(raw) {
 /** Dealt round-robin, so every row mixes letters and featured chips. */
 export const skillRows = Array.from({ length: ROWS }, (_, row) => skills.filter((_, k) => k % ROWS === row))
 
+/**
+ * Phone: 10 shorter rows — docs/PHONE_PART3.md §3. About six chips a row: with few skills each one
+ * appears twice. Dealt round-robin (deterministic); the second pass is shifted so a skill never sits
+ * in the same column on neighbouring rows, nor twice in one row.
+ */
+const PHONE_ROWS = 10
+const PHONE_PER_ROW = 6
+function dealPhoneRows() {
+  const passes = skills.length * 2 <= PHONE_ROWS * PHONE_PER_ROW * 1.3 ? 2 : 1
+  const fits = (rows) =>
+    rows.every((row, r) => {
+      if (new Set(row).size !== row.length) return false
+      const next = rows[r + 1]
+      return !next || row.every((skill, col) => next[col] !== skill)
+    })
+  for (let shift = 0; shift < Math.max(1, skills.length); shift++) {
+    const sequence = Array.from({ length: passes }, (_, pass) =>
+      skills.map((_, k) => skills[(k + pass * shift) % skills.length]),
+    ).flat()
+    const rows = Array.from({ length: PHONE_ROWS }, (_, row) => sequence.filter((_, k) => k % PHONE_ROWS === row))
+    if (passes === 1 || fits(rows)) return rows
+  }
+  return Array.from({ length: PHONE_ROWS }, (_, row) => skills.filter((_, k) => k % PHONE_ROWS === row))
+}
+export const phoneSkillRows = dealPhoneRows()
+
 function validate() {
   const sources = new Set(
     [...projects, ...experience, ...(educationData.education ?? [])]

@@ -3,6 +3,11 @@
 import { t } from '../../i18n/index.js'
 import ContactForm from '../contact/ContactForm.vue'
 import IconArrowUpRight from '../ui/icons/IconArrowUpRight.vue'
+import IconMail from '../ui/icons/IconMail.vue'
+import { isPhone } from '../../composables/usePhone.js'
+
+// No Gallery on phone, so Contact is section 06 there (same text, number swapped) — docs/PHONE_PART3.md §4
+const label = () => (isPhone.value ? t('contact.label').replace(/^07/, '06') : t('contact.label'))
 </script>
 
 <template>
@@ -10,8 +15,16 @@ import IconArrowUpRight from '../ui/icons/IconArrowUpRight.vue'
     <div class="container contact__inner">
       <div class="contact__header">
         <div class="contact__intro">
-          <p class="section-label contact__label">{{ t('contact.label') }}</p>
-          <h2 id="contact-title" class="contact__title">{{ t('contact.title') }}<br />{{ t('contact.titleLine2') }}</h2>
+          <p class="section-label contact__label">{{ label() }}</p>
+          <!-- Phone: the heading shares its row with a round email button — docs/PHONE_PART4_CONTACT.md §1 -->
+          <div class="contact__heading">
+            <h2 id="contact-title" class="contact__title">
+              {{ t('contact.title') }}<br /><span class="contact__title-accent">{{ t('contact.titleLine2') }}</span>
+            </h2>
+            <a href="mailto:jan.moran.r@gmail.com" class="contact__mail" :aria-label="t('contact.emailMe', { email: 'jan.moran.r@gmail.com' })">
+              <IconMail :size="20" />
+            </a>
+          </div>
           <p class="contact__lead">
             {{ t('contact.lead') }}
           </p>
@@ -135,5 +148,79 @@ import IconArrowUpRight from '../ui/icons/IconArrowUpRight.vue'
 
 .contact__btn--ghost:active {
   transform: scale(0.96);
+}
+
+/* Phone only: the round email button next to the heading */
+.contact__mail {
+  display: none;
+}
+
+/* ---- Phone (≤ 700px): cream section, no intro or big buttons — docs/PHONE_PART4_CONTACT.md §1 ---- */
+@media (max-width: 700px) {
+  .contact {
+    background: var(--color-bg);
+    color: var(--color-ink);
+  }
+
+  .contact__inner {
+    padding: 48px 20px;
+  }
+
+  .contact__header {
+    display: block;
+  }
+
+  .contact__label {
+    margin-bottom: 16px;
+    color: var(--color-accent);
+    opacity: 1;
+    font-size: var(--fs-label-sm);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .contact__heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .contact__title {
+    font-size: 44px;
+    line-height: 0.98;
+  }
+
+  .contact__title-accent {
+    color: var(--color-accent);
+  }
+
+  .contact__mail {
+    flex: 0 0 auto;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .contact__mail:focus-visible {
+    outline-offset: 3px;
+  }
+
+  .contact__lead,
+  .contact__actions {
+    display: none;
+  }
+}
+
+/* The narrowest phones: a smaller heading rather than the button wrapping under it */
+@media (max-width: 374px) {
+  .contact__title {
+    font-size: 40px;
+  }
 }
 </style>

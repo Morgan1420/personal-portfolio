@@ -1,10 +1,12 @@
 <script setup>
 // Teleported to <body>: the chip rows clip vertically. Shared by achievement and
 // skill chips — ACHIEVEMENTS_SECTION.md §5, SKILLS_SECTION.md §4.
+// On phone (≤ 700px) the same content is a small bottom sheet with a close button — docs/PHONE_PART3.md.
 import { t } from '../../i18n/index.js'
 import { ref, watch } from 'vue'
 import { useDetailModal } from '../../composables/useDetailModal.js'
 import { useEventPopover } from '../../composables/useEventPopover.js'
+import { isPhone } from '../../composables/usePhone.js'
 
 const { open, element, popoverHandlers, close } = useEventPopover()
 const { openProject, openEducation, openExperience } = useDetailModal()
@@ -36,9 +38,12 @@ watch(
       class="popover"
       :class="{ 'popover--below': open.below }"
       role="tooltip"
-      :style="{ left: `${open.left}px`, top: `${open.top}px`, '--arrow-x': `${open.arrow}px` }"
+      :style="isPhone ? undefined : { left: `${open.left}px`, top: `${open.top}px`, '--arrow-x': `${open.arrow}px` }"
       v-on="popoverHandlers"
     >
+      <button v-if="isPhone" type="button" class="popover__close" :aria-label="t('detail.close')" @click="close()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
       <span v-if="open.item.image && !imageFailed" class="popover__image">
         <img :src="open.item.image" :alt="open.item.imageAlt || ''" :style="{ objectPosition: open.item.focus }" @error="imageFailed = true" />
       </span>
@@ -270,5 +275,68 @@ watch(
 .popover--below .popover__arrow {
   bottom: auto;
   top: -7px;
+}
+
+.popover__close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* ---- Phone (≤ 700px): small bottom sheet — docs/PHONE_PART3.md ---- */
+@media (max-width: 700px) {
+  .popover {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    width: auto;
+    max-height: 75vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 18px 20px calc(24px + env(safe-area-inset-bottom));
+    border-radius: 20px 20px 0 0;
+    transform: none;
+    animation: sheet 0.22s ease both;
+  }
+
+  /* Room for the close button next to the first line */
+  .popover__pills {
+    padding-right: 44px;
+  }
+
+  .popover__image + .popover__pills {
+    padding-right: 0;
+  }
+
+  .popover__arrow {
+    display: none;
+  }
+}
+
+@keyframes sheet {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+  .popover {
+    animation: none;
+  }
 }
 </style>

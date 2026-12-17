@@ -41,6 +41,8 @@
   --color-gold-text: #5C4409;     /* text on --color-gold-bg */
   --color-gold-tint: rgba(217, 174, 58, 0.16); /* won chip on green */
   --color-gold-wash: #FBF3DC;     /* won chip on cream (education Sidequests) */
+  --color-gold-glow: rgba(217, 174, 58, 0.12); /* phone: award cards and won chips on ink */
+  --color-gold-on-dark: #E9C766;  /* phone: gold text on ink (award kicker, ★) */
 
   /* Colour — on the green band */
   --color-on-accent-border: rgba(246, 245, 240, 0.4);  /* chip outline */
@@ -50,6 +52,7 @@
 
   /* Colour — forms */
   --color-error: #A4372B;         /* field errors, failed send */
+  --color-heart: #C2453D;         /* phone footer: the ♥ */
   --color-placeholder: #6B756E;   /* input placeholders (4.7:1 on white) */
 
   /* Colour — lines */

@@ -31,6 +31,9 @@ The visual language of jan-moran.com. Tokens live in `src/styles/tokens.css`; th
 | `--gradient-hero-photo` (`-short`) | ink 0 → .55 → .92, from 38% (22% on short phones) | Phone hero legibility gradient |
 | `--hero-photo-focus` | `50% 20%` | Phone hero photo `object-position` |
 | `--color-on-accent-faint` | `rgba(246,245,240,.10)` | Phone Experience: project boxes on the current-role card |
+| `--color-gold-glow` | `rgba(217,174,58,.12)` | Phone Achievements: award cards and won chips on ink |
+| `--color-gold-on-dark` | `#E9C766` | Phone Achievements: gold text on ink |
+| `--color-heart` | `#C2453D` | Phone footer: the ♥ |
 | `--color-media-chip` | `rgba(20,32,25,.6)` | "1 / N" counter on pop-up media |
 | `--color-line` | `#DEE2DA` | Borders, dividers |
 | `--color-line-dashed` | `#A9B3AA` | Dashed timeline gaps |
@@ -279,6 +282,26 @@ Spec `docs/PHONE_PART2_EXPERIENCE.md`; reference `docs/design-reference/PhoneHom
 - **Top part:** full-width `<button aria-expanded aria-controls>`, padding 18, gap 10: 44px logo tile (radius 12, tint, logo `contain` with 6px padding, else the short name in mono 10) · role (Bricolage 700 20/1.1) over organisation (13, 80%) · 28px chevron circle that turns 180° when open · the timeline box's description (14/1.55, 90%). Tapping toggles; one card open at a time; all start folded.
 - **Bottom part:** grid row 0fr → 1fr, .25s (none with reduced motion), `inert` while folded. 1px divider, padding `14px 0 16px`. "PROJECTS · n" (mono 11, 75%), then a swipe row (gap 10, scroll-snap, padding / scroll-padding `0 18px`, no scrollbar) of 168px project buttons — image 16:10 (`projectCover`, else tint), title 14/600, month mono 10 — newest first (`projectsOfRole`), each opening its project pop-up. "View details →" (14/600) bottom right. A transparent button fills the whole bottom part under all that (`z-index 0`; heading and "View details" `pointer-events: none`), so any other tap opens the experience pop-up; in Tab order it comes after the project buttons. No projects → no heading and no row.
 - **No jump:** the tapped card's top stays put — a card folding above it folds at once, then the page is scrolled back by the difference.
+
+### Phone (≤ 700px) — part 3: Projects, Achievements, Skills, no Gallery ✅
+
+Spec `docs/PHONE_PART3.md`; reference `docs/design-reference/PhoneHome.dc.html`. Each section swaps its desktop body for a phone component with `isPhone` (`composables/usePhone.js`, the one shared ≤ 700px flag); headers get phone styles (label mono 12 uppercase, title 38/1, padding `48px 0`, content inset 20px). Desktop unchanged (checked pixel for pixel at 1440 against `HEAD`).
+
+- **Swipe rows:** flex, `overflow-x: auto`, hidden scrollbar, 20px side padding / scroll-padding so the next card peeks in, `tabindex="-1"` (the buttons are the Tab stops). A native swipe never fires a tap.
+- **Marquee rows:** the desktop loop (`useMarquee`: one shared rAF loop, `scrollLeft`, so they can be swiped by hand too) with a new `duration` option (seconds per set). Pause on touch (1.5s after), off-screen, while a pop-up or their chip's sheet is open; with reduced motion one copy only, a plain swipe row. Copies are `aria-hidden`, buttons `tabindex="-1"`.
+- **Projects** (`project/PhoneProjects.vue`): pinned cards in a snapping row (300px, radius 20, cream, 16:9 image, title Bricolage 22, summary 14/1.55, skill chips at the bottom; equal heights); pager dots (active 18×6 accent pill, others 6×6 `--color-line-strong`) following the scroll; "MORE PROJECTS" then the carousel as a marquee (38s a loop, 200px cards, 4:3 image + title 15/600); "More on GitHub ↗" outline pill. Taps → project pop-up (on phone: the "use a computer" notice).
+- **Achievements** (`achievements/PhoneAchievements.vue`): the section is ink on phone, label `--color-accent-on-photo`, subline 15px at 75%. Award cards in a snapping row (290px, padding 20, radius 20, `--color-gold` border, `--color-gold-glow` fill, "★ Winner · 2025" mono 12 `--color-gold-on-dark`, event Bricolage 26, description 14 at 80%). "Also competed in" / "Took part in": label mono 11 at 60%, then one non-wrapping, non-moving swipe line of pill chips (h 44, 13px, `--color-on-accent-rule` border; won = gold border + glow + ★). Every tap opens the shared pop-over.
+- **Skills:** 10 marquee rows (`skills/PhoneSkillRow.vue`, small chips: padding `9px 14px`, 14/500, `margin-right: 8px`; featured = accent), even rows move left, odd right, 34 / 40 / 46s cycling. `phoneSkillRows` in `useSkills.js` deals every skill round-robin, deterministically (91 skills today → 9–10 a row, each once; with fewer skills each would appear twice, shifted so it never shares a column with the row next to it). "Tap a skill to see where I used it." (13 muted) below.
+- **Chip pop-over on phone:** `EventPopover` becomes a bottom sheet (full width, radius `20px 20px 0 0`, max 75vh, scrolls, slides up .22s, 44px close button top-right, no arrow). Same content and closers (button, Esc, tap outside, page scroll); a use inside opens its pop-up (on phone: the notice).
+- **Gallery:** not on the page yet; on phone the numbering is 01–06 — the menu and the Contact label say 06 (`contact.label` with 07 → 06), desktop keeps "07 — Contact".
+
+### Phone (≤ 700px) — part 4: Contact and footer ✅
+
+Spec `docs/PHONE_PART4_CONTACT.md`. Same components with phone `@media` rules; the form's behaviour (validation, Turnstile, `/api/contact`, sent / error screens) is unchanged. Desktop unchanged (whole page checked pixel for pixel at 1440 against `HEAD`).
+
+- **Contact:** cream section (not green), padding `48px 20px`. "06 — Contact" (mono 12 uppercase accent). Heading row: "Let's build / something." (Bricolage 44/.98, "something." accent; 40px under 375px wide so it never wraps) and a 48px round accent `mailto:` button with the mail icon (`contact.emailMe`). Intro text and the big email / LinkedIn buttons hidden (LinkedIn is in the footer).
+- **Form card:** white, 1px line, radius 20, padding 18, gap 14, margin-top 24. Title Bricolage 20; the "Goes straight to my inbox" note hidden. One column; labels 14/600 (hint 13 muted); inputs 48px, radius 12, 1px `--color-line-strong`, cream, **16px** (no iOS zoom); message 4 lines (124px, resizable). `inputmode` / `enterkeyhint` / `autocomplete` set. Turnstile full width (compact under 300px of room, i.e. at 360). Send: full-width pill, h 52, no growing on hover. A focused field the keyboard covers is scrolled back into view (`visualViewport`).
+- **Footer:** cream, top border `--color-line`, padding `28px 20px 36px`, centred column: links (Email · LinkedIn · GitHub · YouTube · CV, 15/500 ink, 44px tall, wrap, gap `4px 18px`, underline on hover / focus) over "© 2026 Jan Moran Ricardo · with ♥ from Barcelona" (13 muted, ♥ `--color-heart`).
 
 ### Phone: pop-ups not available yet
 

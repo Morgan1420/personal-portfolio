@@ -16,9 +16,11 @@ Possibles millores
   - [x] About language pop-overs: no "read the site in…" line (clicking still switches)
   - [x] Make languake skills section also change the language
   - [x] Open the site in the browser's language; `?lang=ca` links to share a language
-- Make the app for phones (claude designs help)
+- [x] Make the app for phones (claude designs help)
   - [x] Part 1: navbar + menu, photo hero, About (docs/PHONE_PART1.md) — phone About shows the first and last paragraphs
   - [x] Part 2: Experience as foldable cards (docs/PHONE_PART2_EXPERIENCE.md)
+  - [x] Part 3: Projects, Achievements, Skills; no Gallery on phone (docs/PHONE_PART3.md)
+  - [x] Part 4: Contact and footer (docs/PHONE_PART4_CONTACT.md) — phone version done
   - About education rows no longer open the education pop-ups (redesign in v3)
   - [x] On phone, pop-ups show a "not available on phones, use a laptop" notice instead (pop-ups for phone: v3)
 - Small tweaks:

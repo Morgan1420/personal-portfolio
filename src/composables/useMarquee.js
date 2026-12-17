@@ -32,10 +32,11 @@ function stop(step) {
  * @param {Ref}      opts.list      the element whose children are the items, rendered `copies` times
  * @param {number|Ref|Function} opts.copies  how many times the set is rendered (may change)
  * @param {number}   opts.speed     px per frame
+ * @param {number}   opts.duration  instead of speed: seconds for one whole set to go by (phone rows)
  * @param {boolean}  opts.reverse   true: content moves left → right
  * @param {Function} opts.pausedBy  extra reactive pause condition
  */
-export function useMarquee({ scroller, list, copies = 2, speed, reverse = false, pausedBy = () => false }) {
+export function useMarquee({ scroller, list, copies = 2, speed, duration, reverse = false, pausedBy = () => false }) {
   const { detail } = useDetailModal()
 
   const hovering = ref(false)
@@ -65,7 +66,8 @@ export function useMarquee({ scroller, list, copies = 2, speed, reverse = false,
     const setWidth = items[perSet].offsetLeft - items[0].offsetLeft
     // Too few items to overflow by a whole set: a loop can't be seamless, so stay still
     if (el.scrollWidth - el.clientWidth < setWidth) return
-    position += reverse ? -speed : speed
+    const pxPerFrame = duration ? setWidth / (duration * 60) : speed
+    position += reverse ? -pxPerFrame : pxPerFrame
     if (position <= 0 && reverse) position += setWidth
     while (position >= setWidth) position -= setWidth
     el.scrollLeft = position

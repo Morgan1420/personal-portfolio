@@ -18,6 +18,20 @@ const sending = ref(false)
 const failed = ref(false)
 const sent = ref(null) // { concept, email, message } once the server has confirmed
 const cardHeight = ref(0) // the form's height, kept by the success screen
+
+// Phone: once the on-screen keyboard is up, bring the focused field back into view if it covers it
+const phoneQuery = window.matchMedia('(max-width: 700px)')
+function keepInView(event) {
+  const field = event.target
+  if (!phoneQuery.matches || !field.matches('input, textarea')) return
+  setTimeout(() => {
+    if (document.activeElement !== field) return
+    const viewport = window.visualViewport
+    const rect = field.getBoundingClientRect()
+    const bottom = viewport ? viewport.offsetTop + viewport.height : window.innerHeight
+    if (rect.top < 70 || rect.bottom > bottom - 12) field.scrollIntoView({ block: 'center', behavior: 'smooth' })
+  }, 350)
+}
 const turnstile = ref(null)
 const token = ref('') // Turnstile token, single use
 const checkMissing = ref(false) // submitted before the Turnstile check finished
@@ -110,6 +124,7 @@ async function reset() {
     novalidate
     aria-labelledby="contact-form-title"
     @submit.prevent="onSubmit"
+    @focusin="keepInView"
   >
     <div v-if="!sent" class="card__form">
       <div class="card__top">
@@ -127,6 +142,7 @@ async function reset() {
             type="text"
             class="field__input"
             maxlength="120"
+            enterkeyhint="next"
             required
             :placeholder="t('form.conceptPlaceholder')"
             :aria-invalid="errors.concept ? 'true' : undefined"
@@ -147,6 +163,8 @@ async function reset() {
             type="email"
             class="field__input"
             autocomplete="email"
+            inputmode="email"
+            enterkeyhint="next"
             :placeholder="t('form.emailPlaceholder')"
             :aria-invalid="errors.email ? 'true' : undefined"
             :aria-describedby="errors.email ? 'contact-email-error' : undefined"
@@ -165,6 +183,7 @@ async function reset() {
           class="field__input field__input--area"
           rows="6"
           maxlength="5000"
+          enterkeyhint="enter"
           required
           :placeholder="t('form.messagePlaceholder')"
           :aria-invalid="errors.message ? 'true' : undefined"
@@ -586,6 +605,91 @@ async function reset() {
   from {
     opacity: 0;
     transform: translateY(10px);
+  }
+}
+
+/* ---- Phone (≤ 700px): one column, full-width send — docs/PHONE_PART4_CONTACT.md §1 ---- */
+@media (max-width: 700px) {
+  .card {
+    margin-top: 24px;
+    padding: 18px;
+    border-radius: 20px;
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+  }
+
+  .card__form {
+    gap: 14px;
+  }
+
+  .card__title {
+    font-size: 20px;
+  }
+
+  .card__note {
+    display: none;
+  }
+
+  .card__grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .field__label {
+    font-size: 14px;
+  }
+
+  .field__hint {
+    font-size: 13px;
+  }
+
+  .field__input {
+    border-width: 1px;
+    border-color: var(--color-line-strong);
+    border-radius: 12px;
+    background: var(--color-bg);
+  }
+
+  /* Four lines (the markup's rows="6" is the desktop size); still resizable */
+  .field__input--area {
+    min-height: 124px;
+    height: 124px;
+  }
+
+  .card__footer {
+    min-height: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .card__check {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .card__check :deep(.turnstile) {
+    width: 100%;
+  }
+
+  .send {
+    min-height: 0;
+  }
+
+  /* Full width, and no growing on hover / focus */
+  .send__btn,
+  .send__btn:hover:not(:disabled),
+  .send__btn:focus-visible:not(:disabled) {
+    flex: 1;
+    margin: 0;
+    min-height: 52px;
+    padding: 0 20px;
+    justify-content: center;
+    box-shadow: none;
+  }
+
+  .card__failure {
+    margin-top: 0;
   }
 }
 </style>

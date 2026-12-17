@@ -41,7 +41,7 @@ Never run `wrangler deploy`, `wrangler secret …` or anything that logs into Cl
 | Education pop-up (data, behaviour) | `docs/EDUCATION_POPUP.md` |
 | Experience pop-up (data schema, behaviour) | `docs/EXPERIENCE_POPUP.md` |
 | Projects section | `docs/PROJECTS_SECTION.md` |
-| Phone layout | part 1 (navbar, menu, hero, About) `docs/PHONE_PART1.md`; part 2 (Experience) `docs/PHONE_PART2_EXPERIENCE.md`; refs `docs/design-reference/PhoneHome.dc.html`, `PhoneMenu.dc.html` |
+| Phone layout | part 1 (navbar, menu, hero, About) `docs/PHONE_PART1.md`; part 2 (Experience) `docs/PHONE_PART2_EXPERIENCE.md`; part 3 (Projects, Achievements, Skills) `docs/PHONE_PART3.md`; part 4 (Contact, footer) `docs/PHONE_PART4_CONTACT.md`; refs `docs/design-reference/PhoneHome.dc.html`, `PhoneMenu.dc.html` |
 | Content data | `src/assets/JSONs/experience.json` (work boxes + experience pop-ups), `src/assets/JSONs/education.json` (degrees: timeline lanes, About, education pop-ups), `src/assets/JSONs/projects/<id>.json` (one per project), `src/assets/JSONs/achievements.json`, `src/assets/JSONs/skills.json`, `src/assets/JSONs/languages.json` |
 | Achievements section | `docs/ACHIEVEMENTS_SECTION.md` |
 | Skills section | `docs/SKILLS_SECTION.md` |
@@ -88,11 +88,11 @@ src/
     timeline/  ExperienceTimeline.vue  TimelineLane.vue  WorkBox.vue
                ProjectBox.vue  TimelineAxis.vue  EdgeScrollZone.vue
     project/   ProjectDetail.vue  ProjectMedia.vue  YouTubeLite.vue  ProjectMiniTimeline.vue
-               PinnedProjectCard.vue  ProjectCarousel.vue  ProjectCarouselItem.vue  ProjectSkillChips.vue
+               PinnedProjectCard.vue  ProjectCarousel.vue  ProjectCarouselItem.vue  ProjectSkillChips.vue  PhoneProjects.vue
     education/ EducationDetail.vue  EducationYears.vue  EducationInternships.vue  EducationSidequests.vue
     experience/ ExperienceDetail.vue  ExperienceCards.vue
-    achievements/  AwardCard.vue  EventRow.vue  EventChip.vue  EventPopover.vue
-    skills/    SkillMarqueeRow.vue  SkillChip.vue
+    achievements/  AwardCard.vue  EventRow.vue  EventChip.vue  EventPopover.vue  PhoneAchievements.vue
+    skills/    SkillMarqueeRow.vue  SkillChip.vue  PhoneSkillRow.vue
     contact/   ContactForm.vue  TurnstileWidget.vue
     ui/        BaseButton.vue  IconButton.vue  SectionHeader.vue  DetailModal.vue  DetailHeader.vue  DetailFacts.vue
                DetailProjectGrid.vue  DetailSkillsCard.vue  DetailPager.vue  icons/
@@ -115,6 +115,7 @@ src/
     useEventPopover.js        # the pop-over shared by the achievement and skill chips
     useSkills.js              # merges every skills source: aliases, uses, rows
     useMarquee.js             # shared auto-scroll loop: skills rows + projects carousel
+    usePhone.js               # the shared ≤ 700px phone flag (same breakpoint as the CSS)
     useLanguage.js            # languages.json, chosen language (localStorage), DE/LT notice (every time; closing goes back to English)
   utils/                      # dates.js (shared with the timeline), media.js, sendContact.js
 worker/                       # Cloudflare Worker: index.js (routes /api/*, else static assets), contact.js
@@ -130,7 +131,9 @@ This is a guide, not a contract — keep it simple and don't over-split.
 | — | NavBar | ✅ Final | Language picker with levels |
 | — | Languages | ✅ Final | Menu levels, About language chips (switch the language), DE/LT notice. See `docs/LANGUAGES.md` |
 | — | Phone part 1 | ✅ Final | Navbar + menu, photo hero, About (≤ 700px). See `docs/PHONE_PART1.md`, DESIGN.md "Phone" |
-| — | Phone part 2 | ✅ Final | Experience as foldable cards (≤ 700px). See `docs/PHONE_PART2_EXPERIENCE.md`. Projects and below: later parts |
+| — | Phone part 2 | ✅ Final | Experience as foldable cards (≤ 700px). See `docs/PHONE_PART2_EXPERIENCE.md` |
+| — | Phone part 3 | ✅ Final | Projects, Achievements, Skills; no Gallery on phone (≤ 700px). See `docs/PHONE_PART3.md` |
+| — | Phone part 4 | ✅ Final | Contact + footer (≤ 700px). See `docs/PHONE_PART4_CONTACT.md`. **The phone version is done** (pop-ups: "use a computer" notice until v3) |
 | — | Translations | 🟡 Set up | CA / ES files exist, texts still English until Jan writes them. See `docs/TRANSLATING.md` |
 | — | Hero | ✅ Final | Full-screen, stable hover animations |
 | 01 | About | ✅ Final | |

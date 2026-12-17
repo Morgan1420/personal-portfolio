@@ -18,7 +18,7 @@ const links = [
   <footer class="footer">
     <div class="container">
       <div class="footer__inner">
-        <p>© {{ year }} Jan Moran Ricardo · {{ t('footer.madeWith') }} <span role="img" :aria-label="t('footer.love')">♥</span> {{ t('footer.from') }}</p>
+        <p class="footer__copy">© {{ year }} Jan Moran Ricardo · {{ t('footer.madeWith') }} <span class="footer__heart" role="img" :aria-label="t('footer.love')">♥</span> {{ t('footer.from') }}</p>
         <nav class="footer__links" :aria-label="t('footer.elsewhere')">
           <a
             v-for="link in links"
@@ -79,5 +79,58 @@ const links = [
 
 .footer__link:focus-visible {
   outline-color: var(--color-on-accent);
+}
+
+/* ---- Phone (≤ 700px): cream, centred; links first, then the copyright — docs/PHONE_PART4_CONTACT.md §2 ---- */
+@media (max-width: 700px) {
+  .footer {
+    background: var(--color-bg);
+    color: var(--color-ink);
+  }
+
+  .footer .container {
+    padding: 0;
+  }
+
+  .footer__inner {
+    padding: 28px 20px 36px;
+    border-top-color: var(--color-line);
+    flex-direction: column-reverse;
+    gap: 16px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    text-align: center;
+  }
+
+  .footer__links {
+    justify-content: center;
+    gap: 4px 18px;
+  }
+
+  .footer__link,
+  .footer__link:hover {
+    color: var(--color-ink);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .footer__link:hover,
+  .footer__link:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .footer__link:focus-visible {
+    outline-color: var(--color-accent);
+  }
+
+  .footer__copy {
+    font-size: 13px;
+    color: var(--color-muted);
+  }
+
+  .footer__heart {
+    color: var(--color-heart);
+  }
 }
 </style>

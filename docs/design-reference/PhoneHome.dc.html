@@ -16,6 +16,10 @@ body{margin:0;background:#F6F5F0}
 a{color:#1E4D3A}a:hover{color:#142019}
 .swipe{scrollbar-width:none}
 .swipe::-webkit-scrollbar{display:none}
+.mq{display:flex;width:max-content;animation-name:mq;animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mq-wrap:active .mq,.mq-wrap:hover .mq{animation-play-state:paused}
+@media (prefers-reduced-motion: reduce){.mq{animation:none}}
 .xpc-chev{transition:transform .25s ease}
 .xpc[data-open="y"] .xpc-chev{transform:rotate(180deg)}
 @media (prefers-reduced-motion: reduce){.xpc-chev{transition:none}}
@@ -126,30 +130,39 @@ a{color:#1E4D3A}a:hover{color:#142019}
     </div>
   </section>
 
-  <!-- PROJECTS -->
+  <!-- PROJECTS: pinned cards in a swipe row, then an auto-scrolling carousel -->
   <section style="padding: 48px 0; background: #FFFFFF; display: flex; flex-direction: column; gap: 18px">
-    <div style="padding: 0 20px; display: flex; flex-direction: column; gap: 18px">
+    <div style="padding: 0 20px; display: flex; flex-direction: column; gap: 14px">
       <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: {{accent}}; letter-spacing: 0.06em; text-transform: uppercase">03 — Projects</p>
       <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 38px; line-height: 1; letter-spacing: -0.02em">Things I've built</h2>
+    </div>
+    <div class="swipe" style="display: flex; align-items: stretch; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 20px 2px; scroll-padding: 0 20px">
       <sc-for list="{{pinned}}" as="p" hint-placeholder-count="3">
-        <button type="button" style="margin: 0; padding: 0; border-radius: 20px; border: 1px solid #DEE2DA; background: #F6F5F0; color: #142019; font: inherit; text-align: left; overflow: hidden; display: flex; flex-direction: column">
+        <button type="button" style="flex: 0 0 300px; scroll-snap-align: start; margin: 0; padding: 0; border-radius: 20px; border: 1px solid #DEE2DA; background: #F6F5F0; color: #142019; font: inherit; text-align: left; overflow: hidden; display: flex; flex-direction: column">
           <span style="display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; background: {{p.bg}}; color: #F6F5F0; font-family: 'JetBrains Mono', monospace; font-size: 12px">[Project image]</span>
-          <span style="padding: 16px; display: flex; flex-direction: column; gap: 8px">
+          <span style="flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 8px">
             <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.1">{{p.title}}</span>
             <span style="font-size: 14px; line-height: 1.55; color: #3E4A42">{{p.summary}}</span>
-            <span style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{p.skills}}" as="sk" hint-placeholder-count="3"><span style="padding: 3px 9px; border-radius: 999px; background: #E6EEE8; color: {{accent}}; font-family: 'JetBrains Mono', monospace; font-size: 11px">{{sk.s}}</span></sc-for></span>
+            <span style="margin-top: auto; padding-top: 4px; display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{p.skills}}" as="sk" hint-placeholder-count="3"><span style="padding: 3px 9px; border-radius: 999px; background: #E6EEE8; color: {{accent}}; font-family: 'JetBrains Mono', monospace; font-size: 11px">{{sk.s}}</span></sc-for></span>
           </span>
         </button>
       </sc-for>
-      <p style="margin: 10px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #4A564E; letter-spacing: 0.06em; text-transform: uppercase">More projects · swipe</p>
     </div>
-    <div class="swipe" style="display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 20px 4px; scroll-padding: 0 20px">
-      <sc-for list="{{more}}" as="c" hint-placeholder-count="4">
-        <button type="button" style="flex: 0 0 230px; scroll-snap-align: start; margin: 0; padding: 0; border-radius: 18px; border: 1px solid #DEE2DA; background: #F6F5F0; color: #142019; font: inherit; text-align: left; overflow: hidden; display: flex; flex-direction: column">
-          <span style="display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; background: #E6EEE8; color: {{accent}}; font-family: 'JetBrains Mono', monospace; font-size: 11px">[Image]</span>
-          <span style="padding: 12px 14px 14px; font-weight: 600; font-size: 15px">{{c.t}}</span>
-        </button>
-      </sc-for>
+    <div aria-hidden="true" style="display: flex; justify-content: center; gap: 6px">
+      <span style="width: 18px; height: 6px; border-radius: 3px; background: {{accent}}"></span>
+      <span style="width: 6px; height: 6px; border-radius: 3px; background: #C9D0C7"></span>
+      <span style="width: 6px; height: 6px; border-radius: 3px; background: #C9D0C7"></span>
+    </div>
+    <p style="margin: 8px 20px 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #4A564E; letter-spacing: 0.06em; text-transform: uppercase">More projects</p>
+    <div class="mq-wrap" style="overflow: hidden">
+      <div class="mq" style="animation-duration: 38s">
+        <sc-for list="{{more}}" as="c" hint-placeholder-count="8">
+          <button type="button" style="flex: 0 0 200px; margin: 0 12px 0 0; padding: 0; border-radius: 18px; border: 1px solid #DEE2DA; background: #F6F5F0; color: #142019; font: inherit; text-align: left; overflow: hidden; display: flex; flex-direction: column">
+            <span style="display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; background: #E6EEE8; color: {{accent}}; font-family: 'JetBrains Mono', monospace; font-size: 11px">[Image]</span>
+            <span style="padding: 12px 14px 14px; font-weight: 600; font-size: 15px">{{c.t}}</span>
+          </button>
+        </sc-for>
+      </div>
     </div>
     <a href="#" style="align-self: center; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1.5px solid #142019; color: #142019; text-decoration: none; font-weight: 600; font-size: 15px">More on GitHub ↗</a>
   </section>
@@ -170,56 +183,51 @@ a{color:#1E4D3A}a:hover{color:#142019}
         </button>
       </sc-for>
     </div>
-    <div style="padding: 4px 20px 0; display: flex; flex-direction: column; gap: 16px">
+    <div style="padding-top: 4px; display: flex; flex-direction: column; gap: 16px">
       <sc-for list="{{achRows}}" as="row" hint-placeholder-count="2">
         <div style="display: flex; flex-direction: column; gap: 10px">
-          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(246,245,240,0.6)">{{row.label}}</span>
-          <span style="display: flex; flex-wrap: wrap; gap: 8px">
+          <span style="padding: 0 20px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(246,245,240,0.6)">{{row.label}}</span>
+          <div class="swipe" style="display: flex; gap: 8px; overflow-x: auto; padding: 0 20px">
             <sc-for list="{{row.items}}" as="ev" hint-placeholder-count="3">
-              <button type="button" style="margin: 0; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(246,245,240,0.25); background: transparent; color: #F6F5F0; font: inherit; font-size: 13px">{{ev.t}}</button>
+              <button type="button" style="flex: 0 0 auto; margin: 0; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid {{ev.border}}; background: {{ev.bg}}; color: #F6F5F0; font: inherit; font-size: 13px; white-space: nowrap">{{ev.t}}</button>
             </sc-for>
-          </span>
+          </div>
         </div>
       </sc-for>
     </div>
   </section>
 
-  <!-- SKILLS -->
+  <!-- SKILLS: 10 marquee rows, alternating direction like desktop -->
   <section style="padding: 48px 0; display: flex; flex-direction: column; gap: 18px">
     <div style="padding: 0 20px; display: flex; flex-direction: column; gap: 14px">
       <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: {{accent}}; letter-spacing: 0.06em; text-transform: uppercase">05 — Skills</p>
       <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 38px; line-height: 1; letter-spacing: -0.02em">What I work with</h2>
     </div>
     <div style="display: flex; flex-direction: column; gap: 10px">
-      <sc-for list="{{skillRows}}" as="r" hint-placeholder-count="3">
-        <div style="display: flex; gap: 8px; margin-left: {{r.shift}}">
-          <sc-for list="{{r.items}}" as="s" hint-placeholder-count="5">
-            <span style="flex: 0 0 auto; padding: 9px 14px; border-radius: 999px; border: 1px solid {{s.border}}; background: {{s.bg}}; color: {{s.fg}}; font-size: 14px; font-weight: 500; white-space: nowrap">{{s.n}}</span>
-          </sc-for>
+      <sc-for list="{{skillRows}}" as="r" hint-placeholder-count="10">
+        <div class="mq-wrap" style="overflow: hidden">
+          <div class="mq" style="animation-duration: {{r.dur}}; animation-direction: {{r.dir}}">
+            <sc-for list="{{r.items}}" as="s" hint-placeholder-count="10">
+              <span style="flex: 0 0 auto; margin-right: 8px; padding: 9px 14px; border-radius: 999px; border: 1px solid {{s.border}}; background: {{s.bg}}; color: {{s.fg}}; font-size: 14px; font-weight: 500; white-space: nowrap">{{s.n}}</span>
+            </sc-for>
+          </div>
         </div>
       </sc-for>
     </div>
     <p style="margin: 0; padding: 0 20px; font-size: 13px; color: #4A564E">Tap a skill to see where I used it.</p>
   </section>
 
-  <!-- GALLERY (postponed: placeholder grid) -->
-  <section style="padding: 48px 20px; background: #FFFFFF; display: flex; flex-direction: column; gap: 14px">
-    <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: {{accent}}; letter-spacing: 0.06em; text-transform: uppercase">06 — Gallery</p>
-    <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 34px; line-height: 1.02; letter-spacing: -0.02em">Hackathons, builds &amp; moments</h2>
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
-      <span style="grid-row: span 2; display: flex; align-items: center; justify-content: center; background: #D6E2D9; border-radius: 14px; color: {{accent}}; font-family: 'JetBrains Mono', monospace; font-size: 11px; min-height: 248px">[Photo]</span>
-      <span style="display: flex; align-items: center; justify-content: center; background: #E6EEE8; border-radius: 14px; color: {{accent}}; font-family: 'JetBrains Mono', monospace; font-size: 11px; min-height: 120px">[Photo]</span>
-      <span style="display: flex; align-items: center; justify-content: center; background: #E6EEE8; border-radius: 14px; color: {{accent}}; font-family: 'JetBrains Mono', monospace; font-size: 11px; min-height: 120px">[Photo]</span>
-    </div>
-  </section>
-
   <!-- CONTACT -->
   <section id="contact" style="padding: 48px 20px; display: flex; flex-direction: column; gap: 16px">
-    <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: {{accent}}; letter-spacing: 0.06em; text-transform: uppercase">07 — Contact</p>
-    <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 0.98; letter-spacing: -0.02em">Let's build<br><span style="color: {{accent}}">something.</span></h2>
-    <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3E4A42">Job offers, projects, collaborations, hackathon teams or just a good idea — my inbox is open.</p>
-    <a href="mailto:jan.moran.r@gmail.com" style="display: flex; align-items: center; justify-content: center; min-height: 54px; border-radius: 16px; background: {{accent}}; color: #F6F5F0; text-decoration: none; font-weight: 600; font-size: 16px">jan.moran.r@gmail.com</a>
-    <a href="#" style="display: flex; align-items: center; justify-content: center; min-height: 54px; border-radius: 16px; border: 1.5px solid #142019; color: #142019; text-decoration: none; font-weight: 600; font-size: 16px">Message me on LinkedIn</a>
+    <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: {{accent}}; letter-spacing: 0.06em; text-transform: uppercase">06 — Contact</p>
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 0.98; letter-spacing: -0.02em">Let's build<br><span style="color: {{accent}}">something.</span></h2>
+      <div style="flex: 0 0 auto; display: flex; flex-direction: column; gap: 8px">
+        <a href="mailto:jan.moran.r@gmail.com" aria-label="Email me: jan.moran.r@gmail.com" style="width: 48px; height: 48px; border-radius: 50%; background: {{accent}}; color: #F6F5F0; display: inline-flex; align-items: center; justify-content: center">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+        </a>
+      </div>
+    </div>
     <form style="margin-top: 8px; padding: 18px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DEE2DA; display: flex; flex-direction: column; gap: 14px">
       <p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px">Or write to me right here</p>
       <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Concept<input type="text" style="min-height: 48px; box-sizing: border-box; border-radius: 12px; border: 1px solid #C9D0C7; padding: 0 14px; font: inherit; font-size: 16px; font-weight: 400; background: #F6F5F0"></label>
@@ -239,7 +247,7 @@ a{color:#1E4D3A}a:hover{color:#142019}
   </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#1E4D3A"},"heroFocus":{"editor":"text","default":"50% 20%"},"$preview":{"width":390,"height":7160}}'>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#1E4D3A"},"heroFocus":{"editor":"text","default":"50% 20%"},"$preview":{"width":390,"height":5980}}'>
 class Component extends DCLogic {
   renderVals() {
     const accent = this.props.accent ?? '#1E4D3A';
@@ -265,6 +273,7 @@ class Component extends DCLogic {
         imgBg: cur ? 'rgba(246,245,240,0.16)' : '#E6EEE8', imgFg: cur ? '#F6F5F0' : accent
       };
     });
+    const chip = (t) => { const won = t.includes('★'); return { t, border: won ? '#D9AE3A' : 'rgba(246,245,240,0.25)', bg: won ? 'rgba(217,174,58,0.12)' : 'transparent' }; };
     const pinBg = ['#1E4D3A', '#2F5E4B', '#3F6E5B'];
     const pinned = [
       { title: 'Rotatory Antenna System', summary: 'End to end: 3D-modelled hardware, part selection, motor firmware, C code that reads TLE data and propagates orbits with SGP4, and a PHP web interface to control it all.', skills: ['C', 'Embedded firmware', '3D modelling'] },
@@ -272,15 +281,16 @@ class Component extends DCLogic {
       { title: 'Signal Processing UI', summary: 'A single web interface that lets the research team use each other’s signal-processing scripts without installing anything.', skills: ['Vue', 'Web development', 'Linux'] }
     ].map((p, k) => ({ ...p, bg: pinBg[k], skills: p.skills.map((s) => ({ s })) }));
     const feat = new Set(['GNU/Linux', 'Git & GitHub', 'C / C++', 'Python', 'Web development', 'Public pitching', 'Entrepreneurship']);
-    const rows = [
-      ['C / C++', 'SDR', 'Signal processing', 'Embedded systems', 'PCB fabrication & soldering'],
-      ['Python', 'Computer vision', 'TensorFlow', 'GNU/Linux', 'Antenna systems'],
-      ['Web development', 'Vue', 'Git & GitHub', 'Public pitching', 'Entrepreneurship']
-    ];
-    const skillRows = rows.map((r, i) => ({
-      shift: ['-40px', '-110px', '-20px'][i],
-      items: r.map((n) => ({ n, bg: feat.has(n) ? accent : '#FFFFFF', fg: feat.has(n) ? '#F6F5F0' : '#142019', border: feat.has(n) ? accent : '#DEE2DA' }))
-    }));
+    const ALL = ['C / C++', 'SDR', 'Signal processing', 'Embedded systems', 'PCB fabrication & soldering', 'Python', 'Computer vision', 'TensorFlow',
+      'GNU/Linux', 'Antenna systems', 'Web development', 'Vue', 'Git & GitHub', 'Public pitching', 'Entrepreneurship', '3D modelling', 'Deep learning',
+      'Ethical hacking', 'Model training', 'React Native', 'TLE · SGP4', 'Direct sampling', 'Transmission-line theory', 'Electronics', 'PHP',
+      'Signal capture', 'USRP X440', 'CNN · U-Net', 'Machine learning', 'MATLAB'];
+    // 10 rows of 6 different skills each (every skill shows twice across the block); each row's list is doubled for a seamless loop
+    const skillRows = Array.from({ length: 10 }, (_, i) => {
+      const names = Array.from({ length: 6 }, (_, k) => ALL[(i * 6 + k * 7 + Math.floor(i / 5) * 3) % ALL.length]);
+      const items = names.concat(names).map((n) => ({ n, bg: feat.has(n) ? accent : '#FFFFFF', fg: feat.has(n) ? '#F6F5F0' : '#142019', border: feat.has(n) ? accent : '#DEE2DA' }));
+      return { items, dir: i % 2 ? 'reverse' : 'normal', dur: (34 + (i % 3) * 6) + 's' };
+    });
     return {
       accent,
       heroFocus: this.props.heroFocus ?? '50% 20%',
@@ -289,15 +299,15 @@ class Component extends DCLogic {
       langsMain: [lv('CA', 'Native'), lv('ES', 'Native'), lv('EN', 'C1')],
       langsMore: [lv('DE', 'A2'), lv('LT', 'A1')],
       jobs, pinned,
-      more: [{ t: 'Cloud Segmentation' }, { t: 'BSProof' }, { t: 'BitSpace' }, { t: 'Project 4' }],
+      more: ['Cloud Segmentation', 'BSProof', 'BitSpace', 'Project 4', 'Project 5', 'Project 6'].concat(['Cloud Segmentation', 'BSProof', 'BitSpace', 'Project 4', 'Project 5', 'Project 6']).map((t) => ({ t })),
       awards: [
         { kicker: 'Winner · 2025', event: 'iFest', description: '[What you built and what you won — one line]' },
         { kicker: 'Winner · 2025', event: 'HackEPS Lleida', description: '[What you built and what you won — one line]' },
         { kicker: 'Winner · 2024', event: 'Innovation Day', description: '[What you built and what you won — one line]' }
       ],
       achRows: [
-        { label: 'Also competed in', items: ['HackUPC ’22–’26', 'AESSBot UPC ’26', 'UAB the Hack ’24–’25', 'HP CodeWars ’19 ★'].map((t) => ({ t })) },
-        { label: 'Took part in', items: ['Erasmus for Young Entrepreneurs ’26–’27', '[Acceleration program]', '[Bootcamp]'].map((t) => ({ t })) }
+        { label: 'Also competed in', items: ['HackUPC ’22–’26', 'AESSBot UPC ’26', 'UAB the Hack ’24–’25', 'HP CodeWars ’19 ★'].map(chip) },
+        { label: 'Took part in', items: ['Erasmus for Young Entrepreneurs ’26–’27', '[Acceleration program]', '[Bootcamp]'].map(chip) }
       ],
       skillRows,
       footLinks: ['Email', 'LinkedIn', 'GitHub', 'YouTube', 'CV'].map((t) => ({ t }))

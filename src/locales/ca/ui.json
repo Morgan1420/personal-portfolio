@@ -102,6 +102,7 @@
     "title": "Coses que he construït",
     "github": "Més a GitHub",
     "carousel": "Més projectes, amb desplaçament",
+    "more": "More projects",
     "open": "Obre el projecte: {title}",
     "view": "Veure el projecte",
     "imagePlaceholder": "[Imatge del projecte]",
@@ -142,6 +143,7 @@
       "other": "{n} titulacions"
     },
     "notLinked": "Encara no vinculada a cap projecte",
+    "tapHint": "Tap a skill to see where I used it.",
     "personal": "Personal"
   },
   "contact": {
@@ -149,7 +151,8 @@
     "title": "Construïm",
     "titleLine2": "alguna cosa.",
     "lead": "Ofertes de feina, projectes, col·laboracions, equips per a hackathons o simplement una bona idea: la meva safata d'entrada és oberta.",
-    "linkedin": "Escriu-me per LinkedIn"
+    "linkedin": "Escriu-me per LinkedIn",
+    "emailMe": "Email me: {email}"
   },
   "form": {
     "title": "O escriu-me aquí mateix",

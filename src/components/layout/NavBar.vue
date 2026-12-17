@@ -17,14 +17,15 @@ const links = [
   // { href: '#gallery', label: 'Gallery' }, — restore when GallerySection is on the page
 ]
 
-// Phone menu: the numbers match the section labels ("01 — About me"); Gallery (06) comes with its section
+// Phone menu: the numbers match the phone section labels ("01 — About me"). No Gallery on phone, so Contact is 06
+// (desktop keeps "07 — Contact" for now) — docs/PHONE_PART3.md §4
 const sections = [
   { id: 'about', n: '01', label: t('nav.about') },
   { id: 'experience', n: '02', label: t('nav.experience') },
   { id: 'projects', n: '03', label: t('nav.projects') },
   { id: 'achievements', n: '04', label: t('nav.achievements') },
   { id: 'skills', n: '05', label: t('nav.skills') },
-  { id: 'contact', n: '07', label: t('nav.contact') },
+  { id: 'contact', n: '06', label: t('nav.contact') },
 ]
 const menuOpen = ref(false)
 const menuButton = ref(null)
